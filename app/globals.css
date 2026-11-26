@@ -297,6 +297,34 @@ section.block li {
   margin: 16px 0;
 }
 
+/* 価格ボックス */
+.price-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 16px 0;
+}
+
+.price-box .price-label {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.price-box .price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.price-box .price small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
 /* お知らせ */
 .news-item {
   background: var(--surface);

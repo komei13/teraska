@@ -16,9 +16,15 @@ const NAV_ITEMS = [
   { href: "/booth", label: "防音ブース" },
   { href: "/system", label: "システム" },
   { href: "/philosophy", label: "理念・設計" },
-  { href: "/about", label: "開発者について" },
+  { href: "/about", label: "創業者について" },
   { href: "/news", label: "お知らせ" },
   { href: "/contact", label: "問い合わせ" },
+];
+
+const FOOTER_ITEMS = [
+  ...NAV_ITEMS,
+  { href: "/cad-generator", label: "CADジェネレーター" },
+  { href: "/research", label: "研究ノート" },
 ];
 
 export default function RootLayout({
@@ -52,7 +58,7 @@ export default function RootLayout({
             <span className="brand">TERASKA</span>
             <nav aria-label="フッターナビゲーション">
               <ul>
-                {NAV_ITEMS.map((item) => (
+                {FOOTER_ITEMS.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href}>{item.label}</Link>
                   </li>

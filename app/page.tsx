@@ -14,7 +14,7 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/booth-cinema.webp"
-            alt="防音ブースの中で大画面の映画を観るイメージ"
+            alt="防音ブースの中でソファに座り、大画面の映画を観るイメージ"
           />
           <figcaption>
             ブース内での映画体験のイメージ（AI生成イメージです。実物の写真ではありません）
@@ -96,6 +96,40 @@ export default function Home() {
       </section>
 
       <section className="block">
+        <h2>AIと一緒に、未来を照らす</h2>
+        <p>
+          TERASKAという名前には、「未来を照らすか」という意味も込められています。AIが人の仕事を奪い、生きる意味が薄れていく未来ではなく、AIと協力して、自分の作りたいものを自分の手で形にできる未来を選びたい。TERASKAのものづくりは、最初からAIとの共作で進めています。
+        </p>
+        <div className="card-grid">
+          <div className="card">
+            <h3>大型DIY：防音ブース</h3>
+            <p>
+              設計も、音の計算も、検討の壁打ちもAIと一緒に。人が現場と体験で判断し、AIが計算と試行錯誤の速度を上げる分担で、防音ブースを開発しています。
+            </p>
+          </div>
+          <div className="card">
+            <h3>CADジェネレーター</h3>
+            <p>
+              作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール。CADが使えなくても「考えるのは人間、形にするのは道具」という分担で、誰でも部品づくりを始められる入口を目指しています。
+            </p>
+            <p>
+              <Link href="/cad-generator" className="more">
+                ［実際に触ってみる →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
+            <h3>
+              ゲーム制作 <span className="badge">構想中</span>
+            </h3>
+            <p>
+              防音ブースの先にある「仮想世界への入口」の構想とあわせて、AIと一緒に作るゲームも柱の一つに据えています。詳細は順次公開予定です。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="block">
         <h2>活用のイメージ</h2>
         <div className="card-grid">
           <div className="card">
@@ -122,19 +156,34 @@ export default function Home() {
       </section>
 
       <section className="block">
-        <h2>お知らせ</h2>
+        <h2>体験のご案内</h2>
         <div className="news-item">
-          <time dateTime="2026-12">2026年12月（予定）</time>
+          <time dateTime="2026-12-24">2026年12月24日（木）・25日（金）</time>
           <h3>福井駅前ハピリンで試作展示を予定しています</h3>
           <p>
-            防音ブースの試作を実際に体験できる展示を予定しています。詳細は決まり次第お知らせします。
+            防音ブースの試作に入って、重低音の映画を実際に体験できる展示を予定しています。会場は現在申込手続き中です。詳細は決まり次第お知らせします。
           </p>
           <p>
+            <Link href="/booth" className="more">
+              ［体験のご案内・製品について →］
+            </Link>{" "}
             <Link href="/news" className="more">
               ［お知らせ一覧 →］
             </Link>
           </p>
         </div>
+      </section>
+
+      <section className="block">
+        <h2>研究ノート</h2>
+        <p>
+          防音ブースの開発で調べ、考えていることを、コラムとして記録しています。床の防振、換気、壁の質量と固定について。
+        </p>
+        <p>
+          <Link href="/research" className="more">
+            ［研究ノートを読む →］
+          </Link>
+        </p>
       </section>
 
       <section className="block">
