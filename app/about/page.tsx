@@ -57,7 +57,7 @@ export default function AboutPage() {
         <h2>お問い合わせ</h2>
         <p>
           製品や取り組みについてのご連絡は
-          <Link href="/contact">問い合わせページ</Link>
+          <Link href="/contact">Q&Aページ</Link>
           からどうぞ。
         </p>
       </section>
