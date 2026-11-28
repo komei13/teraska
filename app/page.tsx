@@ -120,10 +120,10 @@ export default function Home() {
           <div className="product-body">
             <h3>
               もっと自分仕様にしたい人へ：カスタム防音室／カスタム防音ボックス{" "}
-              <span className="pop-badge">寸法・オプション自由</span>
+              <span className="pop-badge">900mm単位で選べる</span>
             </h3>
             <p>
-              標準モデルのままでは置く場所に合わない、という方のためのカスタムです。置く場所に合わせて寸法を指定し、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
+              標準モデルのままでは置く場所に合わない、という方のためのカスタムです。幅・奥行を大判パネル1枚（900mm）単位で選び、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
             </p>
             <p>
               <Link href="/booth#configurator" className="cta">
@@ -251,6 +251,42 @@ export default function Home() {
             問い合わせページへ
           </Link>
         </p>
+      </section>
+
+      <section className="block sec sec-blue service-sec">
+        <p className="sec-eyebrow">もう一つのサービス</p>
+        <h2>
+          CADジェネレーター <span className="badge">開発中</span>
+        </h2>
+        <p>
+          防音ブースという「製品」とは別に提供している、もう一つのサービスです。作りたい形を選んで寸法を決めると、部品の3Dデータがその場で作れます。「自分の欲しい部品を、自分で作る」ためのツールとして開発しています。
+        </p>
+        <div className="service-body">
+          <svg
+            viewBox="0 0 320 220"
+            role="img"
+            aria-label="穴あきプレートの図解"
+            className="slide-diagram"
+          >
+            <rect x="70" y="30" width="180" height="160" rx="10" className="dg-plate" />
+            <circle cx="105" cy="65" r="13" className="dg-hole" />
+            <circle cx="215" cy="65" r="13" className="dg-hole" />
+            <circle cx="105" cy="155" r="13" className="dg-hole" />
+            <circle cx="215" cy="155" r="13" className="dg-hole" />
+            <line x1="70" y1="110" x2="250" y2="110" className="dg-center" />
+            <line x1="160" y1="30" x2="160" y2="190" className="dg-center" />
+          </svg>
+          <div>
+            <p>
+              選べる形は、穴あきプレート、L字ブラケット、箱・ケース、円柱・スペーサー、棚板・パネル、丸フランジ。3Dプリント用のデータ（STL）と、FreeCADで開けるスクリプトがダウンロードできます。
+            </p>
+            <p>
+              <Link href="/cad-generator" className="cta">
+                CADジェネレーターを使ってみる
+              </Link>
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );
