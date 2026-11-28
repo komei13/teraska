@@ -17,7 +17,7 @@ const NAV_ITEMS = [
   { href: "/booth", label: "防音ブース" },
   { href: "/about", label: "TERASKAについて" },
   { href: "/news", label: "お知らせ" },
-  { href: "/contact", label: "問い合わせ" },
+  { href: "/contact", label: "Q&A" },
 ];
 
 // フッターは「製品」「サービス」「TERASKA」の3グループに分けて、
@@ -38,7 +38,7 @@ const FOOTER_GROUPS = [
       { href: "/news", label: "お知らせ" },
       { href: "/research", label: "研究ノート" },
       { href: "/estimate", label: "見積もりリスト" },
-      { href: "/contact", label: "問い合わせ" },
+      { href: "/contact", label: "Q&A" },
     ],
   },
 ];
