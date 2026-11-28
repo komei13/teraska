@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { readFileSync } from "fs";
+import path from "path";
 
 export const metadata: Metadata = {
   title: "CADジェネレーター",
@@ -7,6 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function CadGeneratorPage() {
+  const generatorHtml = readFileSync(
+    path.join(process.cwd(), "app/cad-generator/generator-source.html"),
+    "utf-8",
+  );
   return (
     <div className="container">
       <h1 className="page-title">CADジェネレーター（試作）</h1>
@@ -14,7 +20,7 @@ export default function CadGeneratorPage() {
         「何を作りたいか」を選んで寸法を決めるだけで、部品の3Dデータが作れるツールの原型です。CADが使えなくても、考えるところは人間、形にするところはジェネレーター。3Dプリンターや卓上CNCで「自分の欲しい部品」を作るための入口として開発しています。
       </p>
       <iframe
-        src="/cad-generator-app.html"
+        srcDoc={generatorHtml}
         title="CADジェネレーター試作ツール"
         style={{
           width: "100%",
