@@ -156,6 +156,95 @@ async function insertOrder(order) {
   }
 }
 
+/* 金額を「199,000円」の表記にする */
+function formatAmount(amount) {
+  const n = typeof amount === "number" ? amount : 0;
+  return `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}円`;
+}
+
+const WEEKDAYS_JA = ["日", "月", "火", "水", "木", "金", "土"];
+const PRODUCTION_START_DAYS = 3; // 製作開始予定日は注文日の3日後
+
+/* 製作開始予定日（注文日＋3日、日本時間）を「2026年12月3日（木）」形式にする */
+function productionStartDate(sessionCreatedSec) {
+  const jst = new Date(
+    (sessionCreatedSec + PRODUCTION_START_DAYS * 86400) * 1000 +
+      9 * 3600 * 1000
+  );
+  return (
+    `${jst.getUTCFullYear()}年${jst.getUTCMonth() + 1}月${jst.getUTCDate()}日` +
+    `（${WEEKDAYS_JA[jst.getUTCDay()]}）`
+  );
+}
+
+/*
+ * Resend API でメールを送る。
+ * RESEND_API_KEY が未設定なら送信せず false を返す（ログのみ）。
+ * 送信元は ORDER_MAIL_FROM（未設定時は TERASKA の Gmail を名乗る）。
+ */
+async function sendMail({ to, subject, text }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.log("[mail] RESEND_API_KEY 未設定のため送信をスキップします");
+    return false;
+  }
+  const from =
+    process.env.ORDER_MAIL_FROM || "TERASKA <teraska.fukui@gmail.com>";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ from, to, subject, text }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Resend send failed: ${res.status} ${body}`);
+  }
+  return true;
+}
+
+/* 注文確認メール（文面の正本：注文メールテンプレート_2026-11-29.md） */
+function buildConfirmationMail(order, sessionCreatedSec) {
+  const greeting = order.customer_name
+    ? `${order.customer_name} 様`
+    : "お客様";
+  const subject = `ご注文ありがとうございます（注文番号：${order.order_number}）`;
+  const text = `${greeting}
+
+このたびは TERASKA にご注文いただき、ありがとうございます。
+以下の内容でご注文を承りました。
+
+■ ご注文内容
+注文番号：${order.order_number}
+商品：${order.product_name}
+金額：${formatAmount(order.amount)}（税込・送料込み）
+
+■ 発送について
+本製品は受注生産のため、注文確定後、1週間以内に発送いたします。
+発送が完了しましたら、追跡番号をメールで改めてご連絡します。
+
+■ 製作開始予定日とキャンセルについて
+製作開始予定日：${productionStartDate(sessionCreatedSec)}
+製作開始前であれば、キャンセル（全額返金）が可能です。
+キャンセルをご希望の場合は、製作開始予定日までにこのメールへの返信でご連絡ください。
+受注生産のため、製作開始後のキャンセル・返品は原則としてお受けできません。
+
+■ 注文状況の確認
+以下のページで、注文番号とメールアドレスを入力すると、
+出荷準備中・発送済みなどの状況や、発送後の追跡番号を確認できます。
+https://teraska.jp/order
+
+ご不明な点がありましたら、このメールへの返信でお気軽にお問い合わせください。
+
+TERASKA
+メール：teraska.fukui@gmail.com
+サイト：https://teraska.jp
+`;
+  return { subject, text };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.status(405).json({ error: "method_not_allowed" });
@@ -239,6 +328,25 @@ module.exports = async function handler(req, res) {
   try {
     await insertOrder(order);
     console.log(`[stripe-webhook] 注文を記録しました: ${order.order_number}`);
+    // 注文確認メールを購入者へ送る。
+    // 送信に失敗しても注文記録は完了しているため、Webhook 自体は
+    // 成功として 200 を返す（メール失敗で Stripe に再送させない）
+    if (order.email) {
+      try {
+        const mail = buildConfirmationMail(order, session.created);
+        const sent = await sendMail({ to: order.email, ...mail });
+        if (sent) {
+          console.log(
+            `[stripe-webhook] 注文確認メールを送信しました: ${order.order_number}`
+          );
+        }
+      } catch (mailErr) {
+        console.error(
+          "[stripe-webhook] 注文確認メールの送信に失敗しました:",
+          mailErr
+        );
+      }
+    }
     res.status(200).json({ received: true, order_number: order.order_number });
   } catch (err) {
     console.error("[stripe-webhook] 注文の記録に失敗しました:", err);
