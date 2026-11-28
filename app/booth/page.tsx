@@ -292,7 +292,40 @@ export default function BoothPage() {
           </figcaption>
         </figure>
         <p>
+          実際に設計したジョイント材は、2つの形を試作しています。段差で押さえるタイプと、溝で受けるタイプです。使う場所によって使い分けられるよう、どちらも実物で確かめながら詰めています。
+        </p>
+        <div className="render-grid">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint1-render.png"
+              alt="ジョイント材（段差タイプ）のCADレンダー"
+            />
+            <figcaption>
+              ジョイント材（段差タイプ）。アルミフレームにボルトで固定し、へこんだ部分で石膏ボードを押さえつけます。設計した本人のCADデータからのレンダーです。
+            </figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint2-render.png"
+              alt="ジョイント材（溝タイプ）のCADレンダー"
+            />
+            <figcaption>
+              ジョイント材（溝タイプ）。上面の溝で石膏ボードを受ける形です。設計した本人のCADデータからのレンダーです。
+            </figcaption>
+          </figure>
+        </div>
+        <p>
           ジョイント材の押さえる力は、ボルトの締め付けから計算で確かめています。詳しくは研究ノートにまとめています。
+        </p>
+        <p>
+          <Link href="/research/joint-press" className="more">
+            ［研究ノート：押さえる力は、計算で確かめる →］
+          </Link>{" "}
+          <Link href="/research/wall-mass" className="more">
+            ［研究ノート：重低音に効く壁は、質量と固定でできている →］
+          </Link>
         </p>
 
         <h3>換気：天井の小さなボックスを通す</h3>
