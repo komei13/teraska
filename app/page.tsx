@@ -10,30 +10,8 @@ export default function Home() {
           <br />
           AIが人の仕事を奪い、生きる意味が薄れていく未来ではなく、AIと一緒に、自分の作りたいものを自分の手で形にできる未来を選びたい。TERASKAという名前には、「未来を照らすか」という意味も込められています。
         </p>
-        <div className="render-grid">
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/joint-press-part.png"
-              alt="開発中のジョイント材のCADレンダー"
-            />
-            <figcaption>
-              開発中のジョイント材。防音ブースのパネルを押さえる、自作の部品です（CADデータからのレンダー）
-            </figcaption>
-          </figure>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/joint-press-assembly.png"
-              alt="フレームに石膏ボードを当てた組み付け状態のCADレンダー"
-            />
-            <figcaption>
-              フレームと石膏ボードの組み付け状態。設計も計算も、AIと一緒に進めています（CADデータからのレンダー）
-            </figcaption>
-          </figure>
-        </div>
         <p>
-          TERASKAはまだ試作の段階です。このページの画像は、完成品の写真ではなく、実際に開発している部品のCADデータです。実物の写真は、試作の完成に合わせて掲載していきます。
+          TERASKAはまだ試作の段階です。実物の写真は、試作の完成に合わせて掲載していきます。
         </p>
       </div>
 
