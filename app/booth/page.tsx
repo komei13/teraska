@@ -291,38 +291,6 @@ export default function BoothPage() {
             ジョイント材が石膏ボードをフレームに押し付ける仕組みの断面イメージです。縁を挟むだけの固定では、ジョイントの無い場所でボードがフレームから浮いて音が漏れるため、「面で押さえる」形にしています。
           </figcaption>
         </figure>
-        <div className="render-grid">
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/joint-press-part.png"
-              alt="開発中のジョイント材のCADレンダー"
-            />
-            <figcaption>
-              開発中のジョイント材（金属版の設計候補）。CADデータからのレンダー画像です
-            </figcaption>
-          </figure>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/joint-press-assembly.png"
-              alt="フレームに石膏ボードを当てた組み付け状態のCADレンダー"
-            />
-            <figcaption>
-              フレーム（左）と石膏ボードの組み付け状態。CADデータからのレンダー画像です
-            </figcaption>
-          </figure>
-          <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/joint-print-parts.png"
-              alt="3Dプリント試作用ジョイント材2種のCADレンダー"
-            />
-            <figcaption>
-              3Dプリントで試作しているジョイント材2種。試作はPETG、製品版は金属を検討中です
-            </figcaption>
-          </figure>
-        </div>
         <p>
           ジョイント材の押さえる力は、ボルトの締め付けから計算で確かめています。詳しくは研究ノートにまとめています。
         </p>
