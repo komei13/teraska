@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import AddToEstimateButton from "./AddToEstimateButton";
+import ConsultButton from "./ConsultButton";
+import {
+  formatConsultText,
+  type EstimateItemInput,
+} from "./estimate";
 
 /*
  * 防音ブース・コンフィギュレーター（試作）
@@ -154,6 +159,34 @@ function RoomConfigurator() {
     { key: "longboard", name: "長板", on: optLongBoard, set: setOptLongBoard, desc: "ドアまわりなどに使う長板を1枚追加します" },
     { key: "desk", name: "机", on: optDesk, set: setOptDesk, desc: "室内に置く机を用意します" },
   ] as const;
+
+  // 見積もりリスト追加・問い合わせ引き継ぎ用の構成データ
+  const estItem: EstimateItemInput = {
+    name:
+      model === "m2"
+        ? "防音ブース 2畳モデル"
+        : model === "m1"
+          ? "防音ブース 1畳モデル"
+          : "カスタム防音室",
+    size: `${mm(W)} × ${mm(D)} × 高さ${mm(H)}mm`,
+    options: [
+      "ドア（入れ込み式）",
+      "換気ボックス（天井）",
+      ...options.filter((o) => o.on).map((o) => o.name),
+    ],
+    summary: [
+      `壁パネル ${calc.wallPanels}枚`,
+      `天井パネル ${calc.ceilPanels}枚`,
+      `ジョイント材 約${calc.joints}個`,
+      `アルミフレーム総長 約${(calc.frameTotal / 1000).toFixed(1)}m`,
+      `石膏ボード サブロク板（910×1820mm）${calc.boards}枚（TERASKAでカットして発送）`,
+    ],
+    priceNote: model === "m2" ? "199,000円〜（目安）" : "見積もり",
+  };
+  const consultText = formatConsultText(
+    "コンフィギュレーターで選んだ構成について、相談をお願いします。",
+    estItem
+  );
 
   return (
     <div className="cfg">
@@ -368,7 +401,8 @@ function RoomConfigurator() {
               </>
             )}
             <p>
-              <Link href="/contact" className="cta">この内容で相談する</Link>
+              <ConsultButton text={consultText}>この内容で相談する</ConsultButton>{" "}
+              <AddToEstimateButton item={estItem} />
             </p>
           </div>
 
@@ -430,6 +464,23 @@ function BoxConfigurator() {
     { key: "d", label: "奥行", value: dCm, set: setDCm },
     { key: "h", label: "高さ", value: hCm, set: setHCm },
   ] as const;
+
+  // 見積もりリスト追加・問い合わせ引き継ぎ用の構成データ
+  const estItem: EstimateItemInput = {
+    name: "カスタム防音ボックス",
+    size: `${wCm} × ${dCm} × ${hCm}cm`,
+    options: ["カバー本体（底面オープン）", "取っ手"],
+    summary: [
+      `パネル ${calc.panels}枚（底面はオープン）`,
+      `アルミフレーム総長 約${(calc.frameTotal / 1000).toFixed(1)}m`,
+      `石膏ボード サブロク板（910×1820mm）${calc.boards}枚（TERASKAでカットして発送）`,
+    ],
+    priceNote: "見積もり",
+  };
+  const consultText = formatConsultText(
+    "コンフィギュレーターで選んだ構成について、相談をお願いします。",
+    estItem
+  );
 
   return (
     <div className="cfg">
@@ -531,7 +582,8 @@ function BoxConfigurator() {
             <p className="cfg-price">見積もり</p>
             <p className="cfg-price-note">大きさに合わせて、個別に見積もりします。覆いたい機器の大きさを添えてご相談ください。</p>
             <p>
-              <Link href="/contact" className="cta">この内容で相談する</Link>
+              <ConsultButton text={consultText}>この内容で相談する</ConsultButton>{" "}
+              <AddToEstimateButton item={estItem} />
             </p>
           </div>
 
