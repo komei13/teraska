@@ -3,7 +3,7 @@ import HeroSlider from "./components/HeroSlider";
 
 export default function Home() {
   return (
-    <div className="container">
+    <div className="container container-wide">
       <HeroSlider />
 
       <p className="brand-strip">
@@ -16,32 +16,65 @@ export default function Home() {
 
       <section className="block">
         <h2>製品</h2>
+        <div className="card product-card featured">
+          <div className="product-visual">
+            <svg
+              viewBox="0 0 320 200"
+              role="img"
+              aria-label="2畳モデル（4×4モジュール）の平面図"
+            >
+              <rect x="70" y="20" width="180" height="160" className="dg-frame" />
+              <line x1="115" y1="20" x2="115" y2="180" className="dg-grid" />
+              <line x1="160" y1="20" x2="160" y2="180" className="dg-grid" />
+              <line x1="205" y1="20" x2="205" y2="180" className="dg-grid" />
+              <line x1="70" y1="60" x2="250" y2="60" className="dg-grid" />
+              <line x1="70" y1="100" x2="250" y2="100" className="dg-grid" />
+              <line x1="70" y1="140" x2="250" y2="140" className="dg-grid" />
+              <rect x="70" y="176" width="90" height="8" className="dg-door" />
+            </svg>
+          </div>
+          <div className="product-body">
+            <h3>
+              防音ブース 2畳モデル <span className="pop-badge">おすすめ</span>{" "}
+              <span className="badge">試作中</span>
+            </h3>
+            <p>
+              定番の本命モデル。「これを買うだけでいい」重低音特化の防音室です。石膏ボードはカット済みで届くので、届いたら組むだけ。寸法とオプションは、製品ページのコンフィギュレーターで試せます。
+            </p>
+            <p className="product-price">
+              199,000円〜<small>（目安）</small>
+            </p>
+            <p>
+              <Link href="/booth" className="cta">
+                製品を見る・試算する
+              </Link>
+            </p>
+          </div>
+        </div>
         <div className="card-grid">
           <div className="card product-card">
             <div className="product-visual">
               <svg
                 viewBox="0 0 320 200"
                 role="img"
-                aria-label="450mmモジュールの組み合わせ平面図"
+                aria-label="1畳モデル（2×4モジュール）の平面図"
               >
-                <rect x="70" y="20" width="180" height="160" className="dg-frame" />
-                <line x1="115" y1="20" x2="115" y2="180" className="dg-grid" />
+                <rect x="115" y="20" width="90" height="160" className="dg-frame" />
                 <line x1="160" y1="20" x2="160" y2="180" className="dg-grid" />
-                <line x1="205" y1="20" x2="205" y2="180" className="dg-grid" />
-                <line x1="70" y1="60" x2="250" y2="60" className="dg-grid" />
-                <line x1="70" y1="100" x2="250" y2="100" className="dg-grid" />
-                <line x1="70" y1="140" x2="250" y2="140" className="dg-grid" />
-                <rect x="138" y="176" width="44" height="8" className="dg-door" />
+                <line x1="115" y1="60" x2="205" y2="60" className="dg-grid" />
+                <line x1="115" y1="100" x2="205" y2="100" className="dg-grid" />
+                <line x1="115" y1="140" x2="205" y2="140" className="dg-grid" />
+                <rect x="115" y="176" width="90" height="8" className="dg-door" />
               </svg>
             </div>
             <h3>
-              防音ブース <span className="badge">試作中</span>
+              防音ブース 1畳モデル <span className="badge">試作中</span>
             </h3>
             <p>
-              重低音の映画・音楽を、家で周囲を気にせず体で感じるための組み立て式ブース。欲しい大きさに組めて、分解して移設もできます。
+              一人で集中するスペースに。ゲームや通話、楽器の練習など、省スペースで置けるモデルです。
             </p>
             <p className="product-price">
-              2畳タイプ 199,000円〜<small>（目安）</small>
+              見積もり<small>（大きさに応じて）</small>
             </p>
             <p>
               <Link href="/booth" className="more">
@@ -54,46 +87,28 @@ export default function Home() {
               <svg
                 viewBox="0 0 320 200"
                 role="img"
-                aria-label="穴あきプレートの図解"
+                aria-label="防音ボックス（被せるカバー）のイメージ図"
               >
-                <rect x="80" y="25" width="160" height="150" rx="10" className="dg-plate" />
-                <circle cx="112" cy="57" r="12" className="dg-hole" />
-                <circle cx="208" cy="57" r="12" className="dg-hole" />
-                <circle cx="112" cy="143" r="12" className="dg-hole" />
-                <circle cx="208" cy="143" r="12" className="dg-hole" />
-                <line x1="80" y1="100" x2="240" y2="100" className="dg-center" />
-                <line x1="160" y1="25" x2="160" y2="175" className="dg-center" />
+                <rect x="95" y="55" width="130" height="105" rx="8" className="dg-frame" />
+                <line x1="95" y1="85" x2="225" y2="85" className="dg-grid" />
+                <line x1="95" y1="115" x2="225" y2="115" className="dg-grid" />
+                <path d="M238 78c7 8 7 20 0 28M248 70c11 13 11 29 0 42" className="dg-sound" />
+                <rect x="140" y="160" width="40" height="10" className="dg-door" />
               </svg>
             </div>
             <h3>
-              CADジェネレーター <span className="badge">公開中</span>
+              防音ボックス <span className="badge">開発中</span>
             </h3>
             <p>
-              作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール。CADが使えなくても、部品づくりを始められます。
+              うるさいものにポンっと被せる、小型の防音カバー。音の出る機器や装置だけを覆って、まわりへの音漏れを抑えます。
+            </p>
+            <p className="product-price">
+              準備中<small>（詳細はお問い合わせ）</small>
             </p>
             <p>
-              <Link href="/cad-generator" className="more">
-                ［実際に触ってみる →］
+              <Link href="/booth#box" className="more">
+                ［詳しく見る →］
               </Link>
-            </p>
-          </div>
-          <div className="card product-card">
-            <div className="product-visual">
-              <svg
-                viewBox="0 0 320 200"
-                role="img"
-                aria-label="仮想世界への入口のイメージ図"
-              >
-                <rect x="85" y="20" width="150" height="160" rx="14" className="dg-portal-outer" />
-                <rect x="110" y="40" width="100" height="120" rx="10" className="dg-portal-mid" />
-                <rect x="133" y="58" width="54" height="84" rx="8" className="dg-portal-inner" />
-              </svg>
-            </div>
-            <h3>
-              ゲーム制作 <span className="badge">構想中</span>
-            </h3>
-            <p>
-              防音ブースの先にある「仮想世界への入口」の構想とあわせて、AIと一緒に作るゲームを柱の一つに据えています。詳細は順次公開予定です。
             </p>
           </div>
         </div>
