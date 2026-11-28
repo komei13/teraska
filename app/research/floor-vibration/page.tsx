@@ -15,6 +15,17 @@ export default function FloorVibrationPage() {
         研究ノート ― 防音ブースの床に何を敷くべきか、素材の側から検討しました。
       </p>
 
+      <figure className="figure-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/research-floor.webp"
+          alt="防音ブースの床の層構成を示す断面イメージ図"
+        />
+        <figcaption>
+          床の層構成のイメージ図。下から建物の床、防振シート（全面）、フレームのレール下にだけ入れる防振材、合板の床パネル、カーペットタイル。
+        </figcaption>
+      </figure>
+
       <section className="block">
         <h2>重低音は、床を伝わる</h2>
         <p>
