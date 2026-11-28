@@ -1,21 +1,128 @@
-import type { Metadata } from "next";
-import ContactForm from "../components/ContactForm";
+import type { Metadata} from "next";
+import { CONTACT_EMAIL, mailtoUrl} from "../components/estimate";
 
 export const metadata: Metadata = {
-  title: "問い合わせ",
-  description:
-    "TERASKAへのお問い合わせ・見積もり相談のページ（フォームは準備中）。",
+title: "Q&A・問い合わせ",
+description:
+"TERASKAの防音ブースについて、よくある質問（Q&A）をまとめたページです。購入・支払い・発送・キャンセル、組み立てやサイズの選び方など。ここにないご質問はメールでお問い合わせください。",
 };
 
 export default function ContactPage() {
-  return (
-    <div className="container">
-      <h1 className="page-title">問い合わせ</h1>
-      <p className="page-lead">
-        製品のこと、見積もりの相談など、お気軽にお問い合わせください。
-      </p>
+return (
+<div className="container">
+<h1 className="page-title">Q&A（よくある質問）</h1>
+<p className="page-lead">
+購入・支払い・発送のこと、組み立てやサイズの選び方など、よくある質問をまとめています。ここにないご質問は、メールでお気軽にお問い合わせください。
+</p>
 
-      <ContactForm />
-    </div>
-  );
+<section className="block">
+<h2>購入・支払い・発送について</h2>
+<dl>
+<div className="faq-item">
+<dt>どうやって購入できますか？</dt>
+<dd>
+TERASKA BASE
+2（2畳モデル）は、製品ページの「購入する」ボタンから、そのまま購入手続きに進めます（決済はStripeの決済ページで行います）。1畳モデル・防音ボックス・カスタムは見積もり制です。見積もりリストに内容を入れて、メールでご相談ください。
+</dd>
+</div>
+<div className="faq-item">
+<dt>支払い方法は何がありますか？</dt>
+<dd>
+クレジットカード等による決済（Stripe）です。注文確定時に全額をお支払いいただく形で、製作・発送に進みます。
+</dd>
+</div>
+<div className="faq-item">
+<dt>発送はいつですか？送料はかかりますか？</dt>
+<dd>
+注文確定後、1週間以内に発送します。価格は送料込みです（別途送料はかかりません）。配送は日本国内のみです。
+</dd>
+</div>
+<div className="faq-item">
+<dt>キャンセルや返品はできますか？</dt>
+<dd>
+製作開始前であれば、キャンセルできます（全額返金します）。受注生産のため、製作開始後のキャンセル・返品は原則としてお受けできません。商品到着後のお客様都合の返品もお受けできませんが、不良・破損・品違いの場合は、到着後7日以内にメールでご連絡ください。修理・交換・返金で対応します。
+</dd>
+</div>
+</dl>
+</section>
+
+<section className="block">
+<h2>組み立て・製品について</h2>
+<dl>
+<div className="faq-item">
+<dt>自分で組み立てられますか？</dt>
+<dd>
+はい。TERASKAのブースは組み立て式で、ご自身で組み立てていただく製品です。アルミフレームにパネルをジョイント材で固定していく仕組みで、シンプルに設計しています。「自分で作る」こと自体も楽しめるようになっています。
+</dd>
+</div>
+<div className="faq-item">
+<dt>石膏ボードを自分で切る必要はありますか？</dt>
+<dd>
+ありません。石膏ボードはTERASKAでカットして発送します。白い粉の出る切断作業を自宅でしなくて済むので、届いたらそのまま組み立てられます。
+</dd>
+</div>
+<div className="faq-item">
+<dt>内側の仕上げはどうなっていますか？</dt>
+<dd>
+内側には、吸音材や仕上げ材をご自身で貼って仕上げられます。使い方や好みに合わせて、壁を替えたり機器を足したりしながら、少しずつ自分の空間に育てていける設計です。
+</dd>
+</div>
+<div className="faq-item">
+<dt>机は付いていますか？</dt>
+<dd>
+標準仕様に机は含まれていません。ブースの骨格フレームを活かして、後から机や棚、モニターアームなどを取り付けて拡張できます（足りない部材だけを足す考え方です）。カスタム防音室では、オプションとして机を選ぶこともできます。
+</dd>
+</div>
+<div className="faq-item">
+<dt>サイズはどこまで選べますか？</dt>
+<dd>
+1〜2畳規模が基本です。カスタムの場合は、幅・奥行を大判パネル1枚（900mm）単位で選べます（900／1,800／2,700mm）。高さは1,800mmで固定です。自由な寸法指定は受けていないので、まずは標準の1畳モデル・TERASKA
+BASE 2か、900mm単位の組み合わせでご検討ください。製品ページのコンフィギュレーターで、選んだ大きさの構成を確認できます。
+</dd>
+</div>
+<div className="faq-item">
+<dt>賃貸の部屋でも置けますか？</dt>
+<dd>
+ブースは建物の床に固定せず、防振シートの上に置く構造です。床への穴あけや固定工事は要りません。ただし、設置できるかどうかはお住まいの物件の規約もあわせてご確認ください。
+</dd>
+</div>
+<div className="faq-item">
+<dt>分解して引っ越しできますか？</dt>
+<dd>
+できます。フレームとパネルに分解して運び、引っ越し先で組み直せる設計です。壁パネルを替えれば、移設先の部屋に合わせた大きさに組み直すこともできます。
+</dd>
+</div>
+<div className="faq-item">
+<dt>音はどれくらい防げますか？</dt>
+<dd>
+性能は現在、試作で検証を進めている段階です。実測の裏付けが揃うまでは、数値での公表はしていません。展示では、ブースの中の体験と、ドアの開閉による外への聞こえ方の違いを、実際に確かめていただけます。
+</dd>
+</div>
+</dl>
+</section>
+
+<section className="block" id="contact">
+<h2>メールでのお問い合わせ</h2>
+<div className="card">
+<p>
+ここにないご質問、見積もりの相談、置きたい場所や大きさの相談、展示・体験のことなどは、メールでお問い合わせください。
+</p>
+<p>
+メールアドレス：<strong>{CONTACT_EMAIL}</strong>
+</p>
+<p>
+<a
+className="cta"
+href={mailtoUrl("問い合わせ", "")}
+>
+メールで問い合わせる
+</a>
+</p>
+<p>
+見積もりリストやコンフィギュレーターから進む場合は、内容が本文に入ったメール作成画面が開きます。そのまま送信してください。
+</p>
+</div>
+</section>
+</div>
+);
 }
