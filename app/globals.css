@@ -102,6 +102,37 @@ main {
   text-decoration: underline;
 }
 
+/* ナビ内の別サービス（CADジェネレーター）はピル型で区別する */
+.site-nav .nav-service {
+  margin-left: 10px;
+}
+
+.site-nav .nav-service a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid #1d4ed8;
+  border-radius: 999px;
+  padding: 4px 13px;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.site-nav .nav-service a small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: #1d4ed8;
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.site-nav .nav-service a:hover {
+  text-decoration: none;
+  background: #e4ecfd;
+}
+
 /* フッター */
 .site-footer {
   background: var(--surface);
@@ -124,10 +155,23 @@ main {
   letter-spacing: 0.08em;
 }
 
-.site-footer nav ul {
+/* フッター：製品／サービス／TERASKA のグループ分け */
+.footer-groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: 10px 48px;
+}
+
+.footer-group h3 {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.footer-group ul {
+  display: grid;
+  gap: 4px;
   list-style: none;
 }
 
@@ -1071,6 +1115,49 @@ section.block li {
   margin-top: 14px;
 }
 
+.cfg-field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+/* カスタム寸法：900mm単位のステップ選択 */
+.cfg-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cfg-step {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 4px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cfg-step small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.cfg-step:hover {
+  border-color: #b9cdc0;
+}
+
+.cfg-step.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .cfg-field label {
   display: block;
   font-weight: 700;
@@ -1567,6 +1654,40 @@ section.block li {
 .sec-teal {
   --sec: #0f766e;
   --sec-soft: #e0f2f0;
+}
+
+/* もう一つのサービス（CADジェネレーター）：製品の動線と分離した独立セクション */
+.sec-eyebrow {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--sec, var(--accent));
+  margin-bottom: 2px;
+}
+
+.home section.block.service-sec {
+  background: var(--sec-soft);
+  border: 2px solid var(--sec);
+  border-radius: 18px;
+  padding: 34px 30px;
+}
+
+.service-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 26px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .service-body {
+    grid-template-columns: 1fr;
+  }
+
+  .home section.block.service-sec {
+    padding: 26px 20px;
+  }
 }
 
 /* トップ下部セクション：大きな見出しとはっきりした区切り */
