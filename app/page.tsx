@@ -17,22 +17,16 @@ export default function Home() {
       <section className="block">
         <h2>製品</h2>
         <div className="card product-card featured">
-          <div className="product-visual">
-            <svg
-              viewBox="0 0 320 200"
-              role="img"
-              aria-label="2畳モデル（4×4モジュール）の平面図"
-            >
-              <rect x="70" y="20" width="180" height="160" className="dg-frame" />
-              <line x1="115" y1="20" x2="115" y2="180" className="dg-grid" />
-              <line x1="160" y1="20" x2="160" y2="180" className="dg-grid" />
-              <line x1="205" y1="20" x2="205" y2="180" className="dg-grid" />
-              <line x1="70" y1="60" x2="250" y2="60" className="dg-grid" />
-              <line x1="70" y1="100" x2="250" y2="100" className="dg-grid" />
-              <line x1="70" y1="140" x2="250" y2="140" className="dg-grid" />
-              <rect x="70" y="176" width="90" height="8" className="dg-door" />
-            </svg>
-          </div>
+          <figure className="product-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/booth-2jo.webp"
+              alt="防音ブース 2畳モデルの製品イメージ"
+            />
+            <figcaption>
+              画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+            </figcaption>
+          </figure>
           <div className="product-body">
             <h3>
               防音ブース 2畳モデル <span className="pop-badge">おすすめ</span>{" "}
@@ -53,20 +47,16 @@ export default function Home() {
         </div>
         <div className="card-grid">
           <div className="card product-card">
-            <div className="product-visual">
-              <svg
-                viewBox="0 0 320 200"
-                role="img"
-                aria-label="1畳モデル（2×4モジュール）の平面図"
-              >
-                <rect x="115" y="20" width="90" height="160" className="dg-frame" />
-                <line x1="160" y1="20" x2="160" y2="180" className="dg-grid" />
-                <line x1="115" y1="60" x2="205" y2="60" className="dg-grid" />
-                <line x1="115" y1="100" x2="205" y2="100" className="dg-grid" />
-                <line x1="115" y1="140" x2="205" y2="140" className="dg-grid" />
-                <rect x="115" y="176" width="90" height="8" className="dg-door" />
-              </svg>
-            </div>
+            <figure className="product-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/booth-1jo.webp"
+                alt="防音ブース 1畳モデルの製品イメージ"
+              />
+              <figcaption>
+                画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+              </figcaption>
+            </figure>
             <h3>
               防音ブース 1畳モデル <span className="badge">試作中</span>
             </h3>
@@ -83,31 +73,55 @@ export default function Home() {
             </p>
           </div>
           <div className="card product-card">
-            <div className="product-visual">
-              <svg
-                viewBox="0 0 320 200"
-                role="img"
-                aria-label="防音ボックス（被せるカバー）のイメージ図"
-              >
-                <rect x="95" y="55" width="130" height="105" rx="8" className="dg-frame" />
-                <line x1="95" y1="85" x2="225" y2="85" className="dg-grid" />
-                <line x1="95" y1="115" x2="225" y2="115" className="dg-grid" />
-                <path d="M238 78c7 8 7 20 0 28M248 70c11 13 11 29 0 42" className="dg-sound" />
-                <rect x="140" y="160" width="40" height="10" className="dg-door" />
-              </svg>
-            </div>
+            <figure className="product-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/sound-box.webp"
+                alt="防音ボックスの製品イメージ"
+              />
+              <figcaption>
+                画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+              </figcaption>
+            </figure>
             <h3>
               防音ボックス <span className="badge">開発中</span>
             </h3>
             <p>
-              うるさいものにポンっと被せる、小型の防音カバー。音の出る機器や装置だけを覆って、まわりへの音漏れを抑えます。
+              うるさいものにポンっと被せる、小型の防音カバー。標準サイズは60×60×60cm（仮）。音の出る機器や装置だけを覆って、まわりへの音漏れを抑えます。
             </p>
             <p className="product-price">
-              準備中<small>（詳細はお問い合わせ）</small>
+              見積もり<small>（詳細はお問い合わせ）</small>
             </p>
             <p>
               <Link href="/booth#box" className="more">
                 ［詳しく見る →］
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        <div className="card custom-banner">
+          <figure className="product-photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/booth-custom.webp"
+              alt="カスタム防音室の室内イメージ"
+            />
+            <figcaption>
+              画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+            </figcaption>
+          </figure>
+          <div className="product-body">
+            <h3>
+              カスタム防音室／カスタム防音ボックス{" "}
+              <span className="pop-badge">寸法・オプション自由</span>
+            </h3>
+            <p>
+              置く場所に合わせて寸法を指定し、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
+            </p>
+            <p>
+              <Link href="/booth#configurator" className="cta">
+                コンフィギュレーターで試す
               </Link>
             </p>
           </div>
@@ -119,15 +133,22 @@ export default function Home() {
         <p>
           主役は、ブースの中で起きる体験です。サブウーファーを切らなくていい映画、音量を気にしない夜のゲーム、家の中に生まれる「思い切り音を出せる場所」。周囲を気にせず熱中できる時間が、暮らしの中に戻ってきます。
         </p>
-        <div className="video-frame">
-          <span className="video-play" aria-hidden="true">
-            ▶
-          </span>
-          <p className="video-frame-title">体験動画</p>
-          <p>
-            防音ブースの中で重低音の映画を体験する動画を、試作の完成と12月の展示に合わせて掲載していきます。
-          </p>
-        </div>
+        <figure className="video-figure">
+          <video
+            className="video-real"
+            src="/images/booth-life.mp4"
+            poster="/images/booth-2jo.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="防音ブースの中の体験イメージ動画"
+          />
+          <figcaption>
+            体験イメージ動画です（試作中のため、実際の製品とは異なる場合があります）。実物の映像は、試作の完成と12月の展示に合わせて差し替えていきます。
+          </figcaption>
+        </figure>
         <div className="card-grid scene-grid">
           <div className="card">
             <svg viewBox="0 0 48 48" role="img" aria-label="スピーカーのアイコン" className="scene-icon">
