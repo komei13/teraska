@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EstimateBadge from "./components/EstimateBadge";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ const FOOTER_GROUPS = [
       { href: "/about", label: "TERASKAについて" },
       { href: "/news", label: "お知らせ" },
       { href: "/research", label: "研究ノート" },
+      { href: "/estimate", label: "見積もりリスト" },
       { href: "/contact", label: "問い合わせ" },
     ],
   },
@@ -62,6 +64,7 @@ export default function RootLayout({
                     <Link href={item.href}>{item.label}</Link>
                   </li>
                 ))}
+                <EstimateBadge />
                 <li className="nav-service">
                   <Link href="/cad-generator">
                     <small>サービス</small>CADジェネレーター
