@@ -1,10 +1,11 @@
 import Link from "next/link";
 import HeroSlider from "./components/HeroSlider";
 import AddToEstimateButton from "./components/AddToEstimateButton";
+import BuyButton from "./components/BuyButton";
 import type { EstimateItemInput } from "./components/estimate";
 
 const EST_2JO: EstimateItemInput = {
-  name: "防音ブース 2畳モデル",
+  name: "TERASKA BASE 2",
   size: "1800 × 1800 × 高さ1800mm",
   options: [],
   summary: [
@@ -12,7 +13,7 @@ const EST_2JO: EstimateItemInput = {
     "ジョイント材 約30個",
     "石膏ボードはTERASKAでカットして発送",
   ],
-  priceNote: "199,000円〜（目安）",
+  priceNote: "199,000円（税込・送料込み）",
 };
 
 const EST_1JO: EstimateItemInput = {
@@ -47,14 +48,14 @@ export default function Home() {
       <section className="block sec sec-green">
         <h2>製品ラインアップ</h2>
         <p>
-          TERASKAの製品は、この4つです。標準モデルをそのまま買うのが基本で、迷ったら2畳モデル。置く場所や使い方に合わせて変えたい方は、カスタムも選べます。
+          TERASKAの製品は、この4つです。標準モデルをそのまま買うのが基本で、迷ったらTERASKA BASE 2。置く場所や使い方に合わせて変えたい方は、カスタムも選べます。
         </p>
         <div className="card product-card featured">
           <figure className="product-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/booth-2jo.webp"
-              alt="防音ブース 2畳モデルの製品イメージ"
+              alt="TERASKA BASE 2の製品イメージ"
             />
             <figcaption>
               ※画像は完成イメージです
@@ -62,19 +63,17 @@ export default function Home() {
           </figure>
           <div className="product-body">
             <h3>
-              防音ブース 2畳モデル <span className="pop-badge">おすすめ</span>{" "}
+              TERASKA BASE 2 <span className="pop-badge">おすすめ</span>{" "}
               <span className="badge">試作中</span>
             </h3>
             <p>
-              定番の本命モデル。<strong>これを買うだけで、最初から完璧に使える</strong>重低音特化の防音室です。フレーム・パネル・ジョイントなど必要なものが揃ったセットで、石膏ボードはカット済みで届くので、届いたら組むだけ。迷ったら、まずこれです。
+              定番の本命モデル（2畳）。<strong>これを買うだけで、最初から完璧に使える</strong>重低音特化の防音室です。フレーム・パネル・ジョイントなど必要なものが揃ったセットで、石膏ボードはカット済みで届くので、届いたら組むだけ。迷ったら、まずこれです。
             </p>
             <p className="product-price">
-              199,000円〜<small>（目安）</small>
+              199,000円<small>（税込・送料込み）</small>
             </p>
             <p>
-              <Link href="/contact" className="cta">
-                購入・見積もりの相談をする
-              </Link>{" "}
+              <BuyButton>購入する</BuyButton>{" "}
               <AddToEstimateButton item={EST_2JO} />{" "}
               <Link href="/booth" className="more">
                 ［詳しく見る →］
@@ -240,8 +239,9 @@ export default function Home() {
           </Link>
         </p>
         <p>
-          <Link href="/contact" className="cta">
-            購入・見積もりの相談をする
+          <BuyButton>TERASKA BASE 2を購入する</BuyButton>{" "}
+          <Link href="/contact" className="more">
+            ［Q&A・メールで相談する →］
           </Link>
         </p>
       </section>
@@ -275,13 +275,13 @@ export default function Home() {
       </section>
 
       <section className="block sec sec-teal">
-        <h2>お問い合わせ</h2>
+        <h2>Q&A・お問い合わせ</h2>
         <p>
-          防音ブースの購入・見積もりの相談、置きたい場所や大きさの相談、展示・体験のことなど、お気軽にお問い合わせください。「自分の部屋に置けるだろうか」という段階のご相談も歓迎です。
+          よくある質問はQ&Aページにまとめています。購入・見積もりの相談、置きたい場所や大きさの相談、展示・体験のことなど、ここにない内容はメール（teraska.fukui@gmail.com）でお気軽にどうぞ。「自分の部屋に置けるだろうか」という段階のご相談も歓迎です。
         </p>
         <p>
           <Link href="/contact" className="cta">
-            問い合わせページへ
+            Q&Aページへ
           </Link>
         </p>
       </section>
