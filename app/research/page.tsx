@@ -61,6 +61,17 @@ export default function ResearchPage() {
             </p>
           </div>
           <div className="card">
+            <h3>ジョイント材は、締めて壊れないか</h3>
+            <p>
+              実際に使うジョイント材の実寸を測り、締め付けで破断しないか、使い続けているうちに緩んだりしないかを計算で確かめた記録です。押さえる部分の厚み17.5mmが要るのか、PETGとアルミでどう結論が分かれるのかを検討しました。
+            </p>
+            <p>
+              <Link href="/research/joint-strength" className="more">
+                ［読む →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
             <h3>重低音に効く壁は、質量と固定でできている</h3>
             <p>
               低い音を止めるのは、厚い吸音材より重いパネルです。そのパネルをどう固定するか。TERASKAのジョイント材と、パネルを構造として働かせる考え方について。
