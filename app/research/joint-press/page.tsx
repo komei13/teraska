@@ -15,6 +15,17 @@ export default function JointPressPage() {
         研究ノート ― ジョイント材の「押さえ」が何ミリあれば足りるのか、計算で決めた話。
       </p>
 
+      <figure className="figure-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/research-joint.webp"
+          alt="L字型のジョイント材が石膏ボードをアルミフレームに押し付ける部分の断面イメージ図"
+        />
+        <figcaption>
+          ジョイント材がボードを押さえる部分のイメージ図。フレームにボルトで固定したL字の部材が、ボードの縁をフレーム側へ押し付ける。
+        </figcaption>
+      </figure>
+
       <section className="block">
         <h2>挟むだけでは、音は漏れる</h2>
         <p>
