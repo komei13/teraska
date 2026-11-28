@@ -85,11 +85,14 @@ module.exports = async function handler(req, res) {
 
   let rows;
   try {
+    const headers = { apikey: supabaseKey };
+    // 新形式キー（sb_secret_〜）は JWT ではないため、Bearer に入れると
+    // PostgREST が拒否する。従来の JWT 形式キー（eyJ〜）の時だけ付ける
+    if (supabaseKey.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${supabaseKey}`;
+    }
     const r = await fetch(`${supabaseUrl}/rest/v1/orders?${params.toString()}`, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
+      headers,
     });
     if (!r.ok) throw new Error(`Supabase query failed: ${r.status}`);
     rows = await r.json();
