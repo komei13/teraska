@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | TERASKA",
   },
   description:
-    "重低音の映画・音楽を家で思い切り楽しむための組み立て式防音ブースと、使う人が育てられるフレームシステムをつくるTERASKAの公式サイト。",
+    "AIと協力して未来を切り開くものづくりの会社、TERASKAの公式サイト。最初のプロダクトは、重低音の映画・音楽を家で思い切り楽しむための組み立て式防音ブースです。",
 };
 
 const NAV_ITEMS = [
