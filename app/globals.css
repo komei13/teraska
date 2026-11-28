@@ -297,6 +297,21 @@ section.block li {
   margin: 16px 0;
 }
 
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.faq-item dt {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.faq-item dd {
+  margin: 0;
+}
+
 /* 価格ボックス */
 .price-box {
   background: var(--surface);
