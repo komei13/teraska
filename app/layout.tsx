@@ -38,6 +38,7 @@ const FOOTER_GROUPS = [
       { href: "/news", label: "お知らせ" },
       { href: "/research", label: "研究ノート" },
       { href: "/estimate", label: "見積もりリスト" },
+      { href: "/order", label: "注文照会" },
       { href: "/contact", label: "Q&A" },
     ],
   },
