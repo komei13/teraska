@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>CADジェネレーター試作 — 作りたい形から選ぶ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#eef0ec; --panel:#ffffff; --panel2:#f7f7f3; --ink:#1a1e1c; --muted:#5c6660;
+--line:#d8dcd4; --accent:#c2410c; --accent-ink:#fff; --teal:#0f766e; --warn-bg:#fef3c7; --warn-ink:#92400e;
+--chip:#1a1e1c; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#131614; --panel:#1d211f; --panel2:#242926; --ink:#eceee9; --muted:#9aa69e; --line:#333a35; --warn-bg:#3a2e12; --warn-ink:#fcd34d; --chip:#eceee9;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:36px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+header.top{padding:10px 0 18px;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:0;font-weight:900;letter-spacing:-.02em}
+header.top h1 span{color:var(--accent)}
+header.top p{margin:10px 0 0;color:var(--muted);max-width:720px;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:16px;margin-top:16px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-h{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-h h2{font-size:15px;margin:0;font-weight:900}
+.card-h small{color:var(--muted);font-size:12px}
+.presets{display:flex;gap:8px;padding:0 16px 12px;flex-wrap:wrap}
+.preset{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink)}
+.preset.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 16px 16px}
+legend{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent);padding:0 4px}
+.row{margin:12px 0}
+.row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.row-top label{font-size:14px;font-weight:700}
+.num{display:flex;align-items:center;gap:4px}
+.num input{width:76px;text-align:right;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}
+.num select{font-family:inherit;font-weight:700;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}
+.num em{font-style:normal;font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+input[type="range"]{width:100%;accent-color:var(--accent);min-height:28px}
+.hint{font-size:12px;color:var(--muted);margin-top:2px}
+#viewerWrap{position:relative;background:#101312;border-radius:0}
+#viewer{width:100%;height:440px;display:block;touch-action:none}
+@media (max-width:860px){ #viewer{height:340px}}
+.viewer-tools{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.vbtn{background:rgba(255,255,255,.92);color:#111;border:0;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.viewer-tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;padding:6px 9px;border-radius:999px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+@media (max-width:560px){.summary{grid-template-columns:1fr 1fr}}
+.sum{padding:12px 14px;border-right:1px solid var(--line)}
+.sum:last-child{border-right:0}
+.sum b{display:block;font-family:"JetBrains Mono",monospace;font-size:16px;line-height:1.25}
+.sum span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.warn{display:none;margin:0 16px 14px;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700}
+.warn.show{display:block}
+.actions{padding:0 16px 16px;display:grid;gap:10px}
+.btn-primary{width:100%;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:16px;font-size:16px;font-weight:900;cursor:pointer}
+.btn-primary:active{transform:translateY(1px)}
+.btn-sub{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;font-weight:700;cursor:pointer}
+.file-note{font-size:12px;color:var(--muted);text-align:center;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.article{padding:18px}
+.article h2{margin:0 0 8px;font-size:18px;font-weight:900}
+.article h3{margin:16px 0 6px;font-size:14px}
+.article p,.article li{font-size:14px;color:var(--ink)}
+.article p{color:#2c332f}
+@media (prefers-color-scheme: dark){.article p{color:#c9cfc8}}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted)}
+td b{font-family:"JetBrains Mono",monospace}
+.verdict{border-left:4px solid var(--teal);background:var(--panel2);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14px}
+footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
+.mono{font-family:"JetBrains Mono",monospace}
+.step-sec{margin-top:16px}
+.uses{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.use{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit}
+.use:active{border-color:var(--accent);color:var(--accent)}
+.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 4px}
+@media (max-width:860px){.bases{grid-template-columns:repeat(2,1fr)}}
+.base{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font-family:inherit}
+.base svg{width:64px;height:48px;color:var(--muted);flex:none}
+.base b{font-size:14px;line-height:1.3}
+.base .desc{font-size:12px;color:var(--muted);line-height:1.55}
+.base .st{font-family:"JetBrains Mono",monospace;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-top:auto}
+.base .st.live{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.base.sel{border-color:var(--accent);background:var(--panel)}
+.base.sel svg{color:var(--accent)}
+.base-note{margin:10px 16px 16px;background:var(--panel2);border-radius:10px;padding:12px 14px;font-size:13px}
+.history{border-top:1px solid var(--line);padding:14px 16px 16px}
+.history h3{margin:0 0 4px;font-size:13px;font-weight:900}
+.history p{margin:0 0 10px;font-size:12px;color:var(--muted)}
+.hist-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;background:var(--panel2)}
+.hist-item .meta{flex:1;min-width:0}
+.hist-item .meta b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-item .meta span{font-size:11px;color:var(--muted);font-family:"JetBrains Mono",monospace}
+.hist-item button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;flex:none}
+.loop-note{margin:10px 16px 0;font-size:12.5px;color:var(--muted);background:var(--panel2);border-radius:10px;padding:10px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
+<p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。</p>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 6種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">UNIT: mm</span><span class="badge">v3 PROTOTYPE</span></div>
+</header>
+
+<!-- STEP 1: base picker -->
+<section class="card step-sec" aria-label="ベース選択">
+<div class="card-h"><h2>STEP 1 — 何を作るか選ぶ</h2><small>用途からでも、形からでも</small></div>
+<div class="uses" id="uses">
+<button class="use" data-base="plate">部品を固定したい</button>
+<button class="use" data-base="lbracket">角を直角に留めたい</button>
+<button class="use" data-base="box">入れ物・ケースが欲しい</button>
+<button class="use" data-base="cylinder">丸い部品・スペーサーが欲しい</button>
+<button class="use" data-base="shelf">棚板・壁パネルを作りたい</button>
+<button class="use" data-base="flange">円盤で固定したい</button>
+</div>
+<div class="bases" id="bases">
+<button class="base sel" data-base="plate">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="10" width="48" height="28" rx="2"/><circle cx="20" cy="18" r="3.2"/><circle cx="32" cy="18" r="3.2"/><circle cx="44" cy="18" r="3.2"/><circle cx="20" cy="30" r="3.2"/><circle cx="32" cy="30" r="3.2"/><circle cx="44" cy="30" r="3.2"/></svg>
+<b>穴あきプレート</b><span class="desc">板に穴を開ける基本形。ボルトゲージ、取付板、ジョイント材の試作はここから</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="lbracket">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 H26 V34 H50 V42 H18 Z"/><circle cx="22" cy="16" r="3"/><circle cx="38" cy="38" r="3"/></svg>
+<b>L字ブラケット</b><span class="desc">直角に曲げた固定金具。フレーム同士や、壁・天板への取り付けに</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="box">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="14" y="20" width="34" height="20"/><path d="M14 20 L22 12 H56 L48 20"/><path d="M48 20 L56 12 V32 L48 40"/></svg>
+<b>箱・ケース</b><span class="desc">底と壁のある入れ物。基板ケース、小物入れ、防音ブースの小箱に</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="cylinder">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="32" cy="13" rx="17" ry="5"/><path d="M15 13 V35"/><path d="M49 13 V35"/><path d="M15 35 A17 5 0 0 0 49 35"/><ellipse cx="32" cy="13" rx="6" ry="2"/></svg>
+<b>円柱・スペーサー</b><span class="desc">丸棒・筒の形。スペーサー、軸、ノブの原型に</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="shelf">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="13" width="52" height="22"/><path d="M23 13 V35 M41 13 V35"/><path d="M12 35 V43 M52 35 V43"/></svg>
+<b>棚板・パネル</b><span class="desc">大きめの板＋補強リブ。棚板や、防音ブースの壁パネルの検討に</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="flange">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="24" r="17"/><circle cx="32" cy="24" r="6"/><circle cx="32" cy="13.5" r="2.4"/><circle cx="32" cy="34.5" r="2.4"/><circle cx="21.5" cy="24" r="2.4"/><circle cx="42.5" cy="24" r="2.4"/></svg>
+<b>丸フランジ</b><span class="desc">円板＋円周上のボルト穴。回転軸まわりや配管の固定に</span><span class="st live">生成できる</span>
+</button>
+</div>
+<div class="base-note" id="baseNote"></div>
+</section>
+
+<div class="layout">
+<!-- Controls -->
+<section class="card" aria-label="パラメータ">
+<div class="card-h"><h2>STEP 2 — 寸法を決める</h2><small id="currentBase">ベース：穴あきプレート</small></div>
+<div class="presets" id="presets"></div>
+<p style="margin:0;padding:0 16px 10px;font-size:12px;color:var(--muted)">数値を変えるとプレビューがその場で更新される。まずはプリセットで大まかな形を掴んでから詰めるのが早い。ベースを切り替えても、各ベースの寸法はそのまま残る。</p>
+<div id="paramHost"></div>
+<div class="warn" id="warn"></div>
+<div class="actions">
+<button class="btn-primary" id="dlStl">STLをダウンロード（3Dプリント用）</button>
+<button class="btn-sub" id="dlScript">FreeCAD用スクリプト（.py）をダウンロード — STEP生成用</button>
+<button class="btn-sub" id="copySpec">仕様テキストをコピー（見積もり・相談用）</button>
+<p class="file-note" id="copyMsg">STLはそのままスライスへ。STEPが要る場合は .py をFreeCADで開いて実行すると、同じ形の .step と .stl が出る。</p>
+</div>
+<div class="history">
+<h3>試行履歴 — 「出す → 直す」を繰り返すための置き場</h3>
+<p>STLを書き出すと自動でここに残る。「戻す」でその時の寸法に復元できる。履歴はこのページを開いている間だけ保持される。</p>
+<button class="btn-sub" id="snapBtn">今の案を履歴に残す</button>
+<div id="histList"></div>
+<p class="file-note" id="histEmpty" style="margin-top:10px">まだ履歴はない。寸法を変えてSTLを出すか、「今の案を履歴に残す」を押して。</p>
+</div>
+</section>
+
+<!-- Preview -->
+<section class="card" aria-label="3Dプレビュー">
+<div class="card-h"><h2>STEP 3 — 3Dで確認して書き出す</h2><small>ドラッグで回転 / ホイール・ピンチでズーム</small></div>
+<div id="viewerWrap">
+<canvas id="viewer"></canvas>
+<div id="fallback2d" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px"></div>
+<div class="viewer-tools"><button class="vbtn" id="resetView">視点をリセット</button><button class="vbtn" id="toggleWire">ワイヤー切替</button></div>
+<div class="viewer-tag" id="viewerTag">120 × 80 × 6 mm</div>
+</div>
+<div class="summary">
+<div class="sum"><span>外形寸法</span><b id="sumDim">120×80×6</b></div>
+<div class="sum"><span>穴の総数（有効）</span><b id="sumHoles">8 穴</b></div>
+<div class="sum"><span>体積の目安</span><b id="sumVol">— cm³</b></div>
+<div class="sum"><span>重さの目安 / アルミ換算</span><b id="sumWeight">— g</b></div>
+</div>
+<div style="padding:14px 16px 16px">
+<p style="margin:0;font-size:13px;color:var(--muted)">警告が出たら、まず穴径・ピッチ・マージンの関係を見直す。穴が形からはみ出す組み合わせは自動で除外して知らせる。実務では「穴中心から端まで最低でも穴径の1倍」は残したいところ。ジョイント材みたいにボルトで押さえる部品は、穴まわりの肉がそのまま信頼性になる。</p>
+<p class="mono" id="holeMap" style="font-size:12px;margin:10px 0 0;white-space:pre-wrap"></p>
+</div>
+</section>
+</div>
+
+<div class="grid2">
+<section class="card article">
+<h2>設計の人は、結局どのファイルが要るのか</h2>
+<p>「作れるデータ」と一口に言っても、渡す相手と加工方法で正解が変わる。このページはSTLに加えて、STEP生成用のFreeCADスクリプトも出せるようにした。本命のSTEPは、手元のFreeCADでスクリプトを実行して作る。</p>
+<table>
+<tr><th>形式</th><th>中身</th><th>主な渡し先</th></tr>
+<tr><td><b>STEP</b>.stp</td><td>ソリッド形状そのもの。寸法を後から測れる</td><td>切削・板金見積もり（meviy等）、金型、他CADへの受け渡し — <b>本命</b></td></tr>
+<tr><td><b>STL</b>.stl</td><td>三角メッシュ。寸法情報なし、単位は慣習でmm</td><td>3Dプリント、スライス、Bambu Studio等</td></tr>
+<tr><td><b>DXF</b>.dxf</td><td>2D輪郭</td><td>レーザー切断、板金展開、ウォータージェット</td></tr>
+<tr><td><b>PDF図面</b></td><td>寸法・公差・材質・表面処理の指示書</td><td>検品、発注の正式記録。人同士の約束は今もこれ</td></tr>
+<tr><td><b>IGES / Parasolid</b></td><td>STEPと同系統の交換形式</td><td>古いCAD環境とのやり取り</td></tr>
+</table>
+<h3>だから出力は二段構えにした</h3>
+<p>ブラウザだけでSTEPを正確に吐くのは重い。なので ①このページで形を決めてSTLを出す → ②STEPが要る時はFreeCAD用スクリプト（.py）をダウンロードし、FreeCADで実行して同じパラメータのSTEP＋STLを生成する、という流れにした。寺崎の「STEP＋STLセットで渡す」運用ともそのまま一致する。スクリプトには寸法がそのまま書かれているので、FreeCAD側で数値を変えて再生成もできる。</p>
+</section>
+
+<section class="card article">
+<h2>これで設計職はなくなるのか？</h2>
+<div class="verdict"><b>結論：単純形状の「作図」は消える。でも設計は消えない。</b> 消えるのは作業、残るのは判断。</div>
+<p>このページが30秒で作るプレートと、設計者が作るプレートは、形が同じでも中身が違う。設計者がやっているのは形を描くことだけじゃなくて、</p>
+<ul>
+<li>なぜ φ6.6 なのか（M6のクリアランス、相手部品の公差との兼ね合い）</li>
+<li>端マージンをいくつ残せば割れない・たわまないか</li>
+<li>押出で作るのか、板金か、切削かで変わる「作れる形」の線引き</li>
+<li>壊れたときに誰が困るか、まで含めた責任の所在</li>
+</ul>
+<p>つまりジェネレーターが広がるほど、「パラメータの正解を決められる人」の価値は上がる。TERASKAのジョイントで言えば、30×30が妥当だという判断そのものが設計。道具はその判断を形にする速度を上げるだけ。</p>
+<h3>余談：Museは何で動いているのか</h3>
+<p>MuseはMeta（FacebookやInstagramの会社）が作ったAIで、エンジンはMetaの <span class="mono">Muse Spark</span> 系モデル。ChatGPTはOpenAIという別会社の製品で、親子関係はない。ライバル同士、が正しい理解。</p>
+<p>動く仕組みは大規模言語モデル（LLM）：大量のテキストで学習したモデルが、会話の文脈から次を予測しながら文章・コード・設計パラメータを組み立てる。このページみたいにFreeCADのスクリプトを書いたり、寸法の相談に乗ったりできるのは、その延長。ただし「学習データ＝誰かの個人データ」ではなく、学習済みモデルの重みとして動いていて、この会話そのものが勝手に学習に使われるわけでもない、という建て付けになっている。</p>
+</section>
+</div>
+
+<footer>原型 v3 — 6種すべてのベースが生成・書き出し対応に。STLはブラウザから直接、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm / STLはバイナリ形式で書き出し</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
+<script>
+(function(){
+"use strict";
+function fmt(n){ var v=Math.round(n*10)/10; return (v%1===0)? String(Math.round(v)) : String(v); }
+function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
+function $(id){ return document.getElementById(id); }
+
+/* ================= schemas ================= */
+function F(key,label,unit,min,max,step,def,group,hint){ return {key:key,label:label,unit:unit,min:min,max:max,step:step,def:def,group:group,hint:hint||null,type:'num'}; }
+function SEL(key,label,options,def,group){ return {key:key,label:label,options:options,def:def,group:group,type:'select'}; }
+
+var BASES = {
+
+plate:{ name:'穴あきプレート', slug:'holed_plate',
+note:'板＋穴の基本形。下のSTEP 2で寸法と穴を決めて、STEP 3で3D確認と書き出しまでいける。ジョイント試作の出発点。',
+fields:[
+F('width','幅 W','mm',40,300,1,120,'プレート外形'),
+F('depth','奥行 D','mm',30,200,1,80,'プレート外形'),
+F('thickness','厚さ t','mm',2,20,0.5,6,'プレート外形'),
+F('holeDia','穴径 φ','mm',3,20,0.1,6.6,'穴仕様','M6ボルトのバカ穴なら φ6.6 が標準クリアランス（中）。'),
+F('cols','穴の列数（横）','個',1,10,1,4,'穴仕様'),
+F('rows','穴の行数（縦）','個',1,8,1,2,'穴仕様'),
+F('pitchX','穴ピッチ X','mm',10,60,1,25,'穴の配置'),
+F('pitchY','穴ピッチ Y','mm',10,60,1,30,'穴の配置'),
+F('margin','端マージン','mm',5,60,1,22,'穴の配置','端マージン＝プレート端から最初の穴中心までの距離。左下の穴を起点にピッチで並べる。')
+],
+presets:[
+{id:'gauge',label:'ボルトゲージ M6',params:{width:120,depth:80,thickness:6,holeDia:6.6,cols:4,rows:2,pitchX:25,pitchY:30,margin:22}},
+{id:'joint',label:'ジョイント試作用',params:{width:90,depth:30,thickness:3,holeDia:6.6,cols:3,rows:1,pitchX:30,pitchY:30,margin:15}},
+{id:'plate',label:'汎用プレート',params:{width:180,depth:120,thickness:8,holeDia:8.5,cols:4,rows:3,pitchX:40,pitchY:40,margin:20}}
+]},
+
+lbracket:{ name:'L字ブラケット', slug:'l_bracket',
+note:'2枚の板を直角に組んだ固定金具。縦面は壁やフレーム側、下面は天板や棚側、と読み替えると寸法が決めやすい。角の重なり部分は一体として扱う。',
+fields:[
+F('width','幅 W','mm',30,200,1,80,'外形'),
+F('legV','縦面の長さ','mm',30,150,1,60,'外形','角から縦面の先端まで'),
+F('legH','下面の長さ','mm',30,150,1,60,'外形','角から下面の先端まで'),
+F('thickness','板厚 t','mm',2,12,0.5,4,'外形'),
+F('holeDia','穴径 φ','mm',3,14,0.1,6.6,'穴仕様'),
+F('holesPerLeg','1面あたりの穴数','個',1,4,1,2,'穴仕様','幅方向に並ぶ穴の数'),
+F('marginW','幅方向マージン','mm',8,60,1,16,'穴仕様','端から最初の穴中心まで'),
+F('pitchW','幅方向ピッチ','mm',15,60,1,30,'穴仕様'),
+F('holePos','穴位置（先端から）','mm',10,60,1,20,'穴仕様','各面の先端（角の反対側）から穴中心まで')
+],
+presets:[
+{id:'frame',label:'フレーム連結 M6',params:{width:80,legV:60,legH:60,thickness:4,holeDia:6.6,holesPerLeg:2,marginW:16,pitchW:30,holePos:20}},
+{id:'wall',label:'壁付け小型',params:{width:50,legV:40,legH:40,thickness:3,holeDia:5.5,holesPerLeg:1,marginW:25,pitchW:30,holePos:15}},
+{id:'top',label:'天板受け',params:{width:120,legV:50,legH:70,thickness:5,holeDia:8.5,holesPerLeg:3,marginW:20,pitchW:35,holePos:22}}
+]},
+
+box:{ name:'箱・ケース', slug:'case_box',
+note:'底板＋4枚の壁＋任意の被せ蓋。内寸は「外形 − 壁厚×2」で決まる。底の穴は配線逃げや固定用。蓋は一体ではなく別パーツとして生成される。',
+fields:[
+F('width','幅 W（外形）','mm',40,300,1,120,'外形'),
+F('depth','奥行 D（外形）','mm',40,200,1,90,'外形'),
+F('height','高さ H（外形）','mm',20,150,1,50,'外形'),
+F('wall','壁・底の厚さ t','mm',1.5,8,0.5,3,'外形'),
+SEL('lid','蓋',['なし','あり（被せ蓋）'],'なし','外形'),
+F('holeDia','底穴径 φ','mm',3,10,0.1,4.5,'底の穴'),
+F('holeCount','底穴の数','個',0,8,1,4,'底の穴','0で穴なし。底の中央寄りに格子状に並ぶ'),
+F('holePitch','底穴ピッチ','mm',15,60,1,30,'底の穴')
+],
+presets:[
+{id:'board',label:'基板ケース',params:{width:120,depth:90,height:50,wall:3,lid:'あり（被せ蓋）',holeDia:4.5,holeCount:4,holePitch:30}},
+{id:'small',label:'小物入れ',params:{width:150,depth:110,height:70,wall:2.5,lid:'なし',holeDia:4.5,holeCount:0,holePitch:30}},
+{id:'booth',label:'防音ブース小箱',params:{width:200,depth:150,height:80,wall:4,lid:'あり（被せ蓋）',holeDia:6.6,holeCount:4,holePitch:40}}
+]},
+
+cylinder:{ name:'円柱・スペーサー', slug:'cylinder',
+note:'中空にすればスペーサーやカラー、中実なら軸やノブの原型。内径0＝中実。PA-CFで刷るなら肉厚（外径−内径）÷2 は2mm以上ほしい。',
+fields:[
+F('outerDia','外径 φ','mm',10,120,0.5,40,'外形'),
+F('innerDia','内径 φ','mm',0,100,0.5,20,'外形','0で中実'),
+F('length','長さ L','mm',5,200,1,30,'外形')
+],
+presets:[
+{id:'spacer',label:'M6スペーサー',params:{outerDia:12,innerDia:6.5,length:20}},
+{id:'collar',label:'軸カラー',params:{outerDia:30,innerDia:15,length:25}},
+{id:'knob',label:'ノブ原型（中実）',params:{outerDia:45,innerDia:0,length:35}}
+]},
+
+shelf:{ name:'棚板・パネル', slug:'panel',
+note:'大きめの板＋下面の補強リブ＋四隅の取付穴。450mm角はTERASKAのモジュール幅（910×1820板から無駄なく取れる寸法）と揃えてある。',
+fields:[
+F('width','幅 W','mm',200,900,5,450,'板'),
+F('depth','奥行 D','mm',200,600,5,300,'板'),
+F('thickness','板厚 t','mm',6,25,0.5,12,'板'),
+F('ribHeight','リブ高さ','mm',0,60,1,25,'補強リブ','0でリブなし'),
+F('ribCount','リブ本数','本',0,4,1,2,'補強リブ','奥行方向に等間隔で入る'),
+F('holeDia','取付穴径 φ','mm',0,12,0.1,6.6,'取付穴','0で穴なし。四隅に1個ずつ'),
+F('holeMargin','穴マージン','mm',15,80,1,30,'取付穴','端から穴中心まで')
+],
+presets:[
+{id:'shelf450',label:'棚板 450×300',params:{width:450,depth:300,thickness:12,ribHeight:25,ribCount:2,holeDia:6.6,holeMargin:30}},
+{id:'panel450',label:'壁パネル 450×450',params:{width:450,depth:450,thickness:12,ribHeight:0,ribCount:0,holeDia:6.6,holeMargin:25}},
+{id:'bench',label:'作業台天板ミニ',params:{width:900,depth:450,thickness:18,ribHeight:40,ribCount:3,holeDia:8.5,holeMargin:40}}
+]},
+
+flange:{ name:'丸フランジ', slug:'flange',
+note:'円板＋中心穴＋円周上のボルト穴。ボルトサークル径（PCD）と穴数の組み合わせが肝。穴が外周からはみ出す組み合わせは自動で除外される。',
+fields:[
+F('outerDia','外径 φ','mm',30,200,1,80,'外形'),
+F('centerDia','中心穴 φ','mm',0,80,0.5,25,'外形','0で中心穴なし'),
+F('thickness','厚さ t','mm',3,20,0.5,8,'外形'),
+F('boltCount','ボルト穴数','個',3,12,1,4,'ボルト穴'),
+F('boltCircle','ボルトサークル径 PCD','mm',20,180,1,60,'ボルト穴'),
+F('boltDia','ボルト穴径 φ','mm',3,14,0.1,6.6,'ボルト穴')
+],
+presets:[
+{id:'m6x4',label:'M6×4 標準',params:{outerDia:80,centerDia:25,thickness:8,boltCount:4,boltCircle:60,boltDia:6.6}},
+{id:'bearing',label:'軸受フランジ',params:{outerDia:100,centerDia:35,thickness:10,boltCount:6,boltCircle:80,boltDia:6.6}},
+{id:'pipe',label:'配管フランジ',params:{outerDia:140,centerDia:50,thickness:12,boltCount:8,boltCircle:110,boltDia:8.5}}
+]}
+};
+
+/* params store per base */
+var store = {};
+Object.keys(BASES).forEach(function(k){
+  store[k] = {};
+  BASES[k].fields.forEach(function(f){ store[k][f.key] = f.def; });
+});
+var currentBase = 'plate';
+var currentCalc = null;
+var historyList = [];
+
+/* ================= calculations (pure math, no three.js) ================= */
+function ribYs(p){
+  var ys=[]; if(p.ribCount<=0 || p.ribHeight<=0) return ys;
+  var spread=Math.max(0, p.depth-60);
+  for(var i=0;i<p.ribCount;i++){ ys.push(p.ribCount===1 ? 0 : -spread/2 + spread*i/(p.ribCount-1)); }
+  return ys;
+}
+
+var CALC = {
+
+plate:function(p){
+  var r=p.holeDia/2, pts=[], ptsLB=[], skipped=0;
+  for(var row=0; row<p.rows; row++) for(var col=0; col<p.cols; col++){
+    var cx=-p.width/2 + p.margin + col*p.pitchX;
+    var cy=-p.depth/2 + p.margin + row*p.pitchY;
+    if(Math.abs(cx)+r <= p.width/2-0.6 && Math.abs(cy)+r <= p.depth/2-0.6){ pts.push({x:cx,y:cy}); ptsLB.push({x:cx+p.width/2, y:cy+p.depth/2}); }
+    else skipped++;
+  }
+  var warnings=[];
+  if(skipped>0) warnings.push(skipped+'個の穴がプレートからはみ出すため除外した。幅・奥行を広げるか、ピッチ／マージン／穴径を小さくして。');
+  if(p.margin - r < p.holeDia*0.5) warnings.push('端マージンに対して穴が大きい。穴中心から端まで穴径の1倍が目安。');
+  var vol = p.width*p.depth*p.thickness - pts.length*Math.PI*r*r*p.thickness;
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness),
+    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / φ'+fmt(p.holeDia)+' × '+pts.length,
+    holes:pts.length, volume:vol, warnings:warnings,
+    holeInfo:ptsLB.map(function(pt,i){ return '穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（左下原点）'; }),
+    spec:['外形: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（'+p.cols+'列 × '+p.rows+'行）','ピッチ: X '+fmt(p.pitchX)+' mm / Y '+fmt(p.pitchY)+' mm','端マージン: '+fmt(p.margin)+' mm（端から穴中心まで）'],
+    data:{pts:pts, ptsLB:ptsLB} };
+},
+
+lbracket:function(p){
+  var r=p.holeDia/2, xs=[], skipped=0;
+  for(var i=0;i<p.holesPerLeg;i++){
+    var x=-p.width/2 + p.marginW + i*p.pitchW;
+    if(Math.abs(x)+r <= p.width/2-1) xs.push(x); else skipped++;
+  }
+  var warnings=[];
+  if(skipped>0) warnings.push(skipped+'個の穴が幅からはみ出すため除外した（両面共通）。');
+  var okV = (p.holePos - r >= 2) && (p.holePos + r <= p.legV);
+  var okH = (p.holePos - r >= 2) && (p.holePos + r <= p.legH);
+  if(!okV) warnings.push('縦面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か縦面の長さを見直して。');
+  if(!okH) warnings.push('下面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か下面の長さを見直して。');
+  if(p.holePos - r < p.thickness + 2) warnings.push('穴が角部に近すぎる。曲げ・締結の余裕として板厚＋2mm以上あけたい。');
+  var holesV = okV ? xs : [], holesH = okH ? xs : [];
+  var n = holesV.length + holesH.length;
+  var vol = p.width*p.legV*p.thickness + p.width*p.legH*p.thickness - p.width*p.thickness*p.thickness - n*Math.PI*r*r*p.thickness;
+  var info=[];
+  holesV.forEach(function(x,i){ info.push('縦面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Z '+fmt(p.legV-p.holePos)); });
+  holesH.forEach(function(x,i){ info.push('下面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Y '+fmt(p.legH-p.holePos)); });
+  return { dims:'W'+fmt(p.width)+' × 縦'+fmt(p.legV)+' × 下'+fmt(p.legH)+' × t'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.legV)+'x'+fmt(p.legH)+'x'+fmt(p.thickness),
+    tag:'幅'+fmt(p.width)+' / 縦'+fmt(p.legV)+' / 下'+fmt(p.legH)+' / t'+fmt(p.thickness)+' mm',
+    holes:n, volume:vol, warnings:warnings, holeInfo:info,
+    spec:['幅: '+fmt(p.width)+' mm / 縦面: '+fmt(p.legV)+' mm / 下面: '+fmt(p.legH)+' mm / 板厚: '+fmt(p.thickness)+' mm','穴: φ'+fmt(p.holeDia)+' × '+n+'個（縦面'+holesV.length+' / 下面'+holesH.length+'）','穴位置: 各面の先端から '+fmt(p.holePos)+' mm / 幅方向ピッチ '+fmt(p.pitchW)+' mm'],
+    data:{holesV:holesV, holesH:holesH} };
+},
+
+box:function(p){
+  var r=p.holeDia/2, pts=[], skipped=0;
+  var n=p.holeCount, cols = n<=1?1:(n<=4?2:3), rowsN = n>0?Math.ceil(n/cols):0;
+  for(var i=0;i<n;i++){
+    var c=i%cols, rr=Math.floor(i/cols);
+    var x=(c-(cols-1)/2)*p.holePitch, y=(rr-(rowsN-1)/2)*p.holePitch;
+    if(Math.abs(x)+r <= p.width/2-p.wall-2 && Math.abs(y)+r <= p.depth/2-p.wall-2) pts.push({x:x,y:y}); else skipped++;
+  }
+  var warnings=[];
+  if(skipped>0) warnings.push(skipped+'個の底穴が内寸からはみ出すため除外した。');
+  if(p.width-2*p.wall<=0 || p.depth-2*p.wall<=0) warnings.push('壁厚に対して外形が小さすぎて内寸が取れない。');
+  if(p.wall<2) warnings.push('壁厚が薄い。3Dプリントなら2mmが下限の目安（ノズル0.4で5周分）。');
+  var innerW=p.width-2*p.wall, innerD=p.depth-2*p.wall, innerH=p.height-p.wall;
+  var vol = p.width*p.depth*p.wall - pts.length*Math.PI*r*r*p.wall
+    + 2*(p.width*p.wall*(p.height-p.wall)) + 2*(p.wall*Math.max(0,p.depth-2*p.wall)*(p.height-p.wall))
+    + (p.lid.indexOf('あり')===0 ? p.width*p.depth*p.wall : 0);
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.height), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.height),
+    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.height)+' mm / 内寸 '+fmt(innerW)+'×'+fmt(innerD)+'×'+fmt(innerH),
+    holes:pts.length, volume:vol, warnings:warnings,
+    holeInfo:pts.map(function(pt,i){ return '底穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（中心原点）'; }),
+    spec:['外形: '+fmt(p.width)+' × '+fmt(p.depth)+' × 高さ'+fmt(p.height)+' mm','内寸: '+fmt(innerW)+' × '+fmt(innerD)+' × 深さ'+fmt(innerH)+' mm','壁・底厚: '+fmt(p.wall)+' mm / 蓋: '+p.lid,'底穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個'],
+    data:{pts:pts} };
+},
+
+cylinder:function(p){
+  var R=p.outerDia/2, r=p.innerDia/2, warnings=[];
+  if(p.innerDia>0 && (p.outerDia-p.innerDia)/2 < 2) warnings.push('肉厚が '+fmt((p.outerDia-p.innerDia)/2)+'mm しかない。締結に使うなら2mm以上ほしい。');
+  if(p.innerDia>=p.outerDia) warnings.push('内径が外径以上になっている。内径を小さくして。');
+  var vol = Math.PI*(R*R - r*r)*p.length;
+  return { dims:'φ'+fmt(p.outerDia)+' × L'+fmt(p.length), fileDims:'d'+fmt(p.outerDia)+'x'+fmt(p.length),
+    tag:'外径 φ'+fmt(p.outerDia)+' / '+(p.innerDia>0?'内径 φ'+fmt(p.innerDia):'中実')+' / 長さ '+fmt(p.length)+' mm',
+    holes:(p.innerDia>0?1:0), volume:vol, warnings:warnings,
+    holeInfo:(p.innerDia>0?['中心穴: φ'+fmt(p.innerDia)+' 貫通 / 肉厚 '+fmt((p.outerDia-p.innerDia)/2)+' mm']:['中実（穴なし）']),
+    spec:['外径: φ'+fmt(p.outerDia)+' mm / 内径: '+(p.innerDia>0?'φ'+fmt(p.innerDia)+' mm':'なし（中実）'),'長さ: '+fmt(p.length)+' mm'],
+    data:{} };
+},
+
+shelf:function(p){
+  var r=p.holeDia/2, pts=[], warnings=[];
+  if(p.holeDia>0){
+    if(p.holeMargin - r >= 2){
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
+        pts.push({x:s[0]*(p.width/2-p.holeMargin), y:s[1]*(p.depth/2-p.holeMargin)});
+      });
+    } else warnings.push('取付穴が端に近すぎるため除外した。マージンを広げるか穴径を小さくして。');
+  }
+  var ribs = ribYs(p);
+  var vol = p.width*p.depth*p.thickness - pts.length*Math.PI*r*r*p.thickness + ribs.length*(p.width-40)*8*p.ribHeight;
+  if(p.width>450 && p.depth>450) warnings.push('450mm超の板は910×1820板からの取り都合が悪くなる。TERASKAのモジュールは450mm刻み。');
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness),
+    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / リブ '+ribs.length+'本',
+    holes:pts.length, volume:vol, warnings:warnings,
+    holeInfo:pts.map(function(pt,i){ return '取付穴'+(i+1)+': X '+fmt(pt.x+p.width/2)+' / Y '+fmt(pt.y+p.depth/2)+'（左下原点）'; }),
+    spec:['板: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','補強リブ: 高さ'+fmt(p.ribHeight)+' mm × '+ribs.length+'本（下面）','取付穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（四隅、マージン'+fmt(p.holeMargin)+' mm）'],
+    data:{pts:pts, ribYs:ribs} };
+},
+
+flange:function(p){
+  var R=p.outerDia/2, rc=p.centerDia/2, rb=p.boltDia/2, pc=p.boltCircle/2, pts=[], warnings=[];
+  var inside = (pc + rb <= R - 1);
+  for(var i=0;i<p.boltCount;i++){
+    var a = Math.PI/2 + i*2*Math.PI/p.boltCount;
+    if(inside) pts.push({x:pc*Math.cos(a), y:pc*Math.sin(a)});
+  }
+  if(!inside) warnings.push('ボルト穴が外周からはみ出すため全て除外した。PCDを小さくするか外径を大きくして。');
+  if(rc>0 && rc + rb + 2 > pc) warnings.push('中心穴とボルト穴が近すぎる。PCDを広げるか中心穴を小さくして。');
+  if(rc >= pc) warnings.push('中心穴がボルトサークルに達している。');
+  var vol = Math.PI*R*R*p.thickness - Math.PI*rc*rc*p.thickness - pts.length*Math.PI*rb*rb*p.thickness;
+  return { dims:'φ'+fmt(p.outerDia)+' × t'+fmt(p.thickness), fileDims:'d'+fmt(p.outerDia)+'x'+fmt(p.thickness),
+    tag:'外径 φ'+fmt(p.outerDia)+' / PCD '+fmt(p.boltCircle)+' / φ'+fmt(p.boltDia)+' × '+pts.length,
+    holes:pts.length + (p.centerDia>0?1:0), volume:vol, warnings:warnings,
+    holeInfo:pts.map(function(pt,i){ return 'ボルト穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（中心原点）'; }),
+    spec:['外径: φ'+fmt(p.outerDia)+' mm / 厚さ: '+fmt(p.thickness)+' mm','中心穴: '+(p.centerDia>0?'φ'+fmt(p.centerDia)+' mm':'なし'),'ボルト穴: φ'+fmt(p.boltDia)+' × '+pts.length+'個 / PCD '+fmt(p.boltCircle)+' mm'],
+    data:{pts:pts} };
+}
+};
+
+/* ================= FreeCAD script generation ================= */
+function fcHead(title, fname){
+  return '# TERASKA CAD generator - '+title+'\n'
+    + '# FreeCAD de hiraite jikkou suru to '+fname+'.step / '+fname+'.stl ga dekiru\n'
+    + '# (suuchi wa kono mama FreeCAD gawa de kaete saiseisei dekiru)\n'
+    + 'import FreeCAD as App\nimport Part\n\ndoc = App.newDocument("TERASKA")\n';
+}
+function fcFoot(fname){
+  return '\nbody = doc.addObject("Part::Feature", "Body")\nbody.Shape = shape\ndoc.recompute()\n'
+    + 'shape.exportStep("'+fname+'.step")\nshape.exportStl("'+fname+'.stl")\n'
+    + 'print("exported: '+fname+'.step / '+fname+'.stl")\n';
+}
+function cylZ(r,h,x,y,z){ return 'Part.makeCylinder('+r+', '+h+', App.Vector('+x+', '+y+', '+z+'), App.Vector(0, 0, 1))'; }
+
+var FC = {
+plate:function(p,c,fname){
+  var s = fcHead('holed plate', fname);
+  s += 'shape = Part.makeBox('+p.width+', '+p.depth+', '+p.thickness+', App.Vector(0, 0, 0))\n';
+  c.data.ptsLB.forEach(function(pt){
+    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
+  });
+  return s + fcFoot(fname);
+},
+lbracket:function(p,c,fname){
+  var s = fcHead('L bracket', fname);
+  s += 'shape = Part.makeBox('+p.width+', '+p.legH+', '+p.thickness+', App.Vector(0, 0, 0))\n';
+  s += 'leg_v = Part.makeBox('+p.width+', '+p.thickness+', '+p.legV+', App.Vector(0, 0, 0))\nshape = shape.fuse(leg_v)\n';
+  c.data.holesV.forEach(function(x){
+    s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(p.thickness+2)+', App.Vector('+fmt(x+p.width/2)+', -1, '+fmt(p.legV-p.holePos)+'), App.Vector(0, 1, 0)))\n';
+  });
+  c.data.holesH.forEach(function(x){
+    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(x+p.width/2), fmt(p.legH-p.holePos), '-1')+')\n';
+  });
+  return s + fcFoot(fname);
+},
+box:function(p,c,fname){
+  var s = fcHead('case box', fname);
+  var hw=p.width/2, hd=p.depth/2;
+  s += 'shape = Part.makeBox('+p.width+', '+p.depth+', '+p.wall+', App.Vector('+fmt(-hw)+', '+fmt(-hd)+', 0))\n';
+  s += 'w1 = Part.makeBox('+p.width+', '+p.wall+', '+fmt(p.height-p.wall)+', App.Vector('+fmt(-hw)+', '+fmt(hd-p.wall)+', '+p.wall+'))\nshape = shape.fuse(w1)\n';
+  s += 'w2 = Part.makeBox('+p.width+', '+p.wall+', '+fmt(p.height-p.wall)+', App.Vector('+fmt(-hw)+', '+fmt(-hd)+', '+p.wall+'))\nshape = shape.fuse(w2)\n';
+  s += 'w3 = Part.makeBox('+p.wall+', '+fmt(p.depth-2*p.wall)+', '+fmt(p.height-p.wall)+', App.Vector('+fmt(-hw)+', '+fmt(-hd+p.wall)+', '+p.wall+'))\nshape = shape.fuse(w3)\n';
+  s += 'w4 = Part.makeBox('+p.wall+', '+fmt(p.depth-2*p.wall)+', '+fmt(p.height-p.wall)+', App.Vector('+fmt(hw-p.wall)+', '+fmt(-hd+p.wall)+', '+p.wall+'))\nshape = shape.fuse(w4)\n';
+  c.data.pts.forEach(function(pt){
+    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.wall+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
+  });
+  if(p.lid.indexOf('あり')===0){
+    s += 'lid = Part.makeBox('+p.width+', '+p.depth+', '+p.wall+', App.Vector('+fmt(-hw)+', '+fmt(-hd)+', '+p.height+'))\nshape = Part.makeCompound([shape, lid])  # lid wa betsu parts\n';
+  }
+  return s + fcFoot(fname);
+},
+cylinder:function(p,c,fname){
+  var s = fcHead('cylinder / spacer', fname);
+  s += 'shape = Part.makeCylinder('+fmt(p.outerDia/2)+', '+p.length+', App.Vector(0, 0, '+fmt(-p.length/2)+'), App.Vector(0, 0, 1))\n';
+  if(p.innerDia>0 && p.innerDia<p.outerDia){
+    s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.innerDia/2)+', '+fmt(p.length+2)+', App.Vector(0, 0, '+fmt(-p.length/2-1)+'), App.Vector(0, 0, 1)))\n';
+  }
+  return s + fcFoot(fname);
+},
+shelf:function(p,c,fname){
+  var s = fcHead('panel with ribs', fname);
+  s += 'shape = Part.makeBox('+p.width+', '+p.depth+', '+p.thickness+', App.Vector('+fmt(-p.width/2)+', '+fmt(-p.depth/2)+', 0))\n';
+  c.data.ribYs.forEach(function(y){
+    s += 'rib = Part.makeBox('+fmt(p.width-40)+', 8, '+p.ribHeight+', App.Vector('+fmt(-(p.width-40)/2)+', '+fmt(y-4)+', '+fmt(-p.ribHeight)+'))\nshape = shape.fuse(rib)\n';
+  });
+  c.data.pts.forEach(function(pt){
+    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
+  });
+  return s + fcFoot(fname);
+},
+flange:function(p,c,fname){
+  var s = fcHead('flange', fname);
+  s += 'shape = Part.makeCylinder('+fmt(p.outerDia/2)+', '+p.thickness+', App.Vector(0, 0, '+fmt(-p.thickness/2)+'), App.Vector(0, 0, 1))\n';
+  if(p.centerDia>0){
+    s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.centerDia/2)+', '+fmt(p.thickness+2)+', App.Vector(0, 0, '+fmt(-p.thickness/2-1)+'), App.Vector(0, 0, 1)))\n';
+  }
+  c.data.pts.forEach(function(pt){
+    s += 'shape = shape.cut('+cylZ(fmt(p.boltDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), fmt(-p.thickness/2-1))+')\n';
+  });
+  return s + fcFoot(fname);
+}
+};
+
+/* ================= three.js setup ================= */
+var canvas = $('viewer');
+var renderer=null, scene=null, camera=null, controls=null, currentGroup=null, grid=null;
+var wire=false, mat=null, edgeMat=null;
+window.__threeReady =!!(window.THREE && THREE.OrbitControls && THREE.STLExporter);
+if(window.__threeReady){
+try{
+renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101312);
+camera = new THREE.PerspectiveCamera(42, 1.6, 0.1, 8000);
+controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+var d1 = new THREE.DirectionalLight(0xffffff, 0.9); d1.position.set(120,180,140); scene.add(d1);
+var d2 = new THREE.DirectionalLight(0xffe0c2, 0.35); d2.position.set(-140,-80,-100); scene.add(d2);
+grid = new THREE.GridHelper(400, 40, 0x2f3a34, 0x232a26);
+grid.rotation.x = Math.PI/2; grid.position.z = -22; scene.add(grid);
+mat = new THREE.MeshStandardMaterial({color:0xd97742, metalness:0.35, roughness:0.42, side:THREE.DoubleSide});
+edgeMat = new THREE.LineBasicMaterial({color:0x1a1e1c});
+}catch(e){ window.__threeReady = false;}
+}
+
+function partFromGeo(geo){
+var g = new THREE.Group();
+var m = new THREE.Mesh(geo, mat); g.add(m);
+var e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), edgeMat); g.add(e);
+return g;
+}
+function rectShape(w, d, holes){
+var s = new THREE.Shape();
+s.moveTo(-w/2,-d/2); s.lineTo(w/2,-d/2); s.lineTo(w/2,d/2); s.lineTo(-w/2,d/2); s.closePath();
+(holes||[]).forEach(function(h){
+var path = new THREE.Path(); path.absarc(h.x, h.y, h.r, 0, Math.PI*2, true); s.holes.push(path);
+});
+return s;
+}
+function circleShape(r, holes){
+var s = new THREE.Shape(); s.absarc(0, 0, r, 0, Math.PI*2, false);
+(holes||[]).forEach(function(h){
+var path = new THREE.Path(); path.absarc(h.x, h.y, h.r, 0, Math.PI*2, true); s.holes.push(path);
+});
+return s;
+}
+function extrude(shape, depth){
+return new THREE.ExtrudeGeometry(shape, {depth:depth, bevelEnabled:false, curveSegments:56});
+}
+function holeList(pts, r){ return pts.map(function(pt){ return {x:pt.x, y:pt.y, r:r};});}
+
+var GEO = {
+plate:function(p, c){
+var g = new THREE.Group();
+var part = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), p.thickness));
+part.position.z = -p.thickness/2; g.add(part);
+return g;
+},
+lbracket:function(p, c){
+var g = new THREE.Group();
+var r = p.holeDia/2;
+var vShape = rectShape(p.width, p.legV, c.data.holesV.map(function(x){ return {x:x, y:p.legV/2 - p.holePos, r:r};}));
+var vPart = partFromGeo(extrude(vShape, p.thickness));
+vPart.rotation.x = Math.PI/2; vPart.position.y = p.thickness;
+g.add(vPart);
+var hShape = rectShape(p.width, p.legH, c.data.holesH.map(function(x){ return {x:x, y:p.legH/2 - p.holePos, r:r};}));
+var hPart = partFromGeo(extrude(hShape, p.thickness));
+hPart.position.y = p.legH/2;
+g.add(hPart);
+g.position.y = -p.legH/2;
+return g;
+},
+box:function(p, c){
+var g = new THREE.Group();
+var t = p.wall, H = p.height;
+var bottom = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), t));
+g.add(bottom);
+function wall(w, d, x, y){
+var wp = partFromGeo(new THREE.BoxGeometry(w, d, H - t));
+wp.position.set(x, y, t + (H - t)/2); g.add(wp);
+}
+wall(p.width, t, 0, p.depth/2 - t/2);
+wall(p.width, t, 0, -p.depth/2 + t/2);
+wall(t, Math.max(1, p.depth - 2*t), -p.width/2 + t/2, 0);
+wall(t, Math.max(1, p.depth - 2*t), p.width/2 - t/2, 0);
+if(p.lid.indexOf('あり')===0){
+var lid = partFromGeo(extrude(rectShape(p.width, p.depth, []), t));
+lid.position.z = H; g.add(lid);
+}
+g.position.z = -H/2;
+return g;
+},
+cylinder:function(p, c){
+var g = new THREE.Group();
+var holes = (p.innerDia>0 && p.innerDia<p.outerDia)? [{x:0, y:0, r:p.innerDia/2}]: [];
+var part = partFromGeo(extrude(circleShape(p.outerDia/2, holes), p.length));
+part.position.z = -p.length/2; g.add(part);
+return g;
+},
+shelf:function(p, c){
+var g = new THREE.Group();
+var plate = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), p.thickness));
+g.add(plate);
+c.data.ribYs.forEach(function(y){
+var rib = partFromGeo(new THREE.BoxGeometry(p.width - 40, 8, p.ribHeight));
+rib.position.set(0, y, -p.ribHeight/2); g.add(rib);
+});
+g.position.z = -p.thickness/2;
+return g;
+},
+flange:function(p, c){
+var g = new THREE.Group();
+var holes = holeList(c.data.pts, p.boltDia/2);
+if(p.centerDia>0) holes.push({x:0, y:0, r:p.centerDia/2});
+var part = partFromGeo(extrude(circleShape(p.outerDia/2, holes), p.thickness));
+part.position.z = -p.thickness/2; g.add(part);
+return g;
+}
+};
+
+/* ================= UI: controls ================= */
+function renderControls(){
+var base = BASES[currentBase], p = store[currentBase];
+var presetsEl = $('presets');
+presetsEl.innerHTML = '';
+base.presets.forEach(function(pr){
+var b = document.createElement('button');
+b.className = 'preset'; b.textContent = pr.label;
+b.addEventListener('click', function(){
+Object.keys(pr.params).forEach(function(k){ store[currentBase][k] = pr.params[k];});
+renderControls(); rebuild(); fitCamera();
+Array.prototype.forEach.call(presetsEl.children, function(x){ x.classList.remove('active');});
+b.classList.add('active');
+});
+presetsEl.appendChild(b);
+});
+var host = $('paramHost'); host.innerHTML = '';
+var groups = [], gmap = {};
+base.fields.forEach(function(f){
+if(!gmap[f.group]){ gmap[f.group] = []; groups.push(f.group);}
+gmap[f.group].push(f);
+});
+groups.forEach(function(gname){
+var fs = document.createElement('fieldset');
+var lg = document.createElement('legend'); lg.textContent = gname; fs.appendChild(lg);
+gmap[gname].forEach(function(f){
+var row = document.createElement('div'); row.className = 'row';
+var top = document.createElement('div'); top.className = 'row-top';
+var lab = document.createElement('label'); lab.textContent = f.label; top.appendChild(lab);
+var num = document.createElement('div'); num.className = 'num';
+if(f.type === 'select'){
+var sel = document.createElement('select');
+f.options.forEach(function(o){
+var op = document.createElement('option'); op.value = o; op.textContent = o;
+if(p[f.key] === o) op.selected = true;
+sel.appendChild(op);
+});
+sel.addEventListener('change', function(){
+store[currentBase][f.key] = sel.value; clearPresetActive(); rebuild();
+});
+num.appendChild(sel);
+} else {
+var inp = document.createElement('input');
+inp.type = 'number'; inp.className = 'n';
+inp.min = f.min; inp.max = f.max; inp.step = f.step; inp.value = p[f.key];
+var em = document.createElement('em'); em.textContent = f.unit;
+num.appendChild(inp); num.appendChild(em);
+top.appendChild(num); row.appendChild(top);
+var rng = document.createElement('input');
+rng.type = 'range'; rng.className = 'r';
+rng.min = f.min; rng.max = f.max; rng.step = f.step; rng.value = p[f.key];
+inp.addEventListener('input', function(){
+var v = parseFloat(inp.value); if(isNaN(v)) return;
+store[currentBase][f.key] = v; if(document.activeElement!== rng) rng.value = v;
+clearPresetActive(); rebuild();
+});
+rng.addEventListener('input', function(){
+var v = parseFloat(rng.value); if(isNaN(v)) return;
+store[currentBase][f.key] = v; if(document.activeElement!== inp) inp.value = v;
+clearPresetActive(); rebuild();
+});
+row.appendChild(rng);
+}
+if(f.type === 'select'){ top.appendChild(num); row.appendChild(top);}
+if(f.hint){
+var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = f.hint;
+row.appendChild(hint);
+}
+fs.appendChild(row);
+});
+host.appendChild(fs);
+});
+$('currentBase').textContent = 'ベース：' + base.name;
+}
+function clearPresetActive(){
+Array.prototype.forEach.call($('presets').children, function(x){ x.classList.remove('active');});
+}
+
+function selectBase(key, skipControls){
+currentBase = key;
+document.querySelectorAll('.base').forEach(function(b){
+b.classList.toggle('sel', b.getAttribute('data-base') === key);
+});
+var info = BASES[key];
+$('baseNote').innerHTML = '<b>' + info.name + '</b> — ' + info.note;
+if(!skipControls) renderControls();
+rebuild(); fitCamera();
+}
+document.querySelectorAll('.base').forEach(function(b){
+b.addEventListener('click', function(){ selectBase(b.getAttribute('data-base'));});
+});
+document.querySelectorAll('.use').forEach(function(u){
+u.addEventListener('click', function(){ selectBase(u.getAttribute('data-base'));});
+});
+
+/* ================= rebuild / summary / fallback ================= */
+function rebuild(){
+var p = store[currentBase];
+currentCalc = CALC[currentBase](p);
+var c = currentCalc;
+$('sumDim').textContent = c.dims;
+$('sumHoles').textContent = c.holes + ' 穴';
+var volCm3 = Math.max(0, c.volume) / 1000;
+$('sumVol').textContent = volCm3.toFixed(1) + ' cm³';
+$('sumWeight').textContent = Math.round(volCm3 * 2.7) + ' g';
+$('viewerTag').textContent = c.tag;
+var warn = $('warn');
+if(c.warnings.length){ warn.textContent = '注意: ' + c.warnings.join(' '); warn.classList.add('show');}
+else warn.classList.remove('show');
+$('holeMap').textContent = c.holeInfo.length? c.holeInfo.join('\n'): '（穴なし）';
+renderFallback(c);
+if(!window.__threeReady) return;
+if(currentGroup){
+scene.remove(currentGroup);
+currentGroup.traverse(function(o){ if(o.geometry) o.geometry.dispose();});
+}
+currentGroup = GEO[currentBase](p, c);
+if(mat) mat.wireframe = wire;
+scene.add(currentGroup);
+}
+function renderFallback(c){
+var fb = $('fallback2d');
+if(window.__threeReady){ fb.style.display = 'none'; return;}
+fb.style.display = 'flex';
+fb.innerHTML = '<div style="text-align:center;color:#fff;max-width:420px">'
++ '<div style="font-weight:900;font-size:16px">' + BASES[currentBase].name + '</div>'
++ '<div class="mono" style="font-size:13px;margin-top:6px">' + c.tag + '</div>'
++ '<div style="font-size:12px;margin-top:8px;opacity:.85">3Dライブラリを読み込めなかったため簡易表示中。寸法・体積・警告とFreeCAD用スクリプトの書き出しは使える。</div></div>';
+}
+
+function fitCamera(){
+if(!window.__threeReady ||!currentGroup) return;
+var box3 = new THREE.Box3().setFromObject(currentGroup);
+var size = box3.getSize(new THREE.Vector3());
+var center = box3.getCenter(new THREE.Vector3());
+var maxDim = Math.max(size.x, size.y, size.z, 10);
+var dist = maxDim * 1.9 + 70;
+camera.position.set(center.x + dist*0.72, center.y - dist*0.82, center.z + dist*0.66);
+controls.target.copy(center); controls.update();
+if(grid){
+var s = (maxDim * 2.6) / 400;
+grid.scale.set(s, s, 1);
+grid.position.set(center.x, center.y, box3.min.z - 10);
+}
+}
+$('resetView').addEventListener('click', fitCamera);
+$('toggleWire').addEventListener('click', function(){
+wire =!wire; if(mat) mat.wireframe = wire;
+});
+function resize(){
+if(!window.__threeReady) return;
+var w = canvas.clientWidth || canvas.parentElement.clientWidth, h = canvas.clientHeight || 440;
+renderer.setSize(w, h, false);
+camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+/* ================= outputs ================= */
+function fileBase(){
+return BASES[currentBase].slug + '_' + currentCalc.fileDims;
+}
+function download(blob, name){
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = name;
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
+}
+function specText(){
+var base = BASES[currentBase], c = currentCalc;
+var lines = [''].concat(c.spec);
+lines.push('体積の目安: ' + (Math.max(0, c.volume)/1000).toFixed(1) + ' cm³ / 重さの目安（アルミ換算）: ' + Math.round(Math.max(0, c.volume)/1000*2.7) + ' g');
+if(c.warnings.length) lines.push('注意: ' + c.warnings.join(' '));
+return lines.join('\n');
+}
+$('dlStl').addEventListener('click', function(){
+if(!window.__threeReady ||!currentGroup){
+$('copyMsg').textContent = '3Dライブラリを読み込めなかったためSTLを作れなかった。通信環境で再度開くか、FreeCAD用スクリプトを使って。';
+return;
+}
+var exporter = new THREE.STLExporter();
+var data = exporter.parse(currentGroup, {binary:true});
+download(new Blob([data], {type:'application/octet-stream'}), fileBase() + '.stl');
+$('copyMsg').textContent = 'STLを書き出した（' + fileBase() + '.stl）。この案は履歴にも残した。直してまた出す、を繰り返して。';
+addHistory('STL書き出し');
+});
+$('dlScript').addEventListener('click', function(){
+var code = FC[currentBase](store[currentBase], currentCalc, fileBase());
+download(new Blob([code], {type:'text/x-python;charset=utf-8'}), fileBase() + '_freecad.py');
+$('copyMsg').textContent = 'FreeCAD用スクリプトを書き出した。FreeCADで開いて実行すると ' + fileBase() + '.step と.stl が生成される。';
+addHistory('STEP用スクリプト');
+});
+$('copySpec').addEventListener('click', function(){
+var text = specText();
+var msg = $('copyMsg');
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ msg.textContent = '仕様テキストをコピーした。見積もり依頼や相談メモにそのまま貼れる。';});
+} else {
+var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+try{ document.execCommand('copy'); msg.textContent = '仕様テキストをコピーした。';}
+catch(e){ msg.textContent = text;}
+ta.remove();
+}
+});
+
+/* ================= history (in-memory only) ================= */
+function addHistory(kind){
+var snap = { base: currentBase, params: JSON.parse(JSON.stringify(store[currentBase])), kind: kind,
+label: BASES[currentBase].name + ' — ' + currentCalc.dims,
+time: new Date().toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'})};
+historyList.unshift(snap);
+if(historyList.length > 12) historyList.length = 12;
+renderHistory();
+}
+function renderHistory(){
+var host = $('histList'); host.innerHTML = '';
+$('histEmpty').style.display = historyList.length? 'none': 'block';
+historyList.forEach(function(h, idx){
+var item = document.createElement('div'); item.className = 'hist-item';
+var meta = document.createElement('div'); meta.className = 'meta';
+var b = document.createElement('b'); b.textContent = h.label;
+var s = document.createElement('span'); s.textContent = h.time + ' / ' + h.kind;
+meta.appendChild(b); meta.appendChild(s); item.appendChild(meta);
+var restore = document.createElement('button'); restore.textContent = '戻す';
+restore.addEventListener('click', function(){
+store[h.base] = JSON.parse(JSON.stringify(h.params));
+selectBase(h.base);
+$('copyMsg').textContent = '履歴の案に戻した。ここから直して、また書き出して。';
+});
+var del = document.createElement('button'); del.textContent = '消す';
+del.addEventListener('click', function(){ historyList.splice(idx, 1); renderHistory();});
+item.appendChild(restore); item.appendChild(del);
+host.appendChild(item);
+});
+}
+$('snapBtn').addEventListener('click', function(){
+addHistory('手動スナップショット');
+$('copyMsg').textContent = '今の案を履歴に残した。';
+});
+
+/* ================= init ================= */
+function loop(){
+if(!window.__threeReady) return;
+requestAnimationFrame(loop);
+controls.update(); renderer.render(scene, camera);
+}
+renderControls();
+selectBase('plate', true);
+resize(); fitCamera(); loop();
+setTimeout(function(){ resize(); fitCamera();}, 300);
+})();
+</script>
+</body>
+</html>
