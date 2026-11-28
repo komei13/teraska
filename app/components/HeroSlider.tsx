@@ -18,19 +18,14 @@ const SLIDES: Slide[] = [
     body: "組み立て式の防音ブースを試作中です。2026年12月24日（木）・25日（金）、福井駅前ハピリンで体験展示を予定しています（会場は申込手続き中）。",
     cta: { href: "/booth", label: "防音ブースを見る" },
     visual: (
-      <div className="slide-renders">
+      <div className="slide-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/joint1-render.png"
-          alt="ジョイント材（段差タイプ）のCADレンダー"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/joint2-render.png"
-          alt="ジョイント材（溝タイプ）のCADレンダー"
+          src="/images/booth-2jo.webp"
+          alt="防音ブース（2畳モデル）の製品イメージ"
         />
         <p className="slide-visual-note">
-          開発中のジョイント材（本人のCADデータからのレンダー）
+          防音ブースの製品イメージです（試作中のため、実際の製品とは異なる場合があります）
         </p>
       </div>
     ),
