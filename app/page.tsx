@@ -55,32 +55,105 @@ export default function Home() {
       </section>
 
       <section className="block">
-        <h2>音を出すことを、我慢していませんか</h2>
+        <h2>技術の裏付け：なぜこの構造なのかを、公開する</h2>
         <p>
-          家で好きなことに熱中したいのに、音のことが気になって控えてしまう。そんな場面は、思っているより身近にあります。
+          TERASKAの代表は、二輪車の音・振動開発に携わるエンジニアです。防音ブースの設計でも、「効くはず」で決めるのではなく、素材の公表値に当たり、押さえる力を計算し、なぜその構造なのかを確かめながら進めています。その検討の記録は、研究ノートで公開しています。
         </p>
+        <div className="render-grid">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint1-render.png"
+              alt="ジョイント材（段差タイプ）のCADレンダー"
+            />
+            <figcaption>
+              ジョイント材（段差タイプ）。アルミフレームにボルトで固定し、へこんだ部分で石膏ボードを押さえつける自作部材です。設計した本人のCADデータからのレンダーです。
+            </figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint2-render.png"
+              alt="ジョイント材（溝タイプ）のCADレンダー"
+            />
+            <figcaption>
+              ジョイント材（溝タイプ）。溝でボードを受ける形です。場所によって使い分けられるよう、2つの形を試作しています。設計した本人のCADデータからのレンダーです。
+            </figcaption>
+          </figure>
+        </div>
         <div className="card-grid">
           <div className="card">
-            <h3>夜は、音量を上げられない</h3>
+            <h3>押さえる力は、計算で確かめる</h3>
             <p>
-              映画や音楽がいちばん盛り上がる場面で、家族や隣の部屋への音漏れが気になって音量を下げてしまう。サブウーファーは切ったままになっている。
+              石膏ボードをフレームに押し付けるジョイント材。その押さえは何ミリ厚ければ足りるのか。ボルトの締付力と曲げ応力から計算した記録です。
+            </p>
+            <p>
+              <Link href="/research/joint-press" className="more">
+                ［読む →］
+              </Link>
             </p>
           </div>
           <div className="card">
-            <h3>練習や配信を、家でできない</h3>
+            <h3>重低音に効く壁は、質量と固定でできている</h3>
             <p>
-              歌や楽器の練習、ゲームの通話や配信。音を出す趣味ほど、家の中では遠慮が先に立ってしまう。
+              低い音を止めるのは、厚い吸音材より重いパネルです。そのパネルをどう固定するか。パネルを構造として働かせる考え方について。
+            </p>
+            <p>
+              <Link href="/research/wall-mass" className="more">
+                ［読む →］
+              </Link>
             </p>
           </div>
           <div className="card">
-            <h3>外に出るしかなかった</h3>
+            <h3>床の防振を、素材から考える</h3>
             <p>
-              大きな音で楽しみたいときは、カラオケやスタジオ、ホールに行くしかない。自宅で、好きなときに、思い切りできる場所がない。
+              重低音の振動は床を伝わります。全面に敷くシートは「柔らかければ良い」のか。素材の公表値から検討しました。
+            </p>
+            <p>
+              <Link href="/research/floor-vibration" className="more">
+                ［読む →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
+            <h3>換気口は、音の漏れ口になる</h3>
+            <p>
+              密閉した箱には空気の出入りが要ります。でも、まっすぐな穴はそのまま音の通り道。空気は通して音は通しにくい換気の形を考えました。
+            </p>
+            <p>
+              <Link href="/research/ventilation" className="more">
+                ［読む →］
+              </Link>
             </p>
           </div>
         </div>
         <p>
-          音の問題は、そのまま生活の質の問題です。我慢をやめて、家で思い切り熱中できる時間を取り戻すこと。それが、TERASKAの最初のプロダクトが解決したいことです。
+          <Link href="/research" className="more">
+            ［研究ノートの一覧へ →］
+          </Link>
+        </p>
+      </section>
+
+      <section className="block">
+        <h2>作り手と工場：設計した本人が、作る</h2>
+        <p>
+          TERASKAの製品は、設計から組み立てまで、代表の寺崎本人が担っています。福井の工場で、部品を設計し、試作し、組み立てて、音を確かめて、直す。大きな会社の製品ではないからこそ、「誰が、どこで、どう作っているか」をそのまま見せることが、安心して選んでもらうための材料になると考えています。
+        </p>
+        <div className="photo-placeholder">
+          試作の様子（写真は、試作の進捗に合わせて掲載していきます）
+        </div>
+        <h3>試作の現在地</h3>
+        <ul>
+          <li>防音ブースの体験モック（六面）の試作を進めています</li>
+          <li>ジョイント材は、段差タイプと溝タイプの2種を試作中です</li>
+          <li>
+            2026年12月24日（木）・25日（金）に、福井駅前ハピリンでの展示を予定しています（会場は申込手続き中）
+          </li>
+        </ul>
+        <p>
+          <Link href="/about" className="more">
+            ［創業者について →］
+          </Link>
         </p>
       </section>
 
@@ -118,6 +191,36 @@ export default function Home() {
           <Link href="/contact" className="cta">
             購入・見積もりの相談をする
           </Link>
+        </p>
+      </section>
+
+      <section className="block">
+        <h2>音を出すことを、我慢していませんか</h2>
+        <p>
+          家で好きなことに熱中したいのに、音のことが気になって控えてしまう。そんな場面は、思っているより身近にあります。
+        </p>
+        <div className="card-grid">
+          <div className="card">
+            <h3>夜は、音量を上げられない</h3>
+            <p>
+              映画や音楽がいちばん盛り上がる場面で、家族や隣の部屋への音漏れが気になって音量を下げてしまう。サブウーファーは切ったままになっている。
+            </p>
+          </div>
+          <div className="card">
+            <h3>練習や配信を、家でできない</h3>
+            <p>
+              歌や楽器の練習、ゲームの通話や配信。音を出す趣味ほど、家の中では遠慮が先に立ってしまう。
+            </p>
+          </div>
+          <div className="card">
+            <h3>外に出るしかなかった</h3>
+            <p>
+              大きな音で楽しみたいときは、カラオケやスタジオ、ホールに行くしかない。自宅で、好きなときに、思い切りできる場所がない。
+            </p>
+          </div>
+        </div>
+        <p>
+          音の問題は、そのまま生活の質の問題です。我慢をやめて、家で思い切り熱中できる時間を取り戻すこと。それが、TERASKAの最初のプロダクトが解決したいことです。
         </p>
       </section>
 
@@ -279,18 +382,6 @@ export default function Home() {
             </Link>
           </p>
         </div>
-      </section>
-
-      <section className="block">
-        <h2>研究ノート</h2>
-        <p>
-          防音ブースの開発で調べ、考えていることを、コラムとして記録しています。床の防振、換気、壁の質量と固定について。
-        </p>
-        <p>
-          <Link href="/research" className="more">
-            ［研究ノートを読む →］
-          </Link>
-        </p>
       </section>
 
       <section className="block">
