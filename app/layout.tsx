@@ -19,10 +19,26 @@ const NAV_ITEMS = [
   { href: "/contact", label: "問い合わせ" },
 ];
 
-const FOOTER_ITEMS = [
-  ...NAV_ITEMS,
-  { href: "/cad-generator", label: "CADジェネレーター" },
-  { href: "/research", label: "研究ノート" },
+// フッターは「製品」「サービス」「TERASKA」の3グループに分けて、
+// 防音ブース（製品）とCADジェネレーター（別サービス）の区別がつく並びにする
+const FOOTER_GROUPS = [
+  {
+    title: "製品",
+    items: [{ href: "/booth", label: "防音ブース" }],
+  },
+  {
+    title: "サービス",
+    items: [{ href: "/cad-generator", label: "CADジェネレーター" }],
+  },
+  {
+    title: "TERASKA",
+    items: [
+      { href: "/about", label: "TERASKAについて" },
+      { href: "/news", label: "お知らせ" },
+      { href: "/research", label: "研究ノート" },
+      { href: "/contact", label: "問い合わせ" },
+    ],
+  },
 ];
 
 export default function RootLayout({
@@ -46,6 +62,11 @@ export default function RootLayout({
                     <Link href={item.href}>{item.label}</Link>
                   </li>
                 ))}
+                <li className="nav-service">
+                  <Link href="/cad-generator">
+                    <small>サービス</small>CADジェネレーター
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
@@ -54,15 +75,24 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="site-footer-inner">
             <span className="brand">TERASKA</span>
-            <nav aria-label="フッターナビゲーション">
-              <ul>
-                {FOOTER_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="footer-groups">
+              {FOOTER_GROUPS.map((group) => (
+                <nav
+                  key={group.title}
+                  className="footer-group"
+                  aria-label={`フッター：${group.title}`}
+                >
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
             <p className="copyright">© 2026 TERASKA</p>
           </div>
         </footer>
