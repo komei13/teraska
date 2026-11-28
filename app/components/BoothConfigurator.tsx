@@ -24,7 +24,7 @@ import {
  * - ジョイント個数は、2畳モデル（壁8枚）＝約30個を基準に壁パネル枚数から換算
  * - アルミフレームは長さのみ積算（単価はページに表示しない）
  * - 石膏ボードはサブロク板（910×1820mm）をTERASKA側でカットして発送する前提
- * - 価格表示は最小限：確定しているのは2畳 199,000円〜 のみ。他は「見積もり」
+ * - 価格表示は最小限：確定しているのは TERASKA BASE 2（2畳）199,000円（税込・送料込み）のみ。他は「見積もり」
  */
 
 const MAX_PANEL = 900; // パネル1枚の最大幅（mm）
@@ -71,7 +71,7 @@ const MODELS: {
   d: number;
   h: number;
 }[] = [
-  { key: "m2", name: "2畳モデル", sub: "標準・おすすめ（1800 × 1800mm）", w: 1800, d: 1800, h: STD_HEIGHT },
+  { key: "m2", name: "TERASKA BASE 2", sub: "2畳・標準／おすすめ（1800 × 1800mm）", w: 1800, d: 1800, h: STD_HEIGHT },
   { key: "m1", name: "1畳モデル", sub: "一人用の集中スペース（900 × 1800mm）", w: 900, d: 1800, h: STD_HEIGHT },
   { key: "custom", name: "カスタム寸法", sub: "幅・奥行を900mm単位で選ぶ（高さ1800mm固定）", w: 1800, d: 1800, h: STD_HEIGHT },
 ];
@@ -164,7 +164,7 @@ function RoomConfigurator() {
   const estItem: EstimateItemInput = {
     name:
       model === "m2"
-        ? "防音ブース 2畳モデル"
+        ? "TERASKA BASE 2"
         : model === "m1"
           ? "防音ブース 1畳モデル"
           : "カスタム防音室",
@@ -181,7 +181,7 @@ function RoomConfigurator() {
       `アルミフレーム総長 約${(calc.frameTotal / 1000).toFixed(1)}m`,
       `石膏ボード サブロク板（910×1820mm）${calc.boards}枚（TERASKAでカットして発送）`,
     ],
-    priceNote: model === "m2" ? "199,000円〜（目安）" : "見積もり",
+    priceNote: model === "m2" ? "199,000円（税込・送料込み）" : "見積もり",
   };
   const consultText = formatConsultText(
     "コンフィギュレーターで選んだ構成について、相談をお願いします。",
@@ -389,9 +389,9 @@ function RoomConfigurator() {
           <div className="cfg-price-box">
             {model === "m2" ? (
               <>
-                <p className="cfg-price-label">価格の目安（2畳モデル）</p>
-                <p className="cfg-price">{yen(PRICE_2TATAMI)}円〜</p>
-                <p className="cfg-price-note">オプションの追加分は、内容に合わせて個別に見積もりします。</p>
+                <p className="cfg-price-label">価格（TERASKA BASE 2）</p>
+                <p className="cfg-price">{yen(PRICE_2TATAMI)}円</p>
+                <p className="cfg-price-note">税込・送料込みの価格です。オプションの追加分は、内容に合わせて個別に見積もりします。</p>
               </>
             ) : (
               <>
