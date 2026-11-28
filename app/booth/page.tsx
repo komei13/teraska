@@ -28,12 +28,12 @@ export default function BoothPage() {
           <small>（目安）</small>
         </p>
         <p className="booth-hero-actions">
-          <a href="#lineup" className="cta cta-pop">
-            製品を見る
-          </a>{" "}
-          <Link href="/contact" className="cta cta-ghost">
-            購入・見積もりの相談
-          </Link>
+          <Link href="/contact" className="cta cta-pop">
+            購入・見積もりの相談をする
+          </Link>{" "}
+          <a href="#lineup" className="cta cta-ghost">
+            製品ラインアップを見る
+          </a>
         </p>
       </div>
 
@@ -44,7 +44,10 @@ export default function BoothPage() {
       </figure>
 
       <section className="block" id="lineup">
-        <h2>製品ライン</h2>
+        <h2>製品ラインアップ</h2>
+        <p>
+          製品はこの4つです。標準モデルをそのまま買うのが基本で、迷ったら2畳モデルです。寸法やオプションを変えたい方のために、カスタムも用意しています。
+        </p>
 
         <div className="card product-card featured">
           <figure className="product-photo">
@@ -59,18 +62,18 @@ export default function BoothPage() {
             </h3>
             <p className="opt-sub">1800 × 1800mm（4 × 4 モジュール）</p>
             <p>
-              定番の本命モデル。「これを買うだけでいい」防音室です。ソファと画面を置いて、重低音の映画や音楽を体で感じるための広さです。
+              定番の本命モデル。<strong>これを買うだけで、最初から完璧に使える</strong>防音室です。フレーム・パネル・ジョイントなど必要なものが揃ったセットで、石膏ボードはカット済みで届くので、届いたら組むだけ。ソファと画面を置いて、重低音の映画や音楽を体で感じるための広さです。
             </p>
             <p className="product-price">
               199,000円〜<small>（目安）</small>
             </p>
             <p>
-              <a href="#configurator" className="cta cta-pop">
-                コンフィギュレーターで試す
-              </a>{" "}
-              <Link href="/contact" className="more">
-                ［相談する →］
-              </Link>
+              <Link href="/contact" className="cta cta-pop">
+                購入・見積もりの相談をする
+              </Link>{" "}
+              <a href="#configurator" className="more">
+                ［自分仕様に変えたい方はコンフィギュレーターで →］
+              </a>
             </p>
           </div>
         </div>
@@ -94,7 +97,7 @@ export default function BoothPage() {
             </p>
             <p>
               <Link href="/contact" className="more">
-                ［相談する →］
+                ［購入・見積もりの相談 →］
               </Link>
             </p>
           </div>
@@ -116,8 +119,11 @@ export default function BoothPage() {
               見積もり<small>（詳細はお問い合わせ）</small>
             </p>
             <p>
+              <Link href="/contact" className="more">
+                ［購入・見積もりの相談 →］
+              </Link>{" "}
               <a href="#configurator" className="more">
-                ［大きさを試す →］
+                ［大きさを変えたい方はこちら →］
               </a>
             </p>
           </div>
@@ -167,9 +173,9 @@ export default function BoothPage() {
       </section>
 
       <section className="block" id="configurator">
-        <h2>コンフィギュレーター（試作）</h2>
+        <h2>もっと自分仕様にしたい人へ：コンフィギュレーター（試作）</h2>
         <p>
-          寸法とオプションを選ぶと、イメージ図と構成がその場で変わります。カスタム防音室（ドアあり）とカスタム防音ボックス（被せるカバー）は、タブで切り替えてください。
+          標準モデルをそのまま買うのが基本です。置く場所や使い方に合わせて寸法やオプションを変えたい方は、こちらで構成を試せます。寸法とオプションを選ぶと、イメージ図と構成がその場で変わります。カスタム防音室（ドアあり）とカスタム防音ボックス（被せるカバー）は、タブで切り替えてください。決めた内容は、そのまま相談に進めます。
         </p>
         <BoothConfigurator />
       </section>
