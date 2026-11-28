@@ -13,7 +13,9 @@ import Link from "next/link";
  *   スライダーで選ぶ（基準は 60×60×60cm）
  *
  * 計算ルール（本人の確定事項に基づく）：
- * - モジュール幅 450mm。壁パネルは1枚の幅が最大900mmになるよう等分する
+ * - カスタム防音室の寸法は、大判パネル1枚（900mm）単位で選ぶ：
+ *   幅・奥行は900／1800／2700mmの3択、高さは1800mm固定。自由なmm入力は受けない
+ * - 壁パネルは辺ごとに900mm幅で割り付ける（2畳＝壁8枚＋天井2枚）
  * - ジョイント個数は、2畳モデル（壁8枚）＝約30個を基準に壁パネル枚数から換算
  * - アルミフレームは長さのみ積算（単価はページに表示しない）
  * - 石膏ボードはサブロク板（910×1820mm）をTERASKA側でカットして発送する前提
@@ -21,6 +23,7 @@ import Link from "next/link";
  */
 
 const MAX_PANEL = 900; // パネル1枚の最大幅（mm）
+const SIZE_STEPS = [900, 1800, 2700] as const; // カスタム寸法の選択肢（大判パネル1枚＝900mm単位）
 const BOARD_W = 910; // サブロク板の幅（mm）
 const BOARD_H = 1820; // サブロク板の長さ（mm）
 const STD_HEIGHT = 1800; // 標準モデルの高さ（仮置き：サブロク板から割り出せる高さ）
@@ -43,11 +46,6 @@ function boardsForFace(w: number, h: number) {
   return r.n * boardsForPanel(r.panel, h);
 }
 
-function clamp(v: number, min: number, max: number, fallback: number) {
-  if (!Number.isFinite(v)) return fallback;
-  return Math.min(max, Math.max(min, v));
-}
-
 function yen(v: number) {
   return v.toLocaleString("ja-JP");
 }
@@ -68,16 +66,15 @@ const MODELS: {
   d: number;
   h: number;
 }[] = [
-  { key: "m2", name: "2畳モデル", sub: "標準・おすすめ（4 × 4 モジュール）", w: 1800, d: 1800, h: STD_HEIGHT },
-  { key: "m1", name: "1畳モデル", sub: "一人用の集中スペース（2 × 4 モジュール）", w: 900, d: 1800, h: STD_HEIGHT },
-  { key: "custom", name: "カスタム寸法", sub: "幅・奥行・高さをmmで指定", w: 1800, d: 1800, h: STD_HEIGHT },
+  { key: "m2", name: "2畳モデル", sub: "標準・おすすめ（1800 × 1800mm）", w: 1800, d: 1800, h: STD_HEIGHT },
+  { key: "m1", name: "1畳モデル", sub: "一人用の集中スペース（900 × 1800mm）", w: 900, d: 1800, h: STD_HEIGHT },
+  { key: "custom", name: "カスタム寸法", sub: "幅・奥行を900mm単位で選ぶ（高さ1800mm固定）", w: 1800, d: 1800, h: STD_HEIGHT },
 ];
 
 function RoomConfigurator() {
   const [model, setModel] = useState<ModelKey>("m2");
-  const [customW, setCustomW] = useState("1800");
-  const [customD, setCustomD] = useState("1800");
-  const [customH, setCustomH] = useState(String(STD_HEIGHT));
+  const [sizeW, setSizeW] = useState<number>(1800);
+  const [sizeD, setSizeD] = useState<number>(1800);
   const [optFan, setOptFan] = useState(false);
   const [optLight, setOptLight] = useState(false);
   const [optLongBoard, setOptLongBoard] = useState(false);
@@ -85,9 +82,9 @@ function RoomConfigurator() {
 
   const calc = useMemo(() => {
     const base = MODELS.find((m) => m.key === model) ?? MODELS[0];
-    const W = model === "custom" ? clamp(parseFloat(customW), 450, 3600, 1800) : base.w;
-    const D = model === "custom" ? clamp(parseFloat(customD), 450, 3600, 1800) : base.d;
-    const H = model === "custom" ? clamp(parseFloat(customH), 1200, 2400, STD_HEIGHT) : base.h;
+    const W = model === "custom" ? sizeW : base.w;
+    const D = model === "custom" ? sizeD : base.d;
+    const H = STD_HEIGHT;
 
     const runs = [W, D, W, D].map(splitRun);
     const wallPanels = runs.reduce((s, r) => s + r.n, 0);
@@ -110,7 +107,7 @@ function RoomConfigurator() {
 
     const tatami = W * D / 1_000_000 / 1.62;
     return { W, D, H, runs, wallPanels, ceilPanels, joints, frameTotal, boards, tatami };
-  }, [model, customW, customD, customH]);
+  }, [model, sizeW, sizeD]);
 
   const { W, D, H } = calc;
 
@@ -121,9 +118,9 @@ function RoomConfigurator() {
     const ox = (600 - w) / 2;
     const oy = (420 - h) / 2;
     const gridX: number[] = [];
-    for (let x = 450; x < W; x += 450) gridX.push(x);
+    for (let x = 900; x < W; x += 900) gridX.push(x);
     const gridY: number[] = [];
-    for (let y = 450; y < D; y += 450) gridY.push(y);
+    for (let y = 900; y < D; y += 900) gridY.push(y);
     const doorW = Math.min(DOOR_W, W);
     // 机：奥の壁（上辺）に沿って置く想定。幅は部屋幅の55%、奥行600mm
     const deskW = W * 0.55;
@@ -184,22 +181,38 @@ function RoomConfigurator() {
 
           {model === "custom" && (
             <div className="cfg-custom">
-              <div className="cfg-field">
-                <label htmlFor="cfg-w">幅（mm）</label>
-                <input id="cfg-w" type="number" inputMode="decimal" min={450} max={3600} step={0.5}
-                  value={customW} onChange={(e) => setCustomW(e.target.value)} />
-              </div>
-              <div className="cfg-field">
-                <label htmlFor="cfg-d">奥行（mm）</label>
-                <input id="cfg-d" type="number" inputMode="decimal" min={450} max={3600} step={0.5}
-                  value={customD} onChange={(e) => setCustomD(e.target.value)} />
-              </div>
-              <div className="cfg-field">
-                <label htmlFor="cfg-h">高さ（mm）</label>
-                <input id="cfg-h" type="number" inputMode="decimal" min={1200} max={2400} step={0.5}
-                  value={customH} onChange={(e) => setCustomH(e.target.value)} />
-              </div>
-              <p className="cfg-note">寸法は0.5mm刻みで指定できます。壁パネルは1枚の幅が900mm以下になるよう割り付けます。</p>
+              {(
+                [
+                  { key: "w", label: "幅", value: sizeW, set: setSizeW },
+                  { key: "d", label: "奥行", value: sizeD, set: setSizeD },
+                ] as const
+              ).map((f) => (
+                <div className="cfg-field" key={f.key}>
+                  <span className="cfg-field-label">{f.label}</span>
+                  <div
+                    className="cfg-steps"
+                    role="radiogroup"
+                    aria-label={`${f.label}の選択（900mm単位）`}
+                  >
+                    {SIZE_STEPS.map((s) => (
+                      <button
+                        key={s}
+                        type="button"
+                        role="radio"
+                        aria-checked={f.value === s}
+                        className={f.value === s ? "cfg-step active" : "cfg-step"}
+                        onClick={() => f.set(s)}
+                      >
+                        {mm(s)}mm
+                        <small>パネル{s / 900}枚分</small>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <p className="cfg-note">
+                寸法は、大判パネル1枚（900mm）単位で選べます。高さは1,800mmで固定です。数字を入力する必要はありません。
+              </p>
             </div>
           )}
 
