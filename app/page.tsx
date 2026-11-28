@@ -4,11 +4,77 @@ export default function Home() {
   return (
     <div className="container">
       <div className="hero">
-        <h1>重低音のために作る、防音室。</h1>
+        <h1>AIと一緒に、未来を照らす。</h1>
         <p className="tagline">
-          映画や音楽の重低音を、家で周囲を気にせず、体で感じるために。
+          TERASKAは、AIと協力して未来を切り開くものづくりの会社です。
           <br />
-          アルミフレームと質量パネルで組み立てる、TERASKAの防音ブースです。
+          AIが人の仕事を奪い、生きる意味が薄れていく未来ではなく、AIと一緒に、自分の作りたいものを自分の手で形にできる未来を選びたい。TERASKAという名前には、「未来を照らすか」という意味も込められています。
+        </p>
+        <figure className="figure-img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/ai-human-workshop.webp"
+            alt="工房で人とAIロボットが一緒にアルミフレームを組み立てるイメージ"
+          />
+          <figcaption>
+            人とAIが一緒にものづくりをする工房のイメージ（AI生成イメージです。実物の写真ではありません）
+          </figcaption>
+        </figure>
+      </div>
+
+      <section className="block">
+        <h2>AIと一緒にやる、3つのものづくり</h2>
+        <p>
+          TERASKAのものづくりは、最初からAIとの共作で進めています。考えること、体験すること、現場で判断することは人間が担い、計算と試行錯誤の速度はAIが上げる。その分担で、次の3つを柱に活動しています。
+        </p>
+        <div className="card-grid">
+          <div className="card">
+            <h3>大型DIY：防音ブース</h3>
+            <p>
+              設計も、音の計算も、検討の壁打ちもAIと一緒に。人が現場と体験で判断し、AIが計算と試行錯誤の速度を上げる分担で、防音ブースを開発しています。
+            </p>
+            <p>
+              <Link href="/booth" className="more">
+                ［最初のプロダクト、防音ブースへ →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
+            <h3>CADジェネレーター</h3>
+            <p>
+              作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール。CADが使えなくても「考えるのは人間、形にするのは道具」という分担で、誰でも部品づくりを始められる入口を目指しています。
+            </p>
+            <p>
+              <Link href="/cad-generator" className="more">
+                ［実際に触ってみる →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
+            <h3>
+              ゲーム制作 <span className="badge">構想中</span>
+            </h3>
+            <p>
+              防音ブースの先にある「仮想世界への入口」の構想とあわせて、AIと一緒に作るゲームも柱の一つに据えています。詳細は順次公開予定です。
+            </p>
+          </div>
+        </div>
+        <figure className="figure-img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/booth-vr-portal.webp"
+            alt="防音ブースの中でVRヘッドセットを着け、仮想世界への入口に手を伸ばすイメージ"
+          />
+          <figcaption>
+            防音ブースを「仮想世界への入口」にする構想のイメージ（AI生成イメージです。実物の写真ではありません）
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="block">
+        <h2>最初のプロダクト：重低音のために作る、防音室</h2>
+        <p>
+          映画や音楽の重低音を、家で周囲を気にせず、体で感じるために。アルミフレームと質量パネルで組み立てる、TERASKAの防音ブースです。1〜2畳規模で、搬入と組み立てがしやすく、壁を一枚ずつ交換しながら使い手が育てられる空間を目指しています。現在試作中です。
         </p>
         <figure className="figure-img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -20,10 +86,7 @@ export default function Home() {
             ブース内での映画体験のイメージ（AI生成イメージです。実物の写真ではありません）
           </figcaption>
         </figure>
-      </div>
-
-      <section className="block">
-        <h2>なぜ、重低音なのか</h2>
+        <h3>なぜ、重低音なのか</h3>
         <p>
           家で映画や音楽を楽しむとき、いちばん遠慮してしまうのが重低音です。音量を下げれば迫力は消え、サブウーファーを切れば作品の半分を諦めることになる。しかも重低音は、壁を抜けて伝わりやすく、振動としても響くやっかいな音です。
         </p>
@@ -96,41 +159,17 @@ export default function Home() {
       </section>
 
       <section className="block">
-        <h2>AIと一緒に、未来を照らす</h2>
-        <p>
-          TERASKAという名前には、「未来を照らすか」という意味も込められています。AIが人の仕事を奪い、生きる意味が薄れていく未来ではなく、AIと協力して、自分の作りたいものを自分の手で形にできる未来を選びたい。TERASKAのものづくりは、最初からAIとの共作で進めています。
-        </p>
-        <div className="card-grid">
-          <div className="card">
-            <h3>大型DIY：防音ブース</h3>
-            <p>
-              設計も、音の計算も、検討の壁打ちもAIと一緒に。人が現場と体験で判断し、AIが計算と試行錯誤の速度を上げる分担で、防音ブースを開発しています。
-            </p>
-          </div>
-          <div className="card">
-            <h3>CADジェネレーター</h3>
-            <p>
-              作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール。CADが使えなくても「考えるのは人間、形にするのは道具」という分担で、誰でも部品づくりを始められる入口を目指しています。
-            </p>
-            <p>
-              <Link href="/cad-generator" className="more">
-                ［実際に触ってみる →］
-              </Link>
-            </p>
-          </div>
-          <div className="card">
-            <h3>
-              ゲーム制作 <span className="badge">構想中</span>
-            </h3>
-            <p>
-              防音ブースの先にある「仮想世界への入口」の構想とあわせて、AIと一緒に作るゲームも柱の一つに据えています。詳細は順次公開予定です。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="block">
         <h2>活用のイメージ</h2>
+        <figure className="figure-img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/booth-room.webp"
+            alt="防音ブースの室内イメージ"
+          />
+          <figcaption>
+            防音ブースの室内のイメージ（AI生成イメージです。実物の写真ではありません）
+          </figcaption>
+        </figure>
         <div className="card-grid">
           <div className="card">
             <h3>防音ブース</h3>
