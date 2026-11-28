@@ -1761,3 +1761,204 @@ section.block li {
 }
 
 /* 再デプロイ用（2026-11-28 作り直し確定） */
+
+/* ============ 見積もりリスト（カート相当） ============ */
+
+/* ボタン要素の .cta（ConsultButton 等） */
+button.cta {
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ヘッダーの見積もりリストリンク＋件数バッジ */
+.site-nav .nav-estimate a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.est-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 「見積もりに追加」ボタン */
+.add-est {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  vertical-align: middle;
+}
+
+.add-est-btn {
+  display: inline-block;
+  background: #fff;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: 6px;
+  padding: 9px 18px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-est-btn:hover {
+  background: var(--accent-soft);
+}
+
+.add-est-btn.added {
+  background: var(--accent);
+  color: #fff;
+}
+
+.add-est-link {
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* 見積もりリスト画面 */
+.est-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.est-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.est-item-main {
+  flex: 1 1 320px;
+}
+
+.est-item-main h2 {
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+
+.est-size,
+.est-options {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.est-summary {
+  list-style: none;
+  margin: 6px 0;
+  font-size: 0.92rem;
+}
+
+.est-summary li::before {
+  content: "・";
+}
+
+.est-price {
+  font-weight: 700;
+}
+
+.est-item-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.est-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.est-qty button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.est-qty span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.est-remove,
+.est-clear {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.est-remove:hover,
+.est-clear:hover {
+  color: var(--foreground);
+}
+
+.est-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 8px 0 18px;
+}
+
+.est-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.est-empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 20px 0;
+}
+
+.est-loading {
+  color: var(--muted);
+  margin: 20px 0;
+}
+
+/* 問い合わせフォーム：内容が自動入力されたときの注記 */
+.contact-prefill-note {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  margin: 0 0 4px;
+}
