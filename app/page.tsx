@@ -3,7 +3,7 @@ import HeroSlider from "./components/HeroSlider";
 
 export default function Home() {
   return (
-    <div className="container container-wide">
+    <div className="container container-wide home">
       <HeroSlider />
 
       <p className="brand-strip">
@@ -14,7 +14,7 @@ export default function Home() {
         </Link>
       </p>
 
-      <section className="block">
+      <section className="block sec sec-green">
         <h2>製品</h2>
         <div className="card product-card featured">
           <figure className="product-photo">
@@ -24,7 +24,7 @@ export default function Home() {
               alt="防音ブース 2畳モデルの製品イメージ"
             />
             <figcaption>
-              画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+              ※画像は完成イメージです
             </figcaption>
           </figure>
           <div className="product-body">
@@ -54,7 +54,7 @@ export default function Home() {
                 alt="防音ブース 1畳モデルの製品イメージ"
               />
               <figcaption>
-                画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+                ※画像は完成イメージです
               </figcaption>
             </figure>
             <h3>
@@ -80,7 +80,7 @@ export default function Home() {
                 alt="防音ボックスの製品イメージ"
               />
               <figcaption>
-                画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+                ※画像は完成イメージです
               </figcaption>
             </figure>
             <h3>
@@ -108,7 +108,7 @@ export default function Home() {
               alt="カスタム防音室の室内イメージ"
             />
             <figcaption>
-              画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）
+              ※画像は完成イメージです
             </figcaption>
           </figure>
           <div className="product-body">
@@ -128,7 +128,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block">
+      <section className="block sec sec-orange">
         <h2>TERASKAの防音ブースのある暮らし</h2>
         <p>
           主役は、ブースの中で起きる体験です。サブウーファーを切らなくていい映画、音量を気にしない夜のゲーム、家の中に生まれる「思い切り音を出せる場所」。周囲を気にせず熱中できる時間が、暮らしの中に戻ってきます。
@@ -146,7 +146,7 @@ export default function Home() {
             aria-label="防音ブースの中の体験イメージ動画"
           />
           <figcaption>
-            体験イメージ動画です（試作中のため、実際の製品とは異なる場合があります）。実物の映像は、試作の完成と12月の展示に合わせて差し替えていきます。
+            ※動画は完成イメージです
           </figcaption>
         </figure>
         <div className="card-grid scene-grid">
@@ -207,7 +207,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="block">
+      <section className="block sec sec-blue">
         <h2>お知らせ</h2>
         <div className="news-item">
           <time dateTime="2026-12-24">2026年12月24日（木）・25日（金）</time>
@@ -223,7 +223,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="block">
+      <section className="block sec sec-violet">
         <h2>研究ノート</h2>
         <p>
           防音ブースの開発で調べ、考えていることは、研究ノートに記録しています。ジョイントの押さえ計算、壁の質量と固定、床の防振、換気について。
@@ -235,7 +235,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="block">
+      <section className="block sec sec-teal">
         <h2>お問い合わせ</h2>
         <p>
           防音ブースの購入・見積もりの相談、置きたい場所や大きさの相談、展示・体験のことなど、お気軽にお問い合わせください。「自分の部屋に置けるだろうか」という段階のご相談も歓迎です。
