@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "新登場、重低音特化の組み立て式防音ブース（試作中）。2畳モデルは199,000円〜。寸法とオプションを選んで構成がその場で見られるコンフィギュレーター（試作）を公開しています。",
 };
 
-const IMG_NOTE = "画像は製品イメージです（試作中のため、実際の製品とは異なる場合があります）";
+const IMG_NOTE = "※画像は完成イメージです";
 
 export default function BoothPage() {
   return (
