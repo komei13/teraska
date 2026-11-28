@@ -1759,3 +1759,5 @@ section.block li {
 .slide .slide-text .cta {
   background: var(--sec, var(--accent));
 }
+
+/* 再デプロイ用（2026-11-28 作り直し確定） */
