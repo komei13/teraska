@@ -1,6 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BoothConfigurator from "../components/BoothConfigurator";
+import AddToEstimateButton from "../components/AddToEstimateButton";
+import type { EstimateItemInput } from "../components/estimate";
+
+const EST_2JO: EstimateItemInput = {
+  name: "防音ブース 2畳モデル",
+  size: "1800 × 1800 × 高さ1800mm",
+  options: [],
+  summary: [
+    "壁パネル8枚＋天井パネル2枚",
+    "ジョイント材 約30個",
+    "石膏ボードはTERASKAでカットして発送",
+  ],
+  priceNote: "199,000円〜（目安）",
+};
+
+const EST_1JO: EstimateItemInput = {
+  name: "防音ブース 1畳モデル",
+  size: "900 × 1800 × 高さ1800mm",
+  options: [],
+  summary: ["壁パネル6枚＋天井パネル1枚", "石膏ボードはTERASKAでカットして発送"],
+  priceNote: "見積もり",
+};
+
+const EST_BOX: EstimateItemInput = {
+  name: "防音ボックス",
+  size: "60 × 60 × 60cm（標準サイズ）",
+  options: [],
+  summary: ["被せるカバー型（ドアなし・底面オープン）"],
+  priceNote: "見積もり",
+};
 
 export const metadata: Metadata = {
   title: "製品：防音ブース",
@@ -71,6 +101,7 @@ export default function BoothPage() {
               <Link href="/contact" className="cta cta-pop">
                 購入・見積もりの相談をする
               </Link>{" "}
+              <AddToEstimateButton item={EST_2JO} />{" "}
               <a href="#configurator" className="more">
                 ［自分仕様に変えたい方はコンフィギュレーターで →］
               </a>
@@ -96,6 +127,7 @@ export default function BoothPage() {
               見積もり<small>（大きさに応じて）</small>
             </p>
             <p>
+              <AddToEstimateButton item={EST_1JO} />{" "}
               <Link href="/contact" className="more">
                 ［購入・見積もりの相談 →］
               </Link>
@@ -119,6 +151,7 @@ export default function BoothPage() {
               見積もり<small>（詳細はお問い合わせ）</small>
             </p>
             <p>
+              <AddToEstimateButton item={EST_BOX} />{" "}
               <Link href="/contact" className="more">
                 ［購入・見積もりの相談 →］
               </Link>{" "}
