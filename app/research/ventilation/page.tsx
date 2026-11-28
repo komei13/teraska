@@ -15,6 +15,17 @@ export default function VentilationPage() {
         研究ノート ― 密閉した箱に、どうやって空気の出入りを作るか。
       </p>
 
+      <figure className="figure-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/research-vent.webp"
+          alt="天井の換気ボックス内部を空気が通り、音が弱まる様子のイメージ図"
+        />
+        <figcaption>
+          天井の換気ボックスのイメージ図。空気は吸音材の中の曲がった経路を通って出入りし、音はその途中で吸われて弱まる。
+        </figcaption>
+      </figure>
+
       <section className="block">
         <h2>防音ブースには、穴が要る</h2>
         <p>
