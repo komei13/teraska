@@ -15,6 +15,17 @@ export default function WallMassPage() {
         研究ノート ― パネルを「貼る」のではなく「構造にする」という考え方について。
       </p>
 
+      <figure className="figure-img">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/research-wall.webp"
+          alt="アルミフレームの外側に石膏ボードを固定する部分のイメージ図"
+        />
+        <figcaption>
+          壁の固定のイメージ図。アルミフレームの外側に石膏ボードを置き、ボルトで固定したジョイント材でパネルの縁を押さえる。
+        </figcaption>
+      </figure>
+
       <section className="block">
         <h2>低い音には、重さが要る</h2>
         <p>
