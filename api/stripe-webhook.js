@@ -134,15 +134,20 @@ async function resolveProductName(session) {
 async function insertOrder(order) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const headers = {
+    apikey: key,
+    "Content-Type": "application/json",
+    // Webhook の再送で二重登録しない（stripe_session_id の一意制約と併用）
+    Prefer: "resolution=ignore-duplicates,return=minimal",
+  };
+  // 新形式キー（sb_secret_〜）は JWT ではないため、Bearer に入れると
+  // PostgREST が拒否する。従来の JWT 形式キー（eyJ〜）の時だけ付ける
+  if (key.startsWith("eyJ")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
   const res = await fetch(`${url}/rest/v1/orders`, {
     method: "POST",
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-      // Webhook の再送で二重登録しない（stripe_session_id の一意制約と併用）
-      Prefer: "resolution=ignore-duplicates,return=minimal",
-    },
+    headers,
     body: JSON.stringify(order),
   });
   if (!res.ok) {
