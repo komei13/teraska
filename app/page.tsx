@@ -72,6 +72,36 @@ export default function Home() {
       </section>
 
       <section className="block">
+        <h2>音を出すことを、我慢していませんか</h2>
+        <p>
+          家で好きなことに熱中したいのに、音のことが気になって控えてしまう。そんな場面は、思っているより身近にあります。
+        </p>
+        <div className="card-grid">
+          <div className="card">
+            <h3>夜は、音量を上げられない</h3>
+            <p>
+              映画や音楽がいちばん盛り上がる場面で、家族や隣の部屋への音漏れが気になって音量を下げてしまう。サブウーファーは切ったままになっている。
+            </p>
+          </div>
+          <div className="card">
+            <h3>練習や配信を、家でできない</h3>
+            <p>
+              歌や楽器の練習、ゲームの通話や配信。音を出す趣味ほど、家の中では遠慮が先に立ってしまう。
+            </p>
+          </div>
+          <div className="card">
+            <h3>外に出るしかなかった</h3>
+            <p>
+              大きな音で楽しみたいときは、カラオケやスタジオ、ホールに行くしかない。自宅で、好きなときに、思い切りできる場所がない。
+            </p>
+          </div>
+        </div>
+        <p>
+          音の問題は、そのまま生活の質の問題です。我慢をやめて、家で思い切り熱中できる時間を取り戻すこと。それが、TERASKAの最初のプロダクトが解決したいことです。
+        </p>
+      </section>
+
+      <section className="block">
         <h2>最初のプロダクト：重低音のために作る、防音室</h2>
         <p>
           映画や音楽の重低音を、家で周囲を気にせず、体で感じるために。アルミフレームと質量パネルで組み立てる、TERASKAの防音ブースです。1〜2畳規模で、搬入と組み立てがしやすく、壁を一枚ずつ交換しながら使い手が育てられる空間を目指しています。現在試作中です。
@@ -96,11 +126,49 @@ export default function Home() {
         <p>
           もちろん使い道は映画と音楽だけではありません。夜のゲームや通話、歌や楽器の練習など、「音を出したいのに控えている」場面に広く使える空間を目指しています。
         </p>
+        <h3>欲しい大きさに、自分の手で組める</h3>
+        <p>
+          部屋の広さも、使い方も、人によって違います。だからTERASKAのブースは、決まった大きさの完成品ではなく、組み立て式を選びました。壁の石膏ボードを切って、置く場所と用途に合わせた大きさに組むことができます。フレームとパネルに分かれるので搬入しやすく、分解すれば引っ越し先で組み直すことも、壁を替えて広げていくこともできます。
+        </p>
+        <p>
+          素材と構造の考え方は、開発の過程を記録した研究ノートでも公開しています。
+        </p>
         <p>
           <Link href="/booth" className="more">
             ［防音ブースについて詳しく →］
+          </Link>{" "}
+          <Link href="/research" className="more">
+            ［研究ノートを読む →］
           </Link>
         </p>
+        <p>
+          <Link href="/contact" className="cta">
+            購入・見積もりの相談をする
+          </Link>
+        </p>
+      </section>
+
+      <section className="block">
+        <h2>価格の目安</h2>
+        <div className="price-box">
+          <p className="price-label">2畳ブース</p>
+          <p className="price">
+            199,000円〜<small>（目安）</small>
+          </p>
+          <p>
+            価格は目安です。大きさや素材、仕様の選び方によって変わります。まずは置きたい場所と使い方をお聞かせください。
+          </p>
+          <p>
+            <Link href="/booth" className="more">
+              ［製品の詳細と、よくある質問へ →］
+            </Link>
+          </p>
+          <p>
+            <Link href="/contact" className="cta">
+              購入・見積もりの相談をする
+            </Link>
+          </p>
+        </div>
       </section>
 
       <section className="block">
@@ -210,6 +278,14 @@ export default function Home() {
               ［お知らせ一覧 →］
             </Link>
           </p>
+          <p>
+            展示・体験のこと、購入のご相談は、問い合わせページからどうぞ。
+          </p>
+          <p>
+            <Link href="/contact" className="cta">
+              問い合わせページへ
+            </Link>
+          </p>
         </div>
       </section>
 
@@ -228,7 +304,7 @@ export default function Home() {
       <section className="block">
         <h2>お問い合わせ</h2>
         <p>
-          製品のこと、見積もりの相談など、お気軽にお問い合わせください。
+          防音ブースの購入・見積もりの相談、置きたい場所や大きさの相談、展示・体験のことなど、お気軽にお問い合わせください。「自分の部屋に置けるだろうか」という段階のご相談も歓迎です。
         </p>
         <p>
           <Link href="/contact" className="cta">
