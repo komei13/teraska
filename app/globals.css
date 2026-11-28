@@ -358,6 +358,144 @@ section.block li {
   margin: 4px 0 8px;
 }
 
+/* 仕様・比較テーブル */
+.table-scroll {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.spec-table,
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: var(--surface);
+}
+
+.spec-table th,
+.spec-table td,
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec-table th {
+  background: var(--accent-soft);
+  width: 28%;
+  white-space: nowrap;
+}
+
+.compare-table th {
+  background: var(--accent-soft);
+}
+
+.compare-table .hl {
+  background: #f2f7f3;
+  font-weight: 700;
+}
+
+/* 選択肢カード */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.option-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.option-card.recommended {
+  border: 2px solid var(--accent);
+}
+
+.option-card .opt-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.option-card .opt-sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.option-card .opt-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.option-card .opt-price small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.option-card p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* 図解（SVG） */
+.diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* 開発レンダー画像 */
+.render-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.render-grid figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.render-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.render-grid figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
 /* フォーム */
 .contact-form {
   background: var(--surface);
