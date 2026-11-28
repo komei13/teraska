@@ -9,14 +9,16 @@ type Slide = {
   body: string;
   cta: { href: string; label: string };
   visual: ReactNode;
+  accent: "green" | "blue" | "violet";
 };
 
 const SLIDES: Slide[] = [
   {
-    eyebrow: "防音ブース｜試作中",
+    eyebrow: "防音ブース｜新登場",
     title: "重低音のために作る、防音ブース",
-    body: "組み立て式の防音ブースを試作中です。2026年12月24日（木）・25日（金）、福井駅前ハピリンで体験展示を予定しています（会場は申込手続き中）。",
+    body: "重低音特化の組み立て式防音ブースです。2026年12月24日（木）・25日（金）、福井駅前ハピリンで体験展示を予定しています（会場は申込手続き中）。",
     cta: { href: "/booth", label: "防音ブースを見る" },
+    accent: "green",
     visual: (
       <div className="slide-photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -24,16 +26,15 @@ const SLIDES: Slide[] = [
           src="/images/booth-2jo.webp"
           alt="防音ブース（2畳モデル）の製品イメージ"
         />
-        <p className="slide-visual-note">
-          防音ブースの製品イメージです（試作中のため、実際の製品とは異なる場合があります）
-        </p>
+        <p className="slide-visual-note">※画像は完成イメージです</p>
       </div>
     ),
   },
   {
-    eyebrow: "CADジェネレーター｜公開中",
+    eyebrow: "CADジェネレーター｜開発中",
     title: "選んで、寸法を決めるだけ。部品のデータが作れる",
-    body: "作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール「CADジェネレーター」を公開しています。",
+    body: "作りたい形を選んで寸法を決めると、3Dプリント用のデータがその場で作れるツール「CADジェネレーター」を開発中です。開発中の試作版は、こちらから触れます。",
+    accent: "blue",
     cta: { href: "/cad-generator", label: "実際に触ってみる" },
     visual: (
       <svg
@@ -54,6 +55,7 @@ const SLIDES: Slide[] = [
   },
   {
     eyebrow: "研究ノート｜更新中",
+    accent: "violet",
     title: "開発の記録を、研究ノートで公開しています",
     body: "ジョイントの押さえ計算、壁の質量と固定、床の防振、換気。防音ブースの検討過程を、そのまま記録しています。",
     cta: { href: "/research", label: "研究ノートを読む" },
@@ -116,7 +118,7 @@ export default function HeroSlider() {
       >
         {SLIDES.map((slide, i) => (
           <div
-            className="slide"
+            className={`slide accent-${slide.accent}`}
             key={slide.title}
             aria-hidden={i !== index}
           >
