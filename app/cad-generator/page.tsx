@@ -14,7 +14,7 @@ export default function CadGeneratorPage() {
         「何を作りたいか」を選んで寸法を決めるだけで、部品の3Dデータが作れるツールの原型です。CADが使えなくても、考えるところは人間、形にするところはジェネレーター。3Dプリンターや卓上CNCで「自分の欲しい部品」を作るための入口として開発しています。
       </p>
       <iframe
-        src="/cad-generator.html"
+        src="/cad-generator-app.html"
         title="CADジェネレーター試作ツール"
         style={{
           width: "100%",
