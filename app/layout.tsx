@@ -14,9 +14,7 @@ export const metadata: Metadata = {
 const NAV_ITEMS = [
   { href: "/", label: "トップ" },
   { href: "/booth", label: "防音ブース" },
-  { href: "/system", label: "システム" },
-  { href: "/philosophy", label: "理念・設計" },
-  { href: "/about", label: "創業者について" },
+  { href: "/about", label: "TERASKAについて" },
   { href: "/news", label: "お知らせ" },
   { href: "/contact", label: "問い合わせ" },
 ];
