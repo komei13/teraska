@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/booth-2jo.webp"
-          alt="防音ブース（2畳モデル）の製品イメージ"
+          alt="TERASKA BASE 2（防音ブース）の製品イメージ"
         />
         <p className="slide-visual-note">※画像は完成イメージです</p>
       </div>
