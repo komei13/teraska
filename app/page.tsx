@@ -10,16 +10,31 @@ export default function Home() {
           <br />
           AIが人の仕事を奪い、生きる意味が薄れていく未来ではなく、AIと一緒に、自分の作りたいものを自分の手で形にできる未来を選びたい。TERASKAという名前には、「未来を照らすか」という意味も込められています。
         </p>
-        <figure className="figure-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/ai-human-workshop.webp"
-            alt="工房で人とAIロボットが一緒にアルミフレームを組み立てるイメージ"
-          />
-          <figcaption>
-            人とAIが一緒にものづくりをする工房のイメージ（AI生成イメージです。実物の写真ではありません）
-          </figcaption>
-        </figure>
+        <div className="render-grid">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint-press-part.png"
+              alt="開発中のジョイント材のCADレンダー"
+            />
+            <figcaption>
+              開発中のジョイント材。防音ブースのパネルを押さえる、自作の部品です（CADデータからのレンダー）
+            </figcaption>
+          </figure>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/joint-press-assembly.png"
+              alt="フレームに石膏ボードを当てた組み付け状態のCADレンダー"
+            />
+            <figcaption>
+              フレームと石膏ボードの組み付け状態。設計も計算も、AIと一緒に進めています（CADデータからのレンダー）
+            </figcaption>
+          </figure>
+        </div>
+        <p>
+          TERASKAはまだ試作の段階です。このページの画像は、完成品の写真ではなく、実際に開発している部品のCADデータです。実物の写真は、試作の完成に合わせて掲載していきます。
+        </p>
       </div>
 
       <section className="block">
@@ -59,16 +74,6 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <figure className="figure-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/booth-vr-portal.webp"
-            alt="防音ブースの中でVRヘッドセットを着け、仮想世界への入口に手を伸ばすイメージ"
-          />
-          <figcaption>
-            防音ブースを「仮想世界への入口」にする構想のイメージ（AI生成イメージです。実物の写真ではありません）
-          </figcaption>
-        </figure>
       </section>
 
       <section className="block">
@@ -106,16 +111,6 @@ export default function Home() {
         <p>
           映画や音楽の重低音を、家で周囲を気にせず、体で感じるために。アルミフレームと質量パネルで組み立てる、TERASKAの防音ブースです。1〜2畳規模で、搬入と組み立てがしやすく、壁を一枚ずつ交換しながら使い手が育てられる空間を目指しています。現在試作中です。
         </p>
-        <figure className="figure-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/booth-cinema.webp"
-            alt="防音ブースの中でソファに座り、大画面の映画を観るイメージ"
-          />
-          <figcaption>
-            ブース内での映画体験のイメージ（AI生成イメージです。実物の写真ではありません）
-          </figcaption>
-        </figure>
         <h3>なぜ、重低音なのか</h3>
         <p>
           家で映画や音楽を楽しむとき、いちばん遠慮してしまうのが重低音です。音量を下げれば迫力は消え、サブウーファーを切れば作品の半分を諦めることになる。しかも重低音は、壁を抜けて伝わりやすく、振動としても響くやっかいな音です。
@@ -149,7 +144,36 @@ export default function Home() {
       </section>
 
       <section className="block">
-        <h2>価格の目安</h2>
+        <h2>サイズと価格の目安</h2>
+        <p>
+          大きさは、450mm幅のモジュールの組み合わせで選べます。価格の目安を公開しているのは2畳タイプのみで、他の大きさは大きさに応じて見積もりします。
+        </p>
+        <div className="option-grid">
+          <div className="option-card">
+            <p className="opt-name">1畳タイプ</p>
+            <p className="opt-sub">2 × 4 モジュール</p>
+            <p className="opt-price">
+              見積もり<small>（大きさに応じて）</small>
+            </p>
+            <p>一人で集中するスペースに。</p>
+          </div>
+          <div className="option-card">
+            <p className="opt-name">1.5畳タイプ</p>
+            <p className="opt-sub">3 × 4 モジュール</p>
+            <p className="opt-price">
+              見積もり<small>（大きさに応じて）</small>
+            </p>
+            <p>小さな机を置ける広さに。</p>
+          </div>
+          <div className="option-card recommended">
+            <p className="opt-name">2畳タイプ</p>
+            <p className="opt-sub">4 × 4 モジュール</p>
+            <p className="opt-price">
+              199,000円〜<small>（目安）</small>
+            </p>
+            <p>映画・音楽のための、最初の製品サイズ。</p>
+          </div>
+        </div>
         <div className="price-box">
           <p className="price-label">2畳ブース</p>
           <p className="price">
@@ -228,16 +252,6 @@ export default function Home() {
 
       <section className="block">
         <h2>活用のイメージ</h2>
-        <figure className="figure-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/booth-room.webp"
-            alt="防音ブースの室内イメージ"
-          />
-          <figcaption>
-            防音ブースの室内のイメージ（AI生成イメージです。実物の写真ではありません）
-          </figcaption>
-        </figure>
         <div className="card-grid">
           <div className="card">
             <h3>防音ブース</h3>
