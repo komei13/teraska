@@ -2,9 +2,29 @@
  * 見積もりリスト（カート相当）の共通ロジック
  *
  * - 追加した製品・構成はブラウザの localStorage に保持する（静的サイトのためサーバーは使わない）
- * - 問い合わせフォームへの引き継ぎは sessionStorage の下書き経由で行う
- * - 価格は断定しない：2畳モデルの「199,000円〜（目安）」以外は「見積もり」と表記する
+ * - 相談はメール（mailto）で行う：見積もり内容を件名・本文に入れたメール作成画面を開く
+ * - TERASKA BASE 2 は価格確定済み（199,000円・税込・送料込み）で、Stripe決済リンクからそのまま購入できる
+ * - それ以外の製品・構成の価格は「見積もり」と表記する
  */
+
+export const BASE2_NAME = "TERASKA BASE 2";
+/* 旧名称で保存されたリスト項目も BASE 2 として扱う */
+export const BASE2_LEGACY_NAME = "防音ブース 2畳モデル";
+export const BASE2_PRICE_NOTE = "199,000円（税込・送料込み）";
+export const BASE2_BUY_URL =
+  "https://buy.stripe.com/6oU7sNam86hbecGcTabII00";
+export const CONTACT_EMAIL = "teraska.fukui@gmail.com";
+
+export function isBase2Name(name: string) {
+  return name === BASE2_NAME || name === BASE2_LEGACY_NAME;
+}
+
+/* 件名・本文を入れたメール作成画面（mailto）のリンクを作る */
+export function mailtoUrl(subject: string, body: string) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(body)}`;
+}
 
 export type EstimateItem = {
   id: string;
@@ -19,7 +39,6 @@ export type EstimateItem = {
 export type EstimateItemInput = Omit<EstimateItem, "id" | "qty">;
 
 const LIST_KEY = "teraska.estimate.v1";
-const DRAFT_KEY = "teraska.consultDraft.v1";
 export const ESTIMATE_EVENT = "teraska-estimate-updated";
 
 function isBrowser() {
@@ -81,7 +100,7 @@ export function estimateCount(items: EstimateItem[]) {
   return items.reduce((s, it) => s + it.qty, 0);
 }
 
-/* 問い合わせ本文の形に整える */
+/* 相談メールの本文の形に整える */
 export function formatItemBlock(it: EstimateItem): string {
   const lines: string[] = [];
   lines.push(`■ ${it.name} × ${it.qty}`);
@@ -107,25 +126,4 @@ export function formatConsultText(
 ): string {
   const block = formatItemBlock({ ...item, id: "draft", qty: 1 });
   return `${heading}\n\n${block}\n\n（ここから下に、置きたい場所や使い方などのご相談があればご記入ください）\n`;
-}
-
-/* 問い合わせフォームへの引き継ぎ（1回だけ使える下書き） */
-export function setConsultDraft(text: string) {
-  if (!isBrowser()) return;
-  try {
-    window.sessionStorage.setItem(DRAFT_KEY, text);
-  } catch {
-    /* 保存できない環境では何もしない */
-  }
-}
-
-export function consumeConsultDraft(): string | null {
-  if (!isBrowser()) return null;
-  try {
-    const text = window.sessionStorage.getItem(DRAFT_KEY);
-    if (text) window.sessionStorage.removeItem(DRAFT_KEY);
-    return text;
-  } catch {
-    return null;
-  }
 }
