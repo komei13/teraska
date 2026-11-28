@@ -15,7 +15,10 @@ export default function Home() {
       </p>
 
       <section className="block sec sec-green">
-        <h2>製品</h2>
+        <h2>製品ラインアップ</h2>
+        <p>
+          TERASKAの製品は、この4つです。標準モデルをそのまま買うのが基本で、迷ったら2畳モデル。置く場所や使い方に合わせて変えたい方は、カスタムも選べます。
+        </p>
         <div className="card product-card featured">
           <figure className="product-photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -33,14 +36,17 @@ export default function Home() {
               <span className="badge">試作中</span>
             </h3>
             <p>
-              定番の本命モデル。「これを買うだけでいい」重低音特化の防音室です。石膏ボードはカット済みで届くので、届いたら組むだけ。寸法とオプションは、製品ページのコンフィギュレーターで試せます。
+              定番の本命モデル。<strong>これを買うだけで、最初から完璧に使える</strong>重低音特化の防音室です。フレーム・パネル・ジョイントなど必要なものが揃ったセットで、石膏ボードはカット済みで届くので、届いたら組むだけ。迷ったら、まずこれです。
             </p>
             <p className="product-price">
               199,000円〜<small>（目安）</small>
             </p>
             <p>
-              <Link href="/booth" className="cta">
-                製品を見る・試算する
+              <Link href="/contact" className="cta">
+                購入・見積もりの相談をする
+              </Link>{" "}
+              <Link href="/booth" className="more">
+                ［詳しく見る →］
               </Link>
             </p>
           </div>
@@ -68,7 +74,7 @@ export default function Home() {
             </p>
             <p>
               <Link href="/booth" className="more">
-                ［製品を見る →］
+                ［製品ページで詳しく見る →］
               </Link>
             </p>
           </div>
@@ -94,7 +100,7 @@ export default function Home() {
             </p>
             <p>
               <Link href="/booth#box" className="more">
-                ［詳しく見る →］
+                ［製品ページで詳しく見る →］
               </Link>
             </p>
           </div>
@@ -113,11 +119,11 @@ export default function Home() {
           </figure>
           <div className="product-body">
             <h3>
-              カスタム防音室／カスタム防音ボックス{" "}
+              もっと自分仕様にしたい人へ：カスタム防音室／カスタム防音ボックス{" "}
               <span className="pop-badge">寸法・オプション自由</span>
             </h3>
             <p>
-              置く場所に合わせて寸法を指定し、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
+              標準モデルのままでは置く場所に合わない、という方のためのカスタムです。置く場所に合わせて寸法を指定し、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
             </p>
             <p>
               <Link href="/booth#configurator" className="cta">
