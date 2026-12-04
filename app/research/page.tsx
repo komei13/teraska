@@ -72,6 +72,17 @@ export default function ResearchPage() {
             </p>
           </div>
           <div className="card">
+            <h3>石膏ボードの粉を止める ― 木工用ボンド水割りの試験</h3>
+            <p>
+              ボードの切り口からは、白い粉が落ち続けます。正攻法のシーラーは目的に対して過剰で高くつく。木工用ボンドを水で割って塗る方法を、塗る量と回数で区切った試験片で比べています。
+            </p>
+            <p>
+              <Link href="/research/board-dust" className="more">
+                ［読む →］
+              </Link>
+            </p>
+          </div>
+          <div className="card">
             <h3>重低音に効く壁は、質量と固定でできている</h3>
             <p>
               低い音を止めるのは、厚い吸音材より重いパネルです。そのパネルをどう固定するか。TERASKAのジョイント材と、パネルを構造として働かせる考え方について。
