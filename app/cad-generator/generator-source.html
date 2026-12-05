@@ -112,8 +112,8 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <div class="wrap">
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
-<p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 6種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">UNIT: mm</span><span class="badge">v3 PROTOTYPE</span></div>
+<p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。</p>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 6種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v5 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -234,12 +234,11 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </section>
 </div>
 
-<footer>原型 v3 — 6種すべてのベースが生成・書き出し対応に。STLはブラウザから直接、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm / STLはバイナリ形式で書き出し</footer>
+<footer>原型 v5 — 皿穴（90°）のSTLを水密メッシュに修正（上面・下面と円錐壁の分割を一致させ、開いたエッジと潰れた三角を解消）・プレートのピッチ／寸法は150mmまで・STLはブラウザから直接書き出し（自前バイナリ出力）、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/STLExporter.js"></script>
 <script>
 (function(){
 "use strict";
@@ -254,22 +253,25 @@ function SEL(key,label,options,def,group){ return {key:key,label:label,options:o
 var BASES = {
 
 plate:{ name:'穴あきプレート', slug:'holed_plate',
-note:'板＋穴の基本形。下のSTEP 2で寸法と穴を決めて、STEP 3で3D確認と書き出しまでいける。ジョイント試作の出発点。',
+note:'板＋穴の基本形。下のSTEP 2で寸法と穴を決めて、STEP 3で3D確認と書き出しまでいける。ジョイント試作の出発点。穴形状で皿穴（90°）を選ぶと上面側に円錐座が付き、皿径は「下穴径＋板厚×2」で自動決定する。幅・奥行・穴ピッチは150mmまで指定できる（幅は最大300mm）。',
 fields:[
 F('width','幅 W','mm',40,300,1,120,'プレート外形'),
-F('depth','奥行 D','mm',30,200,1,80,'プレート外形'),
+F('depth','奥行 D','mm',30,300,1,80,'プレート外形'),
 F('thickness','厚さ t','mm',2,20,0.5,6,'プレート外形'),
-F('holeDia','穴径 φ','mm',3,20,0.1,6.6,'穴仕様','M6ボルトのバカ穴なら φ6.6 が標準クリアランス（中）。'),
+F('holeDia','穴径 φ（下穴）','mm',3,20,0.1,6.6,'穴仕様','M6ボルトのバカ穴なら φ6.6 が標準クリアランス（中）。皿穴では下穴径になる（M6皿ボルトなら φ6.5）。'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
 F('cols','穴の列数（横）','個',1,10,1,4,'穴仕様'),
 F('rows','穴の行数（縦）','個',1,8,1,2,'穴仕様'),
-F('pitchX','穴ピッチ X','mm',10,60,1,25,'穴の配置'),
-F('pitchY','穴ピッチ Y','mm',10,60,1,30,'穴の配置'),
-F('margin','端マージン','mm',5,60,1,22,'穴の配置','端マージン＝プレート端から最初の穴中心までの距離。左下の穴を起点にピッチで並べる。')
+F('pitchX','穴ピッチ X','mm',10,150,1,25,'穴の配置'),
+F('pitchY','穴ピッチ Y','mm',10,150,1,30,'穴の配置'),
+F('margin','端マージン','mm',5,80,1,22,'穴の配置','端マージン＝プレート端から最初の穴中心までの距離。左下の穴を起点にピッチで並べる。')
 ],
 presets:[
-{id:'gauge',label:'ボルトゲージ M6',params:{width:120,depth:80,thickness:6,holeDia:6.6,cols:4,rows:2,pitchX:25,pitchY:30,margin:22}},
-{id:'joint',label:'ジョイント試作用',params:{width:90,depth:30,thickness:3,holeDia:6.6,cols:3,rows:1,pitchX:30,pitchY:30,margin:15}},
-{id:'plate',label:'汎用プレート',params:{width:180,depth:120,thickness:8,holeDia:8.5,cols:4,rows:3,pitchX:40,pitchY:40,margin:20}}
+{id:'gauge',label:'ボルトゲージ M6',params:{width:120,depth:80,thickness:6,holeDia:6.6,holeType:'ストレート穴',cols:4,rows:2,pitchX:25,pitchY:30,margin:22}},
+{id:'joint',label:'ジョイント試作用',params:{width:90,depth:30,thickness:3,holeDia:6.6,holeType:'ストレート穴',cols:3,rows:1,pitchX:30,pitchY:30,margin:15}},
+{id:'plate',label:'汎用プレート',params:{width:180,depth:120,thickness:8,holeDia:8.5,holeType:'ストレート穴',cols:4,rows:3,pitchX:40,pitchY:40,margin:20}},
+{id:'sara150',label:'皿穴 150×150',params:{width:150,depth:150,thickness:6,holeDia:6.5,holeType:'皿穴（90°）',cols:2,rows:2,pitchX:100,pitchY:100,margin:25}},
+{id:'pitch150',label:'ピッチ150 ワイド',params:{width:220,depth:80,thickness:6,holeDia:6.6,holeType:'ストレート穴',cols:2,rows:1,pitchX:150,pitchY:30,margin:35}}
 ]},
 
 lbracket:{ name:'L字ブラケット', slug:'l_bracket',
@@ -279,7 +281,8 @@ F('width','幅 W','mm',30,200,1,80,'外形'),
 F('legV','縦面の長さ','mm',30,150,1,60,'外形','角から縦面の先端まで'),
 F('legH','下面の長さ','mm',30,150,1,60,'外形','角から下面の先端まで'),
 F('thickness','板厚 t','mm',2,12,0.5,4,'外形'),
-F('holeDia','穴径 φ','mm',3,14,0.1,6.6,'穴仕様'),
+F('holeDia','穴径 φ（下穴）','mm',3,14,0.1,6.6,'穴仕様'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
 F('holesPerLeg','1面あたりの穴数','個',1,4,1,2,'穴仕様','幅方向に並ぶ穴の数'),
 F('marginW','幅方向マージン','mm',8,60,1,16,'穴仕様','端から最初の穴中心まで'),
 F('pitchW','幅方向ピッチ','mm',15,60,1,30,'穴仕様'),
@@ -330,7 +333,8 @@ F('depth','奥行 D','mm',200,600,5,300,'板'),
 F('thickness','板厚 t','mm',6,25,0.5,12,'板'),
 F('ribHeight','リブ高さ','mm',0,60,1,25,'補強リブ','0でリブなし'),
 F('ribCount','リブ本数','本',0,4,1,2,'補強リブ','奥行方向に等間隔で入る'),
-F('holeDia','取付穴径 φ','mm',0,12,0.1,6.6,'取付穴','0で穴なし。四隅に1個ずつ'),
+F('holeDia','取付穴径 φ（下穴）','mm',0,12,0.1,6.6,'取付穴','0で穴なし。四隅に1個ずつ'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','取付穴'),
 F('holeMargin','穴マージン','mm',15,80,1,30,'取付穴','端から穴中心まで')
 ],
 presets:[
@@ -347,7 +351,8 @@ F('centerDia','中心穴 φ','mm',0,80,0.5,25,'外形','0で中心穴なし'),
 F('thickness','厚さ t','mm',3,20,0.5,8,'外形'),
 F('boltCount','ボルト穴数','個',3,12,1,4,'ボルト穴'),
 F('boltCircle','ボルトサークル径 PCD','mm',20,180,1,60,'ボルト穴'),
-F('boltDia','ボルト穴径 φ','mm',3,14,0.1,6.6,'ボルト穴')
+F('boltDia','ボルト穴径 φ（下穴）','mm',3,14,0.1,6.6,'ボルト穴'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','ボルト穴')
 ],
 presets:[
 {id:'m6x4',label:'M6×4 標準',params:{outerDia:80,centerDia:25,thickness:8,boltCount:4,boltCircle:60,boltDia:6.6}},
@@ -355,6 +360,9 @@ presets:[
 {id:'pipe',label:'配管フランジ',params:{outerDia:140,centerDia:50,thickness:12,boltCount:8,boltCircle:110,boltDia:8.5}}
 ]}
 };
+
+function isSara(p){ return !!(p && p.holeType && p.holeType.indexOf('皿')===0); }
+function frustumVol(rTop, rBot, h){ return Math.PI*h/3*(rTop*rTop + rTop*rBot + rBot*rBot); }
 
 /* params store per base */
 var store = {};
@@ -377,49 +385,55 @@ function ribYs(p){
 var CALC = {
 
 plate:function(p){
-  var r=p.holeDia/2, pts=[], ptsLB=[], skipped=0;
+  var sara = isSara(p), r=p.holeDia/2, saraDia = sara? p.holeDia + 2*p.thickness : p.holeDia, rEff = saraDia/2;
+  var pts=[], ptsLB=[], skipped=0;
   for(var row=0; row<p.rows; row++) for(var col=0; col<p.cols; col++){
     var cx=-p.width/2 + p.margin + col*p.pitchX;
     var cy=-p.depth/2 + p.margin + row*p.pitchY;
-    if(Math.abs(cx)+r <= p.width/2-0.6 && Math.abs(cy)+r <= p.depth/2-0.6){ pts.push({x:cx,y:cy}); ptsLB.push({x:cx+p.width/2, y:cy+p.depth/2}); }
+    if(Math.abs(cx)+rEff <= p.width/2-0.6 && Math.abs(cy)+rEff <= p.depth/2-0.6){ pts.push({x:cx,y:cy}); ptsLB.push({x:cx+p.width/2, y:cy+p.depth/2}); }
     else skipped++;
   }
   var warnings=[];
-  if(skipped>0) warnings.push(skipped+'個の穴がプレートからはみ出すため除外した。幅・奥行を広げるか、ピッチ／マージン／穴径を小さくして。');
-  if(p.margin - r < p.holeDia*0.5) warnings.push('端マージンに対して穴が大きい。穴中心から端まで穴径の1倍が目安。');
-  var vol = p.width*p.depth*p.thickness - pts.length*Math.PI*r*r*p.thickness;
-  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness),
-    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / φ'+fmt(p.holeDia)+' × '+pts.length,
+  if(skipped>0) warnings.push(skipped+'個の穴がプレートからはみ出すため除外した。幅・奥行を広げるか、ピッチ／マージン／穴径を小さくして。'+(sara?'皿穴は上面の皿径 φ'+fmt(saraDia)+' で判定している。':''));
+  if(p.margin - rEff < p.holeDia*0.5) warnings.push('端マージンに対して穴が大きい。穴中心から端まで穴径の1倍が目安。');
+  if(sara && p.cols>1 && saraDia >= p.pitchX) warnings.push('皿径 φ'+fmt(saraDia)+' がピッチ X '+fmt(p.pitchX)+'mm に達している。隣の皿と干渉する。板厚を薄くするかピッチを広げて。');
+  if(sara && p.rows>1 && saraDia >= p.pitchY) warnings.push('皿径 φ'+fmt(saraDia)+' がピッチ Y '+fmt(p.pitchY)+'mm に達している。隣の皿と干渉する。');
+  var holeVol = sara? frustumVol(rEff, r, p.thickness) : Math.PI*r*r*p.thickness;
+  var vol = p.width*p.depth*p.thickness - pts.length*holeVol;
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness)+(sara?'_sara':''),
+    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / '+(sara?'皿穴 φ'+fmt(saraDia)+'→φ'+fmt(p.holeDia):'φ'+fmt(p.holeDia))+' × '+pts.length,
     holes:pts.length, volume:vol, warnings:warnings,
-    holeInfo:ptsLB.map(function(pt,i){ return '穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（左下原点）'; }),
-    spec:['外形: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（'+p.cols+'列 × '+p.rows+'行）','ピッチ: X '+fmt(p.pitchX)+' mm / Y '+fmt(p.pitchY)+' mm','端マージン: '+fmt(p.margin)+' mm（端から穴中心まで）'],
-    data:{pts:pts, ptsLB:ptsLB} };
+    holeInfo:ptsLB.map(function(pt,i){ return '穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（左下原点）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（上面）':''); }),
+    spec:['外形: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（上面、下穴径＋板厚×2）':'ストレート穴'),'穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（'+p.cols+'列 × '+p.rows+'行）','ピッチ: X '+fmt(p.pitchX)+' mm / Y '+fmt(p.pitchY)+' mm','端マージン: '+fmt(p.margin)+' mm（端から穴中心まで）'],
+    data:{pts:pts, ptsLB:ptsLB, sara:sara, saraDia:saraDia} };
 },
 
 lbracket:function(p){
-  var r=p.holeDia/2, xs=[], skipped=0;
+  var sara = isSara(p), r=p.holeDia/2, saraDia = sara? p.holeDia + 2*p.thickness : p.holeDia, rEff = saraDia/2;
+  var xs=[], skipped=0;
   for(var i=0;i<p.holesPerLeg;i++){
     var x=-p.width/2 + p.marginW + i*p.pitchW;
-    if(Math.abs(x)+r <= p.width/2-1) xs.push(x); else skipped++;
+    if(Math.abs(x)+rEff <= p.width/2-1) xs.push(x); else skipped++;
   }
   var warnings=[];
   if(skipped>0) warnings.push(skipped+'個の穴が幅からはみ出すため除外した（両面共通）。');
-  var okV = (p.holePos - r >= 2) && (p.holePos + r <= p.legV);
-  var okH = (p.holePos - r >= 2) && (p.holePos + r <= p.legH);
+  var okV = (p.holePos - rEff >= 2) && (p.holePos + rEff <= p.legV);
+  var okH = (p.holePos - rEff >= 2) && (p.holePos + rEff <= p.legH);
   if(!okV) warnings.push('縦面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か縦面の長さを見直して。');
   if(!okH) warnings.push('下面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か下面の長さを見直して。');
-  if(p.holePos - r < p.thickness + 2) warnings.push('穴が角部に近すぎる。曲げ・締結の余裕として板厚＋2mm以上あけたい。');
+  if(p.holePos - rEff < p.thickness + 2) warnings.push('穴が角部に近すぎる。曲げ・締結の余裕として板厚＋2mm以上あけたい。');
   var holesV = okV ? xs : [], holesH = okH ? xs : [];
   var n = holesV.length + holesH.length;
-  var vol = p.width*p.legV*p.thickness + p.width*p.legH*p.thickness - p.width*p.thickness*p.thickness - n*Math.PI*r*r*p.thickness;
+  var holeVol = sara? frustumVol(rEff, r, p.thickness) : Math.PI*r*r*p.thickness;
+  var vol = p.width*p.legV*p.thickness + p.width*p.legH*p.thickness - p.width*p.thickness*p.thickness - n*holeVol;
   var info=[];
-  holesV.forEach(function(x,i){ info.push('縦面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Z '+fmt(p.legV-p.holePos)); });
-  holesH.forEach(function(x,i){ info.push('下面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Y '+fmt(p.legH-p.holePos)); });
-  return { dims:'W'+fmt(p.width)+' × 縦'+fmt(p.legV)+' × 下'+fmt(p.legH)+' × t'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.legV)+'x'+fmt(p.legH)+'x'+fmt(p.thickness),
-    tag:'幅'+fmt(p.width)+' / 縦'+fmt(p.legV)+' / 下'+fmt(p.legH)+' / t'+fmt(p.thickness)+' mm',
+  holesV.forEach(function(x,i){ info.push('縦面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Z '+fmt(p.legV-p.holePos)+(sara?' / 皿径 φ'+fmt(saraDia)+'（外側面）':'')); });
+  holesH.forEach(function(x,i){ info.push('下面 穴'+(i+1)+': 幅方向 X '+fmt(x+p.width/2)+'（左端から）/ 角から Y '+fmt(p.legH-p.holePos)+(sara?' / 皿径 φ'+fmt(saraDia)+'（上面）':'')); });
+  return { dims:'W'+fmt(p.width)+' × 縦'+fmt(p.legV)+' × 下'+fmt(p.legH)+' × t'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.legV)+'x'+fmt(p.legH)+'x'+fmt(p.thickness)+(sara?'_sara':''),
+    tag:'幅'+fmt(p.width)+' / 縦'+fmt(p.legV)+' / 下'+fmt(p.legH)+' / t'+fmt(p.thickness)+' mm'+(sara?' / 皿穴 φ'+fmt(saraDia):''),
     holes:n, volume:vol, warnings:warnings, holeInfo:info,
-    spec:['幅: '+fmt(p.width)+' mm / 縦面: '+fmt(p.legV)+' mm / 下面: '+fmt(p.legH)+' mm / 板厚: '+fmt(p.thickness)+' mm','穴: φ'+fmt(p.holeDia)+' × '+n+'個（縦面'+holesV.length+' / 下面'+holesH.length+'）','穴位置: 各面の先端から '+fmt(p.holePos)+' mm / 幅方向ピッチ '+fmt(p.pitchW)+' mm'],
-    data:{holesV:holesV, holesH:holesH} };
+    spec:['幅: '+fmt(p.width)+' mm / 縦面: '+fmt(p.legV)+' mm / 下面: '+fmt(p.legH)+' mm / 板厚: '+fmt(p.thickness)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（各面の外側）':'ストレート穴'),'穴: φ'+fmt(p.holeDia)+' × '+n+'個（縦面'+holesV.length+' / 下面'+holesH.length+'）','穴位置: 各面の先端から '+fmt(p.holePos)+' mm / 幅方向ピッチ '+fmt(p.pitchW)+' mm'],
+    data:{holesV:holesV, holesH:holesH, sara:sara, saraDia:saraDia} };
 },
 
 box:function(p){
@@ -460,42 +474,46 @@ cylinder:function(p){
 },
 
 shelf:function(p){
-  var r=p.holeDia/2, pts=[], warnings=[];
+  var sara = isSara(p) && p.holeDia>0, r=p.holeDia/2, saraDia = sara? p.holeDia + 2*p.thickness : p.holeDia, rEff = saraDia/2;
+  var pts=[], warnings=[];
   if(p.holeDia>0){
-    if(p.holeMargin - r >= 2){
+    if(p.holeMargin - rEff >= 2){
       [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(s){
         pts.push({x:s[0]*(p.width/2-p.holeMargin), y:s[1]*(p.depth/2-p.holeMargin)});
       });
     } else warnings.push('取付穴が端に近すぎるため除外した。マージンを広げるか穴径を小さくして。');
   }
   var ribs = ribYs(p);
-  var vol = p.width*p.depth*p.thickness - pts.length*Math.PI*r*r*p.thickness + ribs.length*(p.width-40)*8*p.ribHeight;
+  var holeVol = sara? frustumVol(rEff, r, p.thickness) : Math.PI*r*r*p.thickness;
+  var vol = p.width*p.depth*p.thickness - pts.length*holeVol + ribs.length*(p.width-40)*8*p.ribHeight;
   if(p.width>450 && p.depth>450) warnings.push('450mm超の板は910×1820板からの取り都合が悪くなる。TERASKAのモジュールは450mm刻み。');
-  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness),
-    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / リブ '+ribs.length+'本',
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.thickness)+(sara?'_sara':''),
+    tag:fmt(p.width)+' × '+fmt(p.depth)+' × '+fmt(p.thickness)+' mm / リブ '+ribs.length+'本'+(sara?' / 皿穴 φ'+fmt(saraDia):''),
     holes:pts.length, volume:vol, warnings:warnings,
-    holeInfo:pts.map(function(pt,i){ return '取付穴'+(i+1)+': X '+fmt(pt.x+p.width/2)+' / Y '+fmt(pt.y+p.depth/2)+'（左下原点）'; }),
-    spec:['板: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','補強リブ: 高さ'+fmt(p.ribHeight)+' mm × '+ribs.length+'本（下面）','取付穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（四隅、マージン'+fmt(p.holeMargin)+' mm）'],
-    data:{pts:pts, ribYs:ribs} };
+    holeInfo:pts.map(function(pt,i){ return '取付穴'+(i+1)+': X '+fmt(pt.x+p.width/2)+' / Y '+fmt(pt.y+p.depth/2)+'（左下原点）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（上面）':''); }),
+    spec:['板: '+fmt(p.width)+' × '+fmt(p.depth)+' × 厚さ'+fmt(p.thickness)+' mm','補強リブ: 高さ'+fmt(p.ribHeight)+' mm × '+ribs.length+'本（下面）','取付穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（四隅、マージン'+fmt(p.holeMargin)+' mm）','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（上面）':'ストレート穴')],
+    data:{pts:pts, ribYs:ribs, sara:sara, saraDia:saraDia} };
 },
 
 flange:function(p){
-  var R=p.outerDia/2, rc=p.centerDia/2, rb=p.boltDia/2, pc=p.boltCircle/2, pts=[], warnings=[];
-  var inside = (pc + rb <= R - 1);
+  var sara = isSara(p), R=p.outerDia/2, rc=p.centerDia/2, rb=p.boltDia/2, pc=p.boltCircle/2, pts=[], warnings=[];
+  var saraDia = sara? p.boltDia + 2*p.thickness : p.boltDia, rEff = saraDia/2;
+  var inside = (pc + rEff <= R - 1);
   for(var i=0;i<p.boltCount;i++){
     var a = Math.PI/2 + i*2*Math.PI/p.boltCount;
     if(inside) pts.push({x:pc*Math.cos(a), y:pc*Math.sin(a)});
   }
-  if(!inside) warnings.push('ボルト穴が外周からはみ出すため全て除外した。PCDを小さくするか外径を大きくして。');
+  if(!inside) warnings.push('ボルト穴が外周からはみ出すため全て除外した。PCDを小さくするか外径を大きくして。'+(sara?'皿穴は上面の皿径 φ'+fmt(saraDia)+' で判定している。':''));
   if(rc>0 && rc + rb + 2 > pc) warnings.push('中心穴とボルト穴が近すぎる。PCDを広げるか中心穴を小さくして。');
   if(rc >= pc) warnings.push('中心穴がボルトサークルに達している。');
-  var vol = Math.PI*R*R*p.thickness - Math.PI*rc*rc*p.thickness - pts.length*Math.PI*rb*rb*p.thickness;
-  return { dims:'φ'+fmt(p.outerDia)+' × t'+fmt(p.thickness), fileDims:'d'+fmt(p.outerDia)+'x'+fmt(p.thickness),
-    tag:'外径 φ'+fmt(p.outerDia)+' / PCD '+fmt(p.boltCircle)+' / φ'+fmt(p.boltDia)+' × '+pts.length,
+  var holeVol = sara? frustumVol(rEff, rb, p.thickness) : Math.PI*rb*rb*p.thickness;
+  var vol = Math.PI*R*R*p.thickness - Math.PI*rc*rc*p.thickness - pts.length*holeVol;
+  return { dims:'φ'+fmt(p.outerDia)+' × t'+fmt(p.thickness), fileDims:'d'+fmt(p.outerDia)+'x'+fmt(p.thickness)+(sara?'_sara':''),
+    tag:'外径 φ'+fmt(p.outerDia)+' / PCD '+fmt(p.boltCircle)+' / '+(sara?'皿穴 φ'+fmt(saraDia)+'→φ'+fmt(p.boltDia):'φ'+fmt(p.boltDia))+' × '+pts.length,
     holes:pts.length + (p.centerDia>0?1:0), volume:vol, warnings:warnings,
-    holeInfo:pts.map(function(pt,i){ return 'ボルト穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（中心原点）'; }),
-    spec:['外径: φ'+fmt(p.outerDia)+' mm / 厚さ: '+fmt(p.thickness)+' mm','中心穴: '+(p.centerDia>0?'φ'+fmt(p.centerDia)+' mm':'なし'),'ボルト穴: φ'+fmt(p.boltDia)+' × '+pts.length+'個 / PCD '+fmt(p.boltCircle)+' mm'],
-    data:{pts:pts} };
+    holeInfo:pts.map(function(pt,i){ return 'ボルト穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（中心原点）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（上面）':''); }),
+    spec:['外径: φ'+fmt(p.outerDia)+' mm / 厚さ: '+fmt(p.thickness)+' mm','中心穴: '+(p.centerDia>0?'φ'+fmt(p.centerDia)+' mm':'なし'),'ボルト穴: φ'+fmt(p.boltDia)+' × '+pts.length+'個 / PCD '+fmt(p.boltCircle)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（上面、ボルト穴のみ）':'ストレート穴')],
+    data:{pts:pts, sara:sara, saraDia:saraDia} };
 }
 };
 
@@ -512,13 +530,15 @@ function fcFoot(fname){
     + 'print("exported: '+fname+'.step / '+fname+'.stl")\n';
 }
 function cylZ(r,h,x,y,z){ return 'Part.makeCylinder('+r+', '+h+', App.Vector('+x+', '+y+', '+z+'), App.Vector(0, 0, 1))'; }
+function fcConeZ(r,t,x,y,z){ return 'Part.makeCone('+fmt(Math.max(0.1, r-1))+', '+fmt(r+t+1)+', '+fmt(t+2)+', App.Vector('+x+', '+y+', '+z+'), App.Vector(0, 0, 1))'; }
 
 var FC = {
 plate:function(p,c,fname){
   var s = fcHead('holed plate', fname);
   s += 'shape = Part.makeBox('+p.width+', '+p.depth+', '+p.thickness+', App.Vector(0, 0, 0))\n';
   c.data.ptsLB.forEach(function(pt){
-    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
+    if(c.data.sara) s += 'shape = shape.cut('+fcConeZ(p.holeDia/2, p.thickness, fmt(pt.x), fmt(pt.y), '-1')+')  # sara-ana 90deg, top side\n';
+    else s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
   });
   return s + fcFoot(fname);
 },
@@ -527,10 +547,12 @@ lbracket:function(p,c,fname){
   s += 'shape = Part.makeBox('+p.width+', '+p.legH+', '+p.thickness+', App.Vector(0, 0, 0))\n';
   s += 'leg_v = Part.makeBox('+p.width+', '+p.thickness+', '+p.legV+', App.Vector(0, 0, 0))\nshape = shape.fuse(leg_v)\n';
   c.data.holesV.forEach(function(x){
-    s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(p.thickness+2)+', App.Vector('+fmt(x+p.width/2)+', -1, '+fmt(p.legV-p.holePos)+'), App.Vector(0, 1, 0)))\n';
+    if(c.data.sara) s += 'shape = shape.cut(Part.makeCone('+fmt(p.holeDia/2 + p.thickness + 1)+', '+fmt(Math.max(0.1, p.holeDia/2 - 1))+', '+fmt(p.thickness+2)+', App.Vector('+fmt(x+p.width/2)+', '+fmt(p.thickness+1)+', '+fmt(p.legV-p.holePos)+'), App.Vector(0, -1, 0)))  # sara-ana 90deg, outer face\n';
+    else s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(p.thickness+2)+', App.Vector('+fmt(x+p.width/2)+', -1, '+fmt(p.legV-p.holePos)+'), App.Vector(0, 1, 0)))\n';
   });
   c.data.holesH.forEach(function(x){
-    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(x+p.width/2), fmt(p.legH-p.holePos), '-1')+')\n';
+    if(c.data.sara) s += 'shape = shape.cut('+fcConeZ(p.holeDia/2, p.thickness, fmt(x+p.width/2), fmt(p.legH-p.holePos), '-1')+')  # sara-ana 90deg, top side\n';
+    else s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(x+p.width/2), fmt(p.legH-p.holePos), '-1')+')\n';
   });
   return s + fcFoot(fname);
 },
@@ -565,7 +587,8 @@ shelf:function(p,c,fname){
     s += 'rib = Part.makeBox('+fmt(p.width-40)+', 8, '+p.ribHeight+', App.Vector('+fmt(-(p.width-40)/2)+', '+fmt(y-4)+', '+fmt(-p.ribHeight)+'))\nshape = shape.fuse(rib)\n';
   });
   c.data.pts.forEach(function(pt){
-    s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
+    if(c.data.sara) s += 'shape = shape.cut('+fcConeZ(p.holeDia/2, p.thickness, fmt(pt.x), fmt(pt.y), '-1')+')  # sara-ana 90deg, top side\n';
+    else s += 'shape = shape.cut('+cylZ(fmt(p.holeDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), '-1')+')\n';
   });
   return s + fcFoot(fname);
 },
@@ -576,7 +599,8 @@ flange:function(p,c,fname){
     s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.centerDia/2)+', '+fmt(p.thickness+2)+', App.Vector(0, 0, '+fmt(-p.thickness/2-1)+'), App.Vector(0, 0, 1)))\n';
   }
   c.data.pts.forEach(function(pt){
-    s += 'shape = shape.cut('+cylZ(fmt(p.boltDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), fmt(-p.thickness/2-1))+')\n';
+    if(c.data.sara) s += 'shape = shape.cut('+fcConeZ(p.boltDia/2, p.thickness, fmt(pt.x), fmt(pt.y), fmt(-p.thickness/2-1))+')  # sara-ana 90deg, top side\n';
+    else s += 'shape = shape.cut('+cylZ(fmt(p.boltDia/2), fmt(p.thickness+2), fmt(pt.x), fmt(pt.y), fmt(-p.thickness/2-1))+')\n';
   });
   return s + fcFoot(fname);
 }
@@ -586,7 +610,7 @@ flange:function(p,c,fname){
 var canvas = $('viewer');
 var renderer=null, scene=null, camera=null, controls=null, currentGroup=null, grid=null;
 var wire=false, mat=null, edgeMat=null;
-window.__threeReady =!!(window.THREE && THREE.OrbitControls && THREE.STLExporter);
+window.__threeReady =!!(window.THREE && THREE.OrbitControls);
 if(window.__threeReady){
 try{
 renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
@@ -632,8 +656,111 @@ return new THREE.ExtrudeGeometry(shape, {depth:depth, bevelEnabled:false, curveS
 }
 function holeList(pts, r){ return pts.map(function(pt){ return {x:pt.x, y:pt.y, r:r};});}
 
+/* ---- countersink (sara) plate builders: top/bottom faces + outer walls + cone walls ---- */
+function flipGeo(geo){
+var idx = geo.getIndex();
+if(idx){ var a = idx.array; for(var i=0;i<a.length;i+=3){ var tmp=a[i+1]; a[i+1]=a[i+2]; a[i+2]=tmp; } idx.needsUpdate = true; }
+var n = geo.attributes.normal;
+if(n){ for(var j=0;j<n.count;j++){ n.setZ(j, -n.getZ(j)); } n.needsUpdate = true; }
+return geo;
+}
+function quadMesh(ax,ay,az,bx,by,bz,cx,cy,cz,dx,dy,dz){
+var g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([ax,ay,az, bx,by,bz, cx,cy,cz, ax,ay,az, cx,cy,cz, dx,dy,dz]), 3));
+g.computeVertexNormals();
+return new THREE.Mesh(g, mat);
+}
+var FACE_SEG = 48;
+function coneWallMesh(cx, cy, rAtTop, rAtBot, zTop, zBot, flip){
+var seg = FACE_SEG, pos = [];
+for(var i=0;i<seg;i++){
+var a1 = i/seg*Math.PI*2, a2 = (i+1)/seg*Math.PI*2;
+var t1x = cx + rAtTop*Math.cos(a1), t1y = cy + rAtTop*Math.sin(a1);
+var t2x = cx + rAtTop*Math.cos(a2), t2y = cy + rAtTop*Math.sin(a2);
+var b1x = cx + rAtBot*Math.cos(a1), b1y = cy + rAtBot*Math.sin(a1);
+var b2x = cx + rAtBot*Math.cos(a2), b2y = cy + rAtBot*Math.sin(a2);
+if(flip){
+pos.push(t1x,t1y,zTop, b1x,b1y,zBot, b2x,b2y,zBot);
+pos.push(t1x,t1y,zTop, b2x,b2y,zBot, t2x,t2y,zTop);
+} else {
+pos.push(t1x,t1y,zTop, b2x,b2y,zBot, b1x,b1y,zBot);
+pos.push(t1x,t1y,zTop, t2x,t2y,zTop, b2x,b2y,zBot);
+}
+}
+var g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+g.computeVertexNormals();
+return new THREE.Mesh(g, mat);
+}
+/* Face shapes for the sara builders: holes are explicit FACE_SEG-gons whose vertices are
+   computed exactly like coneWallMesh's rim vertices, so face rims and cone walls share
+   edges and the exported STL is watertight. (absarc holes get 2x divisions inside
+   ShapeGeometry, which left every rim edge unmatched and the sara STL non-manifold.) */
+function polyHole(x, y, r){
+var path = new THREE.Path();
+for(var i=0;i<FACE_SEG;i++){
+var a = i/FACE_SEG*Math.PI*2;
+var px = x + r*Math.cos(a), py = y + r*Math.sin(a);
+if(i===0) path.moveTo(px, py); else path.lineTo(px, py);
+}
+path.closePath();
+return path;
+}
+function rectFaceShape(w, d, holes){
+var s = new THREE.Shape();
+s.moveTo(-w/2,-d/2); s.lineTo(w/2,-d/2); s.lineTo(w/2,d/2); s.lineTo(-w/2,d/2); s.closePath();
+(holes||[]).forEach(function(h){ s.holes.push(polyHole(h.x, h.y, h.r)); });
+return s;
+}
+function circleFaceShape(r, holes){
+var s = new THREE.Shape();
+for(var i=0;i<FACE_SEG;i++){
+var a = i/FACE_SEG*Math.PI*2;
+var px = r*Math.cos(a), py = r*Math.sin(a);
+if(i===0) s.moveTo(px, py); else s.lineTo(px, py);
+}
+s.closePath();
+(holes||[]).forEach(function(h){ s.holes.push(polyHole(h.x, h.y, h.r)); });
+return s;
+}
+function rectPlateGroup(w, d, t, holes, flip){
+var g = new THREE.Group();
+var topHoles = holes.map(function(h){ return {x:h.x, y:h.y, r: flip? h.rBot : h.rTop}; });
+var botHoles = holes.map(function(h){ return {x:h.x, y:h.y, r: flip? h.rTop : h.rBot}; });
+var topMesh = new THREE.Mesh(new THREE.ShapeGeometry(rectFaceShape(w, d, topHoles), FACE_SEG), mat);
+topMesh.position.z = t/2; g.add(topMesh);
+var botMesh = new THREE.Mesh(flipGeo(new THREE.ShapeGeometry(rectFaceShape(w, d, botHoles), FACE_SEG)), mat);
+botMesh.position.z = -t/2; g.add(botMesh);
+g.add(quadMesh(-w/2,-d/2,-t/2, w/2,-d/2,-t/2, w/2,-d/2,t/2, -w/2,-d/2,t/2));
+g.add(quadMesh(w/2,d/2,-t/2, -w/2,d/2,-t/2, -w/2,d/2,t/2, w/2,d/2,t/2));
+g.add(quadMesh(-w/2,d/2,-t/2, -w/2,-d/2,-t/2, -w/2,-d/2,t/2, -w/2,d/2,t/2));
+g.add(quadMesh(w/2,-d/2,-t/2, w/2,d/2,-t/2, w/2,d/2,t/2, w/2,-d/2,t/2));
+holes.forEach(function(h){
+g.add(coneWallMesh(h.x, h.y, flip? h.rBot : h.rTop, flip? h.rTop : h.rBot, t/2, -t/2));
+});
+return g;
+}
+function discPlateGroup(R, t, holes){
+var g = new THREE.Group();
+var topHoles = holes.map(function(h){ return {x:h.x, y:h.y, r: h.rTop}; });
+var botHoles = holes.map(function(h){ return {x:h.x, y:h.y, r: h.rBot}; });
+var topMesh = new THREE.Mesh(new THREE.ShapeGeometry(circleFaceShape(R, topHoles), FACE_SEG), mat);
+topMesh.position.z = t/2; g.add(topMesh);
+var botMesh = new THREE.Mesh(flipGeo(new THREE.ShapeGeometry(circleFaceShape(R, botHoles), FACE_SEG)), mat);
+botMesh.position.z = -t/2; g.add(botMesh);
+g.add(coneWallMesh(0, 0, R, R, t/2, -t/2, true));
+holes.forEach(function(h){
+g.add(coneWallMesh(h.x, h.y, h.rTop, h.rBot, t/2, -t/2));
+});
+return g;
+}
+
 var GEO = {
 plate:function(p, c){
+if(c.data.sara){
+var sHoles = c.data.pts.map(function(pt){ return {x:pt.x, y:pt.y, rTop:c.data.saraDia/2, rBot:p.holeDia/2}; });
+return rectPlateGroup(p.width, p.depth, p.thickness, sHoles, false);
+}
 var g = new THREE.Group();
 var part = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), p.thickness));
 part.position.z = -p.thickness/2; g.add(part);
@@ -642,6 +769,20 @@ return g;
 lbracket:function(p, c){
 var g = new THREE.Group();
 var r = p.holeDia/2;
+if(c.data.sara){
+var vHoles = c.data.holesV.map(function(x){ return {x:x, y:p.legV/2 - p.holePos, rTop:c.data.saraDia/2, rBot:r}; });
+var vLeg = rectPlateGroup(p.width, p.legV, p.thickness, vHoles, true);
+vLeg.position.z = p.thickness/2;
+var vWrap = new THREE.Group(); vWrap.add(vLeg);
+vWrap.rotation.x = Math.PI/2; vWrap.position.y = p.thickness; g.add(vWrap);
+var hHoles = c.data.holesH.map(function(x){ return {x:x, y:p.legH/2 - p.holePos, rTop:c.data.saraDia/2, rBot:r}; });
+var hLeg = rectPlateGroup(p.width, p.legH, p.thickness, hHoles, false);
+hLeg.position.z = p.thickness/2;
+var hWrap = new THREE.Group(); hWrap.add(hLeg);
+hWrap.position.y = p.legH/2; g.add(hWrap);
+g.position.y = -p.legH/2;
+return g;
+}
 var vShape = rectShape(p.width, p.legV, c.data.holesV.map(function(x){ return {x:x, y:p.legV/2 - p.holePos, r:r};}));
 var vPart = partFromGeo(extrude(vShape, p.thickness));
 vPart.rotation.x = Math.PI/2; vPart.position.y = p.thickness;
@@ -682,8 +823,14 @@ return g;
 },
 shelf:function(p, c){
 var g = new THREE.Group();
+if(c.data.sara){
+var sHoles2 = c.data.pts.map(function(pt){ return {x:pt.x, y:pt.y, rTop:c.data.saraDia/2, rBot:p.holeDia/2}; });
+var sPlate = rectPlateGroup(p.width, p.depth, p.thickness, sHoles2, false);
+sPlate.position.z = p.thickness/2; g.add(sPlate);
+} else {
 var plate = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), p.thickness));
 g.add(plate);
+}
 c.data.ribYs.forEach(function(y){
 var rib = partFromGeo(new THREE.BoxGeometry(p.width - 40, 8, p.ribHeight));
 rib.position.set(0, y, -p.ribHeight/2); g.add(rib);
@@ -692,6 +839,11 @@ g.position.z = -p.thickness/2;
 return g;
 },
 flange:function(p, c){
+if(c.data.sara){
+var fHoles = c.data.pts.map(function(pt){ return {x:pt.x, y:pt.y, rTop:c.data.saraDia/2, rBot:p.boltDia/2}; });
+if(p.centerDia>0) fHoles.push({x:0, y:0, rTop:p.centerDia/2, rBot:p.centerDia/2});
+return discPlateGroup(p.outerDia/2, p.thickness, fHoles);
+}
 var g = new THREE.Group();
 var holes = holeList(c.data.pts, p.boltDia/2);
 if(p.centerDia>0) holes.push({x:0, y:0, r:p.centerDia/2});
@@ -876,15 +1028,48 @@ lines.push('体積の目安: ' + (Math.max(0, c.volume)/1000).toFixed(1) + ' cm�
 if(c.warnings.length) lines.push('注意: ' + c.warnings.join(' '));
 return lines.join('\n');
 }
+function buildBinarySTL(group){
+group.updateMatrixWorld(true);
+var tris = [];
+var va = new THREE.Vector3(), vb = new THREE.Vector3(), vc = new THREE.Vector3();
+group.traverse(function(o){
+if(!o.isMesh ||!o.geometry) return;
+var geo = o.geometry, pos = geo.attributes.position;
+if(!pos) return;
+var idx = geo.getIndex(), mw = o.matrixWorld;
+function pushTri(i1, i2, i3){
+va.fromBufferAttribute(pos, i1).applyMatrix4(mw);
+vb.fromBufferAttribute(pos, i2).applyMatrix4(mw);
+vc.fromBufferAttribute(pos, i3).applyMatrix4(mw);
+tris.push([va.x, va.y, va.z, vb.x, vb.y, vb.z, vc.x, vc.y, vc.z]);
+}
+if(idx){ for(var i=0;i<idx.count;i+=3) pushTri(idx.getX(i), idx.getX(i+1), idx.getX(i+2)); }
+else { for(var j=0;j<pos.count;j+=3) pushTri(j, j+1, j+2); }
+});
+var buffer = new ArrayBuffer(84 + tris.length*50);
+var dv = new DataView(buffer);
+dv.setUint32(80, tris.length, true);
+var off = 84;
+tris.forEach(function(t){
+var ux=t[3]-t[0], uy=t[4]-t[1], uz=t[5]-t[2];
+var vx=t[6]-t[0], vy=t[7]-t[1], vz=t[8]-t[2];
+var nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+var len = Math.sqrt(nx*nx + ny*ny + nz*nz) || 1; nx/=len; ny/=len; nz/=len;
+dv.setFloat32(off, nx, true); dv.setFloat32(off+4, ny, true); dv.setFloat32(off+8, nz, true);
+for(var k=0;k<9;k++) dv.setFloat32(off+12+k*4, t[k], true);
+dv.setUint16(off+48, 0, true);
+off += 50;
+});
+return new Uint8Array(buffer);
+}
 $('dlStl').addEventListener('click', function(){
 if(!window.__threeReady ||!currentGroup){
 $('copyMsg').textContent = '3Dライブラリを読み込めなかったためSTLを作れなかった。通信環境で再度開くか、FreeCAD用スクリプトを使って。';
 return;
 }
-var exporter = new THREE.STLExporter();
-var data = exporter.parse(currentGroup, {binary:true});
+var data = buildBinarySTL(currentGroup);
 download(new Blob([data], {type:'application/octet-stream'}), fileBase() + '.stl');
-$('copyMsg').textContent = 'STLを書き出した（' + fileBase() + '.stl）。この案は履歴にも残した。直してまた出す、を繰り返して。';
+$('copyMsg').textContent = 'STLを書き出した（' + fileBase() + '.stl / ' + Math.round(data.length/1024) + 'KB）。この案は履歴にも残した。直してまた出す、を繰り返して。';
 addHistory('STL書き出し');
 });
 $('dlScript').addEventListener('click', function(){
