@@ -29,7 +29,8 @@ header.top p{margin:10px 0 0;color:var(--muted);max-width:720px;font-size:15px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .badge{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px}
 .layout{display:grid;grid-template-columns:380px 1fr;gap:16px;margin-top:16px;align-items:start}
-@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.card.preview-card{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.card.preview-card{position:static;max-height:none;overflow:visible}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .card-h{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card-h h2{font-size:15px;margin:0;font-weight:900}
@@ -180,8 +181,8 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </section>
 
 <!-- Preview -->
-<section class="card" aria-label="3Dプレビュー">
-<div class="card-h"><h2>STEP 3 — 3Dで確認して書き出す</h2><small>ドラッグで回転 / ホイール・ピンチでズーム</small></div>
+<section class="card preview-card" aria-label="3Dプレビュー">
+<div class="card-h"><h2>STEP 3 — 3Dで確認して書き出す</h2><small>設定をスクロールしても、この図は画面に残る ／ ドラッグで回転・ズーム</small></div>
 <div id="viewerWrap">
 <canvas id="viewer"></canvas>
 <div id="fallback2d" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px"></div>
