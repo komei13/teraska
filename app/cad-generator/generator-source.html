@@ -956,48 +956,50 @@ part.position.z = -p.thickness/2; g.add(part);
 return g;
 },
 joint:function(p, c){
+/* Built directly in final (centered) coordinates. Shared rim points are computed
+   through identical formulas (polyHole vs coneWallMesh at the same center) and
+   moved only by exact copy/sign-flip bases, so wall rims and cylinder rims
+   coincide bit-for-bit in the exported STL (the v5 sara lesson). */
 var g = new THREE.Group();
-var inner = new THREE.Group(); g.add(inner);
 var T=p.thick, L=p.length, H=p.height, r=p.holeDia/2;
+var hT=T/2, hL=L/2, hH=H/2;
 if(!c.data.mizo){
-var S=p.boardW, R=p.lip;
-var prof = [[0,0],[T,0],[T,-L],[S,-L],[S,-(L-R)],[0,-(L-R)]];
-var capT = new THREE.Mesh(jointShapeGeo(prof, []), mat); capT.position.z = H; inner.add(capT);
-var capB = new THREE.Mesh(flipGeo(jointShapeGeo(prof, [])), mat); inner.add(capB);
-inner.add(quadMesh(0,0,0, 0,0,H, T,0,H, T,0,0));
-inner.add(quadMesh(S,-L,0, T,-L,0, T,-L,H, S,-L,H));
-inner.add(quadMesh(S,-(L-R),0, S,-L,0, S,-L,H, S,-(L-R),H));
-inner.add(quadMesh(0,-(L-R),0, S,-(L-R),0, S,-(L-R),H, 0,-(L-R),H));
-var holes2d = c.data.holeYs.map(function(y){ return {x:y, y:H/2, r:r}; });
-inner.add(new THREE.Mesh(xformGeo(jointShapeGeo([[-L,0],[0,0],[0,H],[-L,H]], holes2d), [0,1,0],[0,0,1],[1,0,0], T,0,0), mat));
-inner.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-(L-R),0],[0,0],[0,H],[-(L-R),H]], holes2d)), [0,1,0],[0,0,1],[1,0,0], 0,0,0), mat));
+var S=p.boardW, R=p.lip, sX=S-hT;
+var prof = [[-hT,hL],[hT,hL],[hT,-hL],[sX,-hL],[sX,-hL+R],[-hT,-hL+R]];
+var capT = new THREE.Mesh(jointShapeGeo(prof, []), mat); capT.position.z = hH; g.add(capT);
+var capB = new THREE.Mesh(flipGeo(jointShapeGeo(prof, [])), mat); capB.position.z = -hH; g.add(capB);
+g.add(quadMesh(-hT,hL,-hH, -hT,hL,hH, hT,hL,hH, hT,hL,-hH));
+g.add(quadMesh(sX,-hL,-hH, hT,-hL,-hH, hT,-hL,hH, sX,-hL,hH));
+g.add(quadMesh(sX,-hL+R,-hH, sX,-hL,-hH, sX,-hL,hH, sX,-hL+R,hH));
+g.add(quadMesh(-hT,-hL+R,-hH, sX,-hL+R,-hH, sX,-hL+R,hH, -hT,-hL+R,hH));
+var holesD = c.data.holeYs.map(function(y){ return {x:y+hL, y:0, r:r}; });
+g.add(new THREE.Mesh(xformGeo(jointShapeGeo([[-hL,-hH],[hL,-hH],[hL,hH],[-hL,hH]], holesD), [0,1,0],[0,0,1],[1,0,0], hT,0,0), mat));
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hL+R,-hH],[hL,-hH],[hL,hH],[-hL+R,hH]], holesD)), [0,1,0],[0,0,1],[1,0,0], -hT,0,0), mat));
 c.data.holeYs.forEach(function(y){
-var cg = coneWallMesh(0, 0, r, r, T, 0, false).geometry;
-xformGeo(cg, [0,1,0],[0,0,1],[1,0,0], 0, y, H/2);
-inner.add(new THREE.Mesh(cg, mat));
+var cg = coneWallMesh(y+hL, 0, r, r, hT, -hT, false).geometry;
+xformGeo(cg, [0,1,0],[0,0,1],[1,0,0], 0,0,0);
+g.add(new THREE.Mesh(cg, mat));
 });
-inner.position.set(-T/2, L/2, -H/2);
 return g;
 }
 var B=p.boardW, W=p.lip;
-var prof2 = [[0,0],[T,0],[T,L-B],[T-W,L-B],[T-W,L],[W,L],[W,L-B],[0,L-B]];
-var capT2 = new THREE.Mesh(jointShapeGeo(prof2, []), mat); capT2.position.z = H; inner.add(capT2);
-var capB2 = new THREE.Mesh(flipGeo(jointShapeGeo(prof2, [])), mat); inner.add(capB2);
-var holesX2d = c.data.holeXs.map(function(x){ return {x:x, y:H/2, r:r}; });
-inner.add(new THREE.Mesh(xformGeo(jointShapeGeo([[0,0],[T,0],[T,H],[0,H]], holesX2d), [1,0,0],[0,0,1],[0,-1,0], 0,0,0), mat));
-inner.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[W,0],[T-W,0],[T-W,H],[W,H]], holesX2d)), [1,0,0],[0,0,1],[0,-1,0], 0,L,0), mat));
-inner.add(quadMesh(0,L,0, 0,0,0, 0,0,H, 0,L,H));
-inner.add(quadMesh(T,0,0, T,L,0, T,L,H, T,0,H));
-inner.add(quadMesh(W,L,0, W,L-B,0, W,L-B,H, W,L,H));
-inner.add(quadMesh(T-W,L-B,0, T-W,L,0, T-W,L,H, T-W,L-B,H));
-inner.add(quadMesh(W,L-B,0, 0,L-B,0, 0,L-B,H, W,L-B,H));
-inner.add(quadMesh(T,L-B,0, T-W,L-B,0, T-W,L-B,H, T,L-B,H));
+var prof2 = [[-hT,-hL],[hT,-hL],[hT,hL-B],[hT-W,hL-B],[hT-W,hL],[-hT+W,hL],[-hT+W,hL-B],[-hT,hL-B]];
+var capT2 = new THREE.Mesh(jointShapeGeo(prof2, []), mat); capT2.position.z = hH; g.add(capT2);
+var capB2 = new THREE.Mesh(flipGeo(jointShapeGeo(prof2, [])), mat); capB2.position.z = -hH; g.add(capB2);
+var holesM = c.data.holeXs.map(function(x){ return {x:x-hT, y:0, r:r}; });
+g.add(new THREE.Mesh(xformGeo(jointShapeGeo([[-hT,-hH],[hT,-hH],[hT,hH],[-hT,hH]], holesM), [1,0,0],[0,0,1],[0,-1,0], 0,-hL,0), mat));
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hT+W,-hH],[hT-W,-hH],[hT-W,hH],[-hT+W,hH]], holesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL,0), mat));
+g.add(quadMesh(-hT,hL-B,-hH, -hT,-hL,-hH, -hT,-hL,hH, -hT,hL-B,hH));
+g.add(quadMesh(hT,-hL,-hH, hT,hL-B,-hH, hT,hL-B,hH, hT,-hL,hH));
+g.add(quadMesh(-hT+W,hL,-hH, -hT+W,hL-B,-hH, -hT+W,hL-B,hH, -hT+W,hL,hH));
+g.add(quadMesh(hT-W,hL-B,-hH, hT-W,hL,-hH, hT-W,hL,hH, hT-W,hL-B,hH));
+g.add(quadMesh(-hT+W,hL-B,-hH, -hT,hL-B,-hH, -hT,hL-B,hH, -hT+W,hL-B,hH));
+g.add(quadMesh(hT,hL-B,-hH, hT-W,hL-B,-hH, hT-W,hL-B,hH, hT,hL-B,hH));
 c.data.holeXs.forEach(function(x){
-var cg2 = coneWallMesh(0, 0, r, r, L, 0, false).geometry;
-xformGeo(cg2, [-1,0,0],[0,0,1],[0,1,0], x, 0, H/2);
-inner.add(new THREE.Mesh(cg2, mat));
+var cg2 = coneWallMesh(-(x-hT), 0, r, r, hL, -hL, false).geometry;
+xformGeo(cg2, [-1,0,0],[0,0,1],[0,1,0], 0,0,0);
+g.add(new THREE.Mesh(cg2, mat));
 });
-inner.position.set(-T/2, -L/2, -H/2);
 return g;
 }
 };
