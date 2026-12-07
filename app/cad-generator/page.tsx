@@ -24,7 +24,8 @@ export default function CadGeneratorPage() {
         title="CADジェネレーター試作ツール"
         style={{
           width: "100%",
-          height: "1900px",
+          height: "calc(100dvh - 80px)",
+          minHeight: "560px",
           border: "1px solid #ddd",
           borderRadius: "12px",
           background: "#101312",
