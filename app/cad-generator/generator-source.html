@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v11 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v12 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -371,7 +371,7 @@ presets:[
 ]},
 
 joint:{ name:'ジョイント材', slug:'joint',
-note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準形は長さ30×全厚30×幅70、ボルトは幅方向（ボードの縁に沿う方向）に2点止め＝1点だとボルトを軸に回ってしまうため。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。穴径 φ6.5 は3Dプリント版の設計値（印刷で φ6.2 前後になる）。皿穴（90°）も選べる（皿の深さは穴径×0.55。段差タイプは外側面、溝タイプは脚側の端面に付く）。フレーム側の面には回転止めの出っ張り（リブ）も付けられる（出っ張り量・幅・長さは「リブ（回転止め）」の欄で調整、量0でなし）。',
+note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準形は長さ30×全厚30×幅70、ボルトは幅方向（ボードの縁に沿う方向）に2点止め＝1点だとボルトを軸に回ってしまうため。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。穴径 φ6.10 が3Dプリント版の量産値（実測：設計6.08でボルトが自重で進み、6.12で完全フリー）。皿穴（90°）も選べる（皿の深さは穴径×0.55。段差タイプは外側面、溝タイプは脚側の端面に付く）。フレーム側の面には回転止めの出っ張り（リブ）も付けられる（出っ張り量・幅・長さは「リブ（回転止め）」の欄で調整、量0でなし）。',
 fields:[
 SEL('jtype','タイプ',['段差タイプ','溝タイプ'],'段差タイプ','基本形','段差タイプ＝joint1（片側が段差）。溝タイプ＝joint2（中央をボルト穴が貫き、両側にリップ）。'),
 F('length','長さ L（フレーム方向）','mm',20,300,1,30,'外形'),
@@ -379,7 +379,7 @@ F('thick','全厚 T','mm',12.5,60,0.5,30,'外形','段差タイプは「ボー�
 F('height','幅 W（ボードの縁に沿う）','mm',15,300,0.5,70,'外形','旧「高さ」。ボードの縁に沿う方向の長さで、長くするほど縁を多く受けられる。ボルト穴もこの方向に並ぶ。'),
 F('boardW','ボード受け幅','mm',9,25,0.5,12.5,'ボードまわり','石膏ボード12.5mmが入る・接する部分。標準は12.5mmでピッタリにし、押さえを効かせる。公差で厚い個体（最大13.0mm程度）に合わせたい時だけ13.0〜13.5に広げる。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
 F('lip','リップ（押さえの出っ張り）','mm',2,20,0.5,7,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。'),
-F('holeDia','ボルト穴径 φ','mm',3,12,0.1,6.5,'ボルト穴','3Dプリント版は φ6.5（実測 φ6.2 前後）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
+F('holeDia','ボルト穴径 φ','mm',3,12,0.02,6.1,'ボルト穴','3Dプリント版の量産値は φ6.10（実測ベース。フィラメントを変えたら要再確認）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','ボルト穴'),
 F('holeCount','ボルト穴の数','個',1,6,1,2,'ボルト穴','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
 F('holeMargin','穴の端マージン','mm',5,80,1,15,'ボルト穴','幅の端から最初の穴中心まで'),
@@ -390,6 +390,7 @@ F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝�
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1proto',label:'段差 原型30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
+{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.1）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15.5,lip:7.5,holeDia:6.1,holeCount:1,holeMargin:15,ribH:0}},
 {id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
 {id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:30,thick:30,height:120,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
