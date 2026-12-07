@@ -30,7 +30,9 @@ header.top p{margin:10px 0 0;color:var(--muted);max-width:720px;font-size:15px}
 .badge{font-family:"JetBrains Mono",monospace;font-size:12px;border:1px solid var(--line);background:var(--panel);padding:6px 10px;border-radius:999px}
 .layout{display:grid;grid-template-columns:380px 1fr;gap:16px;margin-top:16px;align-items:start}
 .card.preview-card{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
-@media (max-width:860px){.layout{grid-template-columns:1fr}.card.preview-card{position:static;max-height:none;overflow:visible}}
+.layout>.card.preview-card{grid-column:2;grid-row:1}
+.layout>.card:not(.preview-card){grid-column:1;grid-row:1}
+@media (max-width:860px){.layout{display:block}.layout>.card{margin-bottom:16px}.card.preview-card{position:sticky;top:8px;max-height:62vh;overflow-y:auto;z-index:5}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .card-h{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card-h h2{font-size:15px;margin:0;font-weight:900}
@@ -51,7 +53,7 @@ input[type="range"]{width:100%;accent-color:var(--accent);min-height:28px}
 .hint{font-size:12px;color:var(--muted);margin-top:2px}
 #viewerWrap{position:relative;background:#101312;border-radius:0}
 #viewer{width:100%;height:440px;display:block;touch-action:none}
-@media (max-width:860px){ #viewer{height:340px}}
+@media (max-width:860px){ #viewer{height:250px}}
 .viewer-tools{position:absolute;top:10px;right:10px;display:flex;gap:8px}
 .vbtn{background:rgba(255,255,255,.92);color:#111;border:0;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}
 .viewer-tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;padding:6px 9px;border-radius:999px}
@@ -163,6 +165,27 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </section>
 
 <div class="layout">
+<!-- Preview -->
+<section class="card preview-card" aria-label="3Dプレビュー">
+<div class="card-h"><h2>STEP 3 — 3Dで確認して書き出す</h2><small>設定をスクロールしても、この図は画面に残る ／ ドラッグで回転・ズーム</small></div>
+<div id="viewerWrap">
+<canvas id="viewer"></canvas>
+<div id="fallback2d" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px"></div>
+<div class="viewer-tools"><button class="vbtn" id="resetView">視点をリセット</button><button class="vbtn" id="toggleWire">ワイヤー切替</button></div>
+<div class="viewer-tag" id="viewerTag">120 × 80 × 6 mm</div>
+</div>
+<div class="summary">
+<div class="sum"><span>外形寸法</span><b id="sumDim">120×80×6</b></div>
+<div class="sum"><span>穴の総数（有効）</span><b id="sumHoles">8 穴</b></div>
+<div class="sum"><span>体積の目安</span><b id="sumVol">— cm³</b></div>
+<div class="sum"><span>重さの目安 / アルミ換算</span><b id="sumWeight">— g</b></div>
+</div>
+<div style="padding:14px 16px 16px">
+<p style="margin:0;font-size:13px;color:var(--muted)">警告が出たら、まず穴径・ピッチ・マージンの関係を見直す。穴が形からはみ出す組み合わせは自動で除外して知らせる。実務では「穴中心から端まで最低でも穴径の1倍」は残したいところ。ジョイント材みたいにボルトで押さえる部品は、穴まわりの肉がそのまま信頼性になる。</p>
+<p class="mono" id="holeMap" style="font-size:12px;margin:10px 0 0;white-space:pre-wrap"></p>
+</div>
+</section>
+
 <!-- Controls -->
 <section class="card" aria-label="パラメータ">
 <div class="card-h"><h2>STEP 2 — 寸法を決める</h2><small id="currentBase">ベース：穴あきプレート</small></div>
@@ -185,26 +208,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </div>
 </section>
 
-<!-- Preview -->
-<section class="card preview-card" aria-label="3Dプレビュー">
-<div class="card-h"><h2>STEP 3 — 3Dで確認して書き出す</h2><small>設定をスクロールしても、この図は画面に残る ／ ドラッグで回転・ズーム</small></div>
-<div id="viewerWrap">
-<canvas id="viewer"></canvas>
-<div id="fallback2d" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:20px"></div>
-<div class="viewer-tools"><button class="vbtn" id="resetView">視点をリセット</button><button class="vbtn" id="toggleWire">ワイヤー切替</button></div>
-<div class="viewer-tag" id="viewerTag">120 × 80 × 6 mm</div>
-</div>
-<div class="summary">
-<div class="sum"><span>外形寸法</span><b id="sumDim">120×80×6</b></div>
-<div class="sum"><span>穴の総数（有効）</span><b id="sumHoles">8 穴</b></div>
-<div class="sum"><span>体積の目安</span><b id="sumVol">— cm³</b></div>
-<div class="sum"><span>重さの目安 / アルミ換算</span><b id="sumWeight">— g</b></div>
-</div>
-<div style="padding:14px 16px 16px">
-<p style="margin:0;font-size:13px;color:var(--muted)">警告が出たら、まず穴径・ピッチ・マージンの関係を見直す。穴が形からはみ出す組み合わせは自動で除外して知らせる。実務では「穴中心から端まで最低でも穴径の1倍」は残したいところ。ジョイント材みたいにボルトで押さえる部品は、穴まわりの肉がそのまま信頼性になる。</p>
-<p class="mono" id="holeMap" style="font-size:12px;margin:10px 0 0;white-space:pre-wrap"></p>
-</div>
-</section>
+
 </div>
 
 <div class="grid2">
