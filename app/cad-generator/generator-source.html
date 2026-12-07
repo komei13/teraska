@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v7 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v8 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -244,7 +244,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </section>
 </div>
 
-<footer>原型 v7 — ジョイント材は長さ方向を横向きに表示・出力するよう作り直し、長さの下限を20mm・全厚の下限を12.5mm（アルミ製想定）に拡大。受け幅やリップが入らない組み合わせは自動で丸めて知らせる / ジョイント材ベース（段差タイプ＝joint1／溝タイプ＝joint2 の実断面を維持、水密メッシュ）・皿穴（90°）対応・STLはブラウザから直接書き出し、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm</footer>
+<footer>原型 v8 — ジョイント材の標準をボルト2点止め・ボード受け幅13.5mm（石膏ボードの厚さ公差を吸収）に変更し、「高さ」を「幅（ボードの縁に沿う）」に改名。長さ・幅とも300mmまで、全厚60mmまで範囲を拡大。穴同士が重なる組み合わせは自動で減らして知らせる / プレビューはスクロールに追従（PCは右側、スマホは上部） / ジョイント材ベース（段差タイプ＝joint1／溝タイプ＝joint2 の実断面を維持、水密メッシュ）・皿穴（90°）対応・STLはブラウザから直接書き出し、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -371,24 +371,24 @@ presets:[
 ]},
 
 joint:{ name:'ジョイント材', slug:'joint',
-note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。フレーム方向に長くしたり、押さえ部の厚みを変えたりして、ボードの重さを複数個で受ける検討ができる。穴径 φ6.5 は3Dプリント版の設計値（印刷で φ6.2 前後になる）。',
+note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準はボルト2点止め（1点だとボルトを軸に回ってしまうため）。ボード受け幅の標準 13.5mm は、石膏ボード 12.5mm の厚さ公差を吸収するための余裕分。穴径 φ6.5 は3Dプリント版の設計値（印刷で φ6.2 前後になる）。',
 fields:[
 SEL('jtype','タイプ',['段差タイプ','溝タイプ'],'段差タイプ','基本形','段差タイプ＝joint1（片側が段差）。溝タイプ＝joint2（中央をボルト穴が貫き、両側にリップ）。'),
-F('length','長さ L（フレーム方向）','mm',20,150,1,30,'外形'),
-F('thick','全厚 T','mm',12.5,45,0.5,30,'外形','段差タイプは「ボード受け幅＋押さえ部」＝全厚。溝タイプは全幅。アルミ製など薄い版を想定して12.5mmから指定できる。'),
-F('height','高さ H','mm',20,40,0.5,30,'外形'),
-F('boardW','ボード受け幅','mm',8,20,0.5,12.5,'ボードまわり','石膏ボード12.5mmが入る・接する部分。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
-F('lip','リップ（押さえの出っ張り）','mm',3,12,0.5,7,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。'),
-F('holeDia','ボルト穴径 φ','mm',4,10,0.1,6.5,'ボルト穴','3Dプリント版は φ6.5（実測 φ6.2 前後）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
-F('holeCount','ボルト穴の数','個',1,4,1,1,'ボルト穴','長くした時に荷重を分ける用。段差タイプはフレーム方向、溝タイプは幅方向に並ぶ。'),
-F('holeMargin','穴の端マージン','mm',8,40,1,15,'ボルト穴','端から最初の穴中心まで')
+F('length','長さ L（フレーム方向）','mm',20,300,1,70,'外形'),
+F('thick','全厚 T','mm',12.5,60,0.5,30,'外形','段差タイプは「ボード受け幅＋押さえ部」＝全厚。溝タイプは全幅。アルミ製など薄い版を想定して12.5mmから指定できる。'),
+F('height','幅 W（ボードの縁に沿う）','mm',15,300,0.5,30,'外形','旧「高さ」。ボードの縁に沿う方向の長さで、長くするほど縁を多く受けられる。'),
+F('boardW','ボード受け幅','mm',9,25,0.5,13.5,'ボードまわり','石膏ボード12.5mmの厚さ公差（±0.5mm程度）を見て、標準は13.5mm（公差最大の13.0mmでも0.5mmの余裕で入る）。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
+F('lip','リップ（押さえの出っ張り）','mm',2,20,0.5,7,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。'),
+F('holeDia','ボルト穴径 φ','mm',3,12,0.1,6.5,'ボルト穴','3Dプリント版は φ6.5（実測 φ6.2 前後）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
+F('holeCount','ボルト穴の数','個',1,6,1,2,'ボルト穴','標準は2個。2点でフレームに止めると回転しない。段差タイプはフレーム方向、溝タイプは幅方向に並ぶ。'),
+F('holeMargin','穴の端マージン','mm',5,80,1,15,'ボルト穴','端から最初の穴中心まで')
 ],
 presets:[
-{id:'j1std',label:'段差 標準30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
-{id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
-{id:'j1l60',label:'段差 ロング60・2穴',params:{jtype:'段差タイプ',length:60,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
-{id:'j1l90',label:'段差 ロング90・3穴',params:{jtype:'段差タイプ',length:90,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:3,holeMargin:15}},
-{id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}}
+{id:'j1std',label:'段差 標準70・2穴',params:{jtype:'段差タイプ',length:70,thick:30,height:30,boardW:13.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
+{id:'j1proto',label:'段差 原型30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
+{id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:13.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
+{id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:70,thick:30,height:120,boardW:13.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
+{id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:70,thick:23.5,height:30,boardW:13.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
 ]}
 };
 
@@ -561,13 +561,17 @@ joint:function(p){
     var lo = -(p.length - p.lip) + r + 0.5, holes=[], skipped=0;
     cand.forEach(function(y){ if(y>=lo && y<=-r-0.5) holes.push(y); else skipped++; });
     if(skipped>0) warnings.push(skipped+'個の穴がボード受け側の脚の範囲外のため除外した。長さを伸ばすか、リップ（段差の奥行）を小さくして。');
+    var merged=0, dedup=[];
+    holes.forEach(function(y){ if(dedup.length && Math.abs(y-dedup[dedup.length-1]) < p.holeDia + 6) merged++; else dedup.push(y); });
+    holes = dedup;
+    if(merged>0) warnings.push(merged+'個の穴が近すぎて重なるため減らした。長さを伸ばすか端マージンを小さくして。');
     var area = p.thick*p.length - sEff*p.lip;
     var vol = area*p.height - holes.length*Math.PI*r*r*p.thick;
-    return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × H'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xH'+fmt(p.height)+'_dansa',
+    return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × W'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xW'+fmt(p.height)+'_dansa',
       tag:'段差タイプ / 長さ '+fmt(p.length)+' / 全厚 '+fmt(p.thick)+'（受け '+fmt(p.boardW)+'＋押さえ '+fmt(pressT)+'）/ φ'+fmt(p.holeDia)+' × '+holes.length,
       holes:holes.length, volume:vol, warnings:warnings,
-      holeInfo:holes.map(function(y,i){ return 'ボルト穴'+(i+1)+': フレーム方向 後端から '+fmt(-y)+' mm / 高さ '+fmt(p.height/2)+' mm（厚み方向に貫通）'; }),
-      spec:['タイプ: 段差タイプ（joint1系）','外形: 長さ '+fmt(p.length)+' × 全厚 '+fmt(p.thick)+' × 高さ '+fmt(p.height)+' mm','内訳: ボード受け幅 '+fmt(sEff)+' mm ＋ 押さえ部 '+fmt(pressT)+' mm / リップ（段差の奥行） '+fmt(p.lip)+' mm','ボルト穴: φ'+fmt(p.holeDia)+' × '+holes.length+'個（厚み方向に貫通）'],
+      holeInfo:holes.map(function(y,i){ return 'ボルト穴'+(i+1)+': フレーム方向 後端から '+fmt(-y)+' mm / 幅の中央（厚み方向に貫通）'; }),
+      spec:['タイプ: 段差タイプ（joint1系）','外形: 長さ '+fmt(p.length)+' × 全厚 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード受け幅 '+fmt(sEff)+' mm ＋ 押さえ部 '+fmt(pressT)+' mm / リップ（段差の奥行） '+fmt(p.lip)+' mm','ボルト穴: φ'+fmt(p.holeDia)+' × '+holes.length+'個（厚み方向に貫通）'],
       data:{mizo:false, holeYs:holes, sEff:sEff} };
   }
   var lipEff = Math.min(p.lip, (p.thick-2)/2);
@@ -579,13 +583,17 @@ joint:function(p){
   var loX = lipEff + r + 1, hiX = p.thick - lipEff - r - 1, holesX=[], skippedX=0;
   candX.forEach(function(x){ if(x>=loX && x<=hiX) holesX.push(x); else skippedX++; });
   if(skippedX>0) warnings.push(skippedX+'個の穴がリップの内側に収まらず除外した。全厚を広げるか穴数を減らして。');
+  var mergedX=0, dedupX=[];
+  holesX.forEach(function(x){ if(dedupX.length && Math.abs(x-dedupX[dedupX.length-1]) < p.holeDia + 6) mergedX++; else dedupX.push(x); });
+  holesX = dedupX;
+  if(mergedX>0) warnings.push(mergedX+'個の穴が近すぎて重なるため減らした。全厚を広げるか端マージンを小さくして。');
   var area2 = p.thick*p.length - 2*lipEff*p.boardW;
   var vol2 = area2*p.height - holesX.length*Math.PI*r*r*p.length;
-  return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × H'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xH'+fmt(p.height)+'_mizo',
+  return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × W'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xW'+fmt(p.height)+'_mizo',
     tag:'溝タイプ / 長さ '+fmt(p.length)+' / 全幅 '+fmt(p.thick)+' / φ'+fmt(p.holeDia)+' × '+holesX.length,
     holes:holesX.length, volume:vol2, warnings:warnings,
-    holeInfo:holesX.map(function(x,i){ return 'ボルト穴'+(i+1)+': 幅方向 左端から '+fmt(x)+' mm / 高さ '+fmt(p.height/2)+' mm（フレーム方向に貫通）'; }),
-    spec:['タイプ: 溝タイプ（joint2系）','外形: 長さ '+fmt(p.length)+' × 全幅 '+fmt(p.thick)+' × 高さ '+fmt(p.height)+' mm','内訳: ボード側ゾーン '+fmt(p.boardW)+' mm / 両側リップ '+fmt(lipEff)+' mm','ボルト穴: φ'+fmt(p.holeDia)+' × '+holesX.length+'個（フレーム方向に貫通）'],
+    holeInfo:holesX.map(function(x,i){ return 'ボルト穴'+(i+1)+': 全幅方向 左端から '+fmt(x)+' mm / 幅の中央（フレーム方向に貫通）'; }),
+    spec:['タイプ: 溝タイプ（joint2系）','外形: 長さ '+fmt(p.length)+' × 全幅 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード側ゾーン '+fmt(p.boardW)+' mm / 両側リップ '+fmt(lipEff)+' mm','ボルト穴: φ'+fmt(p.holeDia)+' × '+holesX.length+'個（フレーム方向に貫通）'],
     data:{mizo:true, holeXs:holesX, lipEff:lipEff} };
 }
 };
