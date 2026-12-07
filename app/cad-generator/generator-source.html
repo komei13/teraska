@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v10 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v11 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -244,7 +244,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 </section>
 </div>
 
-<footer>原型 v10 — ジョイント材に皿穴（90°）を追加（ボルト頭を沈めたい時用。皿の深さは穴径×0.55、段差タイプは外側面・溝タイプは脚側の端面に付く）。ジョイント材の標準形は長さ30×全厚30×幅70・ボルト2点止め。ボルト穴はボードの縁に沿う方向（幅方向）に並ぶ（2点止めで回転防止）。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。範囲は長さ・幅300mmまで、全厚60mmまで / プレビューはスクロールに追従（PCは右側、スマホは上部） / ジョイント材ベース（段差タイプ＝joint1／溝タイプ＝joint2 の実断面を維持、水密メッシュ）・皿穴（90°）対応・STLはブラウザから直接書き出し、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm</footer>
+<footer>原型 v11 — ジョイント材に回転止めの出っ張り（リブ）を追加（フレーム側の面に付き、量・幅・長さを調整可。皿穴（90°）も従来どおり選べる）。ジョイント材の標準形は長さ30×全厚30×幅70・ボルト2点止め。ボルト穴はボードの縁に沿う方向（幅方向）に並ぶ（2点止めで回転防止）。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。範囲は長さ・幅300mmまで、全厚60mmまで / プレビューはスクロールに追従（PCは右側、スマホは上部） / ジョイント材ベース（段差タイプ＝joint1／溝タイプ＝joint2 の実断面を維持、水密メッシュ）・皿穴（90°）対応・STLはブラウザから直接書き出し、STEPはFreeCAD用スクリプト経由 / 単位はすべて mm</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -371,7 +371,7 @@ presets:[
 ]},
 
 joint:{ name:'ジョイント材', slug:'joint',
-note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準形は長さ30×全厚30×幅70、ボルトは幅方向（ボードの縁に沿う方向）に2点止め＝1点だとボルトを軸に回ってしまうため。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。穴径 φ6.5 は3Dプリント版の設計値（印刷で φ6.2 前後になる）。皿穴（90°）も選べる（皿の深さは穴径×0.55。段差タイプは外側面、溝タイプは脚側の端面に付く）。',
+note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準形は長さ30×全厚30×幅70、ボルトは幅方向（ボードの縁に沿う方向）に2点止め＝1点だとボルトを軸に回ってしまうため。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。穴径 φ6.5 は3Dプリント版の設計値（印刷で φ6.2 前後になる）。皿穴（90°）も選べる（皿の深さは穴径×0.55。段差タイプは外側面、溝タイプは脚側の端面に付く）。フレーム側の面には回転止めの出っ張り（リブ）も付けられる（出っ張り量・幅・長さは「リブ（回転止め）」の欄で調整、量0でなし）。',
 fields:[
 SEL('jtype','タイプ',['段差タイプ','溝タイプ'],'段差タイプ','基本形','段差タイプ＝joint1（片側が段差）。溝タイプ＝joint2（中央をボルト穴が貫き、両側にリップ）。'),
 F('length','長さ L（フレーム方向）','mm',20,300,1,30,'外形'),
@@ -382,7 +382,10 @@ F('lip','リップ（押さえの出っ張り）','mm',2,20,0.5,7,'ボードま�
 F('holeDia','ボルト穴径 φ','mm',3,12,0.1,6.5,'ボルト穴','3Dプリント版は φ6.5（実測 φ6.2 前後）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','ボルト穴'),
 F('holeCount','ボルト穴の数','個',1,6,1,2,'ボルト穴','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
-F('holeMargin','穴の端マージン','mm',5,80,1,15,'ボルト穴','幅の端から最初の穴中心まで')
+F('holeMargin','穴の端マージン','mm',5,80,1,15,'ボルト穴','幅の端から最初の穴中心まで'),
+F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
+F('ribW','出っ張り幅','mm',3,20,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
+F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ')
 ],
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
@@ -395,6 +398,16 @@ presets:[
 
 function isSara(p){ return !!(p && p.holeType && p.holeType.indexOf('皿')===0); }
 function frustumVol(rTop, rBot, h){ return Math.PI*h/3*(rTop*rTop + rTop*rBot + rBot*rBot); }
+function snapHalfSpan(half, positions, r, maxHalf){
+  positions.forEach(function(z){
+    var d = Math.abs(z);
+    if(half > d - r && half < d + r){
+      var up = d + r + 0.5, dn = d - r - 0.5;
+      if(dn >= 2 && (up > maxHalf || (half - dn) <= (up - half))) half = dn; else half = Math.min(up, maxHalf);
+    }
+  });
+  return half;
+}
 
 /* params store per base */
 var store = {};
@@ -575,15 +588,29 @@ joint:function(p){
       var dEdgeD = Math.min(p.length/2 - Math.abs(yHole + p.length/2), p.height/2 - mxD);
       if(saraR > dEdgeD - 0.5) warnings.push('皿径 φ'+fmt(saraDia)+'mm がボルト頭側の面の端に近い。穴まわりの面が足りない。');
     }
+    var ribD = null;
+    if(p.ribH > 0){
+      var maxHalfYD = Math.min(yHole + (p.length - p.lip), -yHole);
+      if(maxHalfYD - 1 < r + 0.5 || p.height - 2 < p.holeDia + 1) warnings.push('脚の面が小さく、出っ張り（リブ）を付けられない。');
+      else {
+        var rwD = Math.min(p.ribW, p.height - 2), rlD = Math.min(p.ribLen, 2*(maxHalfYD - 1));
+        rlD = 2*snapHalfSpan(rlD/2, [0], r, maxHalfYD - 1);
+        rwD = 2*snapHalfSpan(rwD/2, holesZ, r, p.height/2 - 1);
+        if(Math.abs(rwD - p.ribW) > 0.01 || Math.abs(rlD - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを面とボルト穴に合わせて、幅 '+fmt(rwD)+'mm／長さ '+fmt(rlD)+'mm に丸めた。');
+        var inD = 0; holesZ.forEach(function(z){ if(Math.abs(z) + r <= rwD/2 + 1e-9) inD++; });
+        ribD = {h:p.ribH, w:rwD, len:rlD, inside:inD};
+      }
+    }
+    var ribVolD = ribD? ribD.w*ribD.len*ribD.h - ribD.inside*Math.PI*r*r*ribD.h : 0;
     var holeVolD = sara? frustumVol(saraR, r, saraD) + Math.PI*r*r*(p.thick - saraD) : Math.PI*r*r*p.thick;
     var area = p.thick*p.length - sEff*p.lip;
-    var vol = area*p.height - holesZ.length*holeVolD;
+    var vol = area*p.height - holesZ.length*holeVolD + ribVolD;
     return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × W'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xW'+fmt(p.height)+'_dansa',
       tag:'段差タイプ / 長さ '+fmt(p.length)+' / 全厚 '+fmt(p.thick)+'（受け '+fmt(p.boardW)+'＋押さえ '+fmt(pressT)+'）/ φ'+fmt(p.holeDia)+' × '+holesZ.length,
       holes:holesZ.length, volume:vol, warnings:warnings,
       holeInfo:holesZ.map(function(z,i){ return 'ボルト穴'+(i+1)+': 縁に沿う方向 端から '+fmt(z + p.height/2)+' mm / フレーム方向 '+fmt(-yHole)+' mm（厚み方向に貫通）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（外側面）':''); }),
-      spec:['タイプ: 段差タイプ（joint1系）','外形: 長さ '+fmt(p.length)+' × 全厚 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード受け幅 '+fmt(sEff)+' mm ＋ 押さえ部 '+fmt(pressT)+' mm / リップ（段差の奥行） '+fmt(p.lip)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（ボルト頭側＝外側面、深さ '+fmt(saraD)+' mm）':'ストレート穴'),'ボルト穴: φ'+fmt(p.holeDia)+' × '+holesZ.length+'個（縁に沿う方向に並び、厚み方向に貫通）'],
-      data:{mizo:false, holeZs:holesZ, holeY:yHole, sEff:sEff, sara:sara, saraDia:saraDia, saraD:saraD} };
+      spec:['タイプ: 段差タイプ（joint1系）','外形: 長さ '+fmt(p.length)+' × 全厚 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード受け幅 '+fmt(sEff)+' mm ＋ 押さえ部 '+fmt(pressT)+' mm / リップ（段差の奥行） '+fmt(p.lip)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（ボルト頭側＝外側面、深さ '+fmt(saraD)+' mm）':'ストレート穴'),'ボルト穴: φ'+fmt(p.holeDia)+' × '+holesZ.length+'個（縁に沿う方向に並び、厚み方向に貫通）'].concat(ribD? ['リブ（回転止め）: フレーム側の面に出っ張り '+fmt(ribD.h)+'mm（幅 '+fmt(ribD.w)+'mm × 長さ '+fmt(ribD.len)+'mm、ボルト穴の列の中心）'] : []),
+      data:{mizo:false, holeZs:holesZ, holeY:yHole, sEff:sEff, sara:sara, saraDia:saraDia, saraD:saraD, rib:ribD} };
   }
   var lipEff = Math.min(p.lip, (p.thick-2)/2);
   if(lipEff < p.lip) warnings.push('全幅 '+fmt(p.thick)+'mm ではリップ '+fmt(p.lip)+'mm が両側に入らないため、リップを '+fmt(lipEff)+'mm に丸めた。');
@@ -603,15 +630,29 @@ joint:function(p){
     var dEdgeM = Math.min(p.thick/2, p.height/2 - mxM);
     if(saraR > dEdgeM - 0.5) warnings.push('皿径 φ'+fmt(saraDia)+'mm がボルト頭側の端面の端に近い。穴まわりの面が足りない。');
   }
+  var ribM = null;
+  if(p.ribH > 0){
+    var stripW = p.thick - 2*lipEff;
+    if(stripW < p.holeDia + 2 || p.height - 2 < p.holeDia + 1) warnings.push('帯か幅が小さく、出っ張り（リブ）を付けられない。');
+    else {
+      var rwM = Math.min(p.ribW, stripW - 1), rlM = Math.min(p.ribLen, p.height - 2);
+      rwM = 2*snapHalfSpan(rwM/2, [0], r, (stripW - 1)/2);
+      rlM = 2*snapHalfSpan(rlM/2, holesZ2, r, p.height/2 - 1);
+      if(Math.abs(rwM - p.ribW) > 0.01 || Math.abs(rlM - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを帯とボルト穴に合わせて、幅 '+fmt(rwM)+'mm／長さ '+fmt(rlM)+'mm に丸めた。');
+      var inM = 0; holesZ2.forEach(function(z){ if(Math.abs(z) + r <= rlM/2 + 1e-9) inM++; });
+      ribM = {h:p.ribH, w:rwM, len:rlM, inside:inM};
+    }
+  }
+  var ribVolM = ribM? ribM.w*ribM.len*ribM.h - ribM.inside*Math.PI*r*r*ribM.h : 0;
   var holeVolM = sara? frustumVol(saraR, r, saraD) + Math.PI*r*r*(p.length - saraD) : Math.PI*r*r*p.length;
   var area2 = p.thick*p.length - 2*lipEff*p.boardW;
-  var vol2 = area2*p.height - holesZ2.length*holeVolM;
+  var vol2 = area2*p.height - holesZ2.length*holeVolM + ribVolM;
   return { dims:'L'+fmt(p.length)+' × T'+fmt(p.thick)+' × W'+fmt(p.height), fileDims:'L'+fmt(p.length)+'xT'+fmt(p.thick)+'xW'+fmt(p.height)+'_mizo',
     tag:'溝タイプ / 長さ '+fmt(p.length)+' / 全幅 '+fmt(p.thick)+' / φ'+fmt(p.holeDia)+' × '+holesZ2.length,
     holes:holesZ2.length, volume:vol2, warnings:warnings,
     holeInfo:holesZ2.map(function(z,i){ return 'ボルト穴'+(i+1)+': 縁に沿う方向 端から '+fmt(z + p.height/2)+' mm / 全幅の中央（フレーム方向に貫通）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（脚側の端面）':''); }),
-    spec:['タイプ: 溝タイプ（joint2系）','外形: 長さ '+fmt(p.length)+' × 全幅 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード側ゾーン '+fmt(p.boardW)+' mm / 両側リップ '+fmt(lipEff)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（ボルト頭側＝脚側の端面、深さ '+fmt(saraD)+' mm）':'ストレート穴'),'ボルト穴: φ'+fmt(p.holeDia)+' × '+holesZ2.length+'個（縁に沿う方向に並び、フレーム方向に貫通）'],
-    data:{mizo:true, holeZs:holesZ2, lipEff:lipEff, sara:sara, saraDia:saraDia, saraD:saraD} };
+    spec:['タイプ: 溝タイプ（joint2系）','外形: 長さ '+fmt(p.length)+' × 全幅 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード側ゾーン '+fmt(p.boardW)+' mm / 両側リップ '+fmt(lipEff)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（ボルト頭側＝脚側の端面、深さ '+fmt(saraD)+' mm）':'ストレート穴'),'ボルト穴: φ'+fmt(p.holeDia)+' × '+holesZ2.length+'個（縁に沿う方向に並び、フレーム方向に貫通）'].concat(ribM? ['リブ（回転止め）: フレーム側の面に出っ張り '+fmt(ribM.h)+'mm（幅 '+fmt(ribM.w)+'mm × 長さ '+fmt(ribM.len)+'mm、帯の中心）'] : []),
+    data:{mizo:true, holeZs:holesZ2, lipEff:lipEff, sara:sara, saraDia:saraDia, saraD:saraD, rib:ribM} };
 }
 };
 
@@ -710,8 +751,9 @@ joint:function(p,c,fname){
     pts = [[0,0],[T,0],[T,-L],[S,-L],[S,-(L-R)],[0,-(L-R)]];
     s += 'pts = [' + pts.map(function(pt){ return 'App.Vector('+fmt(pt[0])+', '+fmt(pt[1])+', 0)'; }).join(', ') + ']\n';
     s += 'wire = Part.makePolygon(pts + [pts[0]])\nface = Part.Face(wire)\nshape = face.extrude(App.Vector(0, 0, '+fmt(H)+'))\n';
+    if(c.data.rib) s += 'shape = shape.fuse(Part.makeBox('+fmt(c.data.rib.h)+', '+fmt(c.data.rib.len)+', '+fmt(c.data.rib.w)+', App.Vector('+fmt(-c.data.rib.h)+', '+fmt(c.data.holeY - c.data.rib.len/2)+', '+fmt(H/2 - c.data.rib.w/2)+')))\n';
     c.data.holeZs.forEach(function(z){
-      s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(T+2)+', App.Vector(-1, '+fmt(c.data.holeY)+', '+fmt(z + H/2)+'), App.Vector(1, 0, 0)))\n';
+      s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(T+2+(c.data.rib? c.data.rib.h:0))+', App.Vector('+fmt(c.data.rib? -1-c.data.rib.h : -1)+', '+fmt(c.data.holeY)+', '+fmt(z + H/2)+'), App.Vector(1, 0, 0)))\n';
       if(c.data.sara) s += 'shape = shape.cut(Part.makeCone('+fmt(p.holeDia/2)+', '+fmt(c.data.saraDia/2 + 1)+', '+fmt(c.data.saraD + 1)+', App.Vector('+fmt(T - c.data.saraD)+', '+fmt(c.data.holeY)+', '+fmt(z + H/2)+'), App.Vector(1, 0, 0)))\n';
     });
   } else {
@@ -719,8 +761,9 @@ joint:function(p,c,fname){
     pts = [[0,0],[T,0],[T,fmt(L-B)],[fmt(T-W),fmt(L-B)],[fmt(T-W),L],[W,L],[W,fmt(L-B)],[0,fmt(L-B)]];
     s += 'pts = [' + pts.map(function(pt){ return 'App.Vector('+fmt(pt[0])+', '+fmt(pt[1])+', 0)'; }).join(', ') + ']\n';
     s += 'wire = Part.makePolygon(pts + [pts[0]])\nface = Part.Face(wire)\nshape = face.extrude(App.Vector(0, 0, '+fmt(H)+'))\n';
+    if(c.data.rib) s += 'shape = shape.fuse(Part.makeBox('+fmt(c.data.rib.w)+', '+fmt(c.data.rib.h)+', '+fmt(c.data.rib.len)+', App.Vector('+fmt(T/2 - c.data.rib.w/2)+', '+fmt(L)+', '+fmt(H/2 - c.data.rib.len/2)+')))\n';
     c.data.holeZs.forEach(function(z){
-      s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(L+2)+', App.Vector('+fmt(T/2)+', -1, '+fmt(z + H/2)+'), App.Vector(0, 1, 0)))\n';
+      s += 'shape = shape.cut(Part.makeCylinder('+fmt(p.holeDia/2)+', '+fmt(L+2+(c.data.rib? c.data.rib.h:0))+', App.Vector('+fmt(T/2)+', -1, '+fmt(z + H/2)+'), App.Vector(0, 1, 0)))\n';
       if(c.data.sara) s += 'shape = shape.cut(Part.makeCone('+fmt(p.holeDia/2)+', '+fmt(c.data.saraDia/2 + 1)+', '+fmt(c.data.saraD + 1)+', App.Vector('+fmt(T/2)+', '+fmt(c.data.saraD)+', '+fmt(z + H/2)+'), App.Vector(0, -1, 0)))\n';
     });
   }
@@ -879,11 +922,16 @@ return g;
 
 /* ---- joint builders: polygon faces whose hole rims use polyHole (FACE_SEG-gons),
    exactly like coneWallMesh's rim vertices, so the exported STL stays watertight ---- */
-function jointShapeGeo(pts, holes){
+function jointShapeGeo(pts, holes, rects){
 var s = new THREE.Shape();
 pts.forEach(function(pt,i){ if(i===0) s.moveTo(pt[0], pt[1]); else s.lineTo(pt[0], pt[1]); });
 s.closePath();
 (holes||[]).forEach(function(h){ s.holes.push(polyHole(h.x, h.y, h.r)); });
+(rects||[]).forEach(function(rc){
+var rp = new THREE.Path();
+rp.moveTo(rc[0], rc[1]); rp.lineTo(rc[2], rc[1]); rp.lineTo(rc[2], rc[3]); rp.lineTo(rc[0], rc[3]); rp.closePath();
+s.holes.push(rp);
+});
 return new THREE.ShapeGeometry(s, FACE_SEG);
 }
 function xformGeo(geo, ax, ay, az, px, py, pz){
@@ -1020,18 +1068,27 @@ g.add(quadMesh(-hT,-hL+R,-hH, sX,-hL+R,-hH, sX,-hL+R,hH, -hT,-hL+R,hH));
 var holesD = c.data.holeZs.map(function(z){ return {x:c.data.holeY+hL, y:z, r:r}; });
 var holesDH = c.data.holeZs.map(function(z){ return {x:c.data.holeY+hL, y:z, r:(c.data.sara? c.data.saraDia/2 : r)}; });
 g.add(new THREE.Mesh(xformGeo(jointShapeGeo([[-hL,-hH],[hL,-hH],[hL,hH],[-hL,hH]], holesDH), [0,1,0],[0,0,1],[1,0,0], hT,0,0), mat));
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hL+R,-hH],[hL,-hH],[hL,hH],[-hL+R,hH]], holesD)), [0,1,0],[0,0,1],[1,0,0], -hT,0,0), mat));
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hL+R,-hH],[hL,-hH],[hL,hH],[-hL+R,hH]], c.data.rib? holesD.filter(function(h){ return Math.abs(h.y) + r > c.data.rib.w/2 + 1e-9; }) : holesD, c.data.rib? [[c.data.holeY+hL-c.data.rib.len/2, -c.data.rib.w/2, c.data.holeY+hL+c.data.rib.len/2, c.data.rib.w/2]] : null)), [0,1,0],[0,0,1],[1,0,0], -hT,0,0), mat));
+if(c.data.rib){
+var rb=c.data.rib, hyw=c.data.holeY+hL;
+var ribHolesD = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb.w/2 + 1e-9; }).map(function(z){ return {x:hyw, y:z, r:r}; });
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2],[hyw-rb.len/2,rb.w/2]], ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
+g.add(quadMesh(-hT,hyw+rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,rb.w/2, -hT,hyw+rb.len/2,rb.w/2));
+g.add(quadMesh(-hT-rb.h,hyw-rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,rb.w/2, -hT-rb.h,hyw-rb.len/2,rb.w/2));
+g.add(quadMesh(-hT,hyw-rb.len/2,rb.w/2, -hT,hyw+rb.len/2,rb.w/2, -hT-rb.h,hyw+rb.len/2,rb.w/2, -hT-rb.h,hyw-rb.len/2,rb.w/2));
+g.add(quadMesh(-hT-rb.h,hyw-rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,-rb.w/2, -hT,hyw+rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,-rb.w/2));
+}
 c.data.holeZs.forEach(function(z){
 if(c.data.sara){
 var sd = c.data.saraD, sr = c.data.saraDia/2;
 var coneG = coneWallMesh(c.data.holeY+hL, z, sr, r, hT, hT-sd, false).geometry;
 xformGeo(coneG, [0,1,0],[0,0,1],[1,0,0], 0,0,0);
 g.add(new THREE.Mesh(coneG, mat));
-var cylG = coneWallMesh(c.data.holeY+hL, z, r, r, hT-sd, -hT, false).geometry;
+var cylG = coneWallMesh(c.data.holeY+hL, z, r, r, hT-sd, -hT-((c.data.rib && Math.abs(z) + r <= c.data.rib.w/2 + 1e-9)? c.data.rib.h : 0), false).geometry;
 xformGeo(cylG, [0,1,0],[0,0,1],[1,0,0], 0,0,0);
 g.add(new THREE.Mesh(cylG, mat));
 } else {
-var cg = coneWallMesh(c.data.holeY+hL, z, r, r, hT, -hT, false).geometry;
+var cg = coneWallMesh(c.data.holeY+hL, z, r, r, hT, -hT-((c.data.rib && Math.abs(z) + r <= c.data.rib.w/2 + 1e-9)? c.data.rib.h : 0), false).geometry;
 xformGeo(cg, [0,1,0],[0,0,1],[1,0,0], 0,0,0);
 g.add(new THREE.Mesh(cg, mat));
 }
@@ -1046,7 +1103,16 @@ var capB2 = new THREE.Mesh(flipGeo(jointShapeGeo(prof2, [])), mat); capB2.positi
 var holesM = c.data.holeZs.map(function(z){ return {x:0, y:z, r:r}; });
 var holesMH = c.data.holeZs.map(function(z){ return {x:0, y:z, r:(c.data.sara? c.data.saraDia/2 : r)}; });
 g.add(new THREE.Mesh(xformGeo(jointShapeGeo([[-hT,-hH],[hT,-hH],[hT,hH],[-hT,hH]], holesMH), [1,0,0],[0,0,1],[0,-1,0], 0,-hL,0), mat));
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hT+W,-hH],[hT-W,-hH],[hT-W,hH],[-hT+W,hH]], holesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL,0), mat));
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hT+W,-hH],[hT-W,-hH],[hT-W,hH],[-hT+W,hH]], c.data.rib? holesM.filter(function(h){ return Math.abs(h.y) + r > c.data.rib.len/2 + 1e-9; }) : holesM, c.data.rib? [[-c.data.rib.w/2, -c.data.rib.len/2, c.data.rib.w/2, c.data.rib.len/2]] : null)), [1,0,0],[0,0,1],[0,-1,0], 0,hL,0), mat));
+if(c.data.rib){
+var rb2=c.data.rib;
+var ribHolesM = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb2.len/2 + 1e-9; }).map(function(z){ return {x:0, y:z, r:r}; });
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb2.w/2,rb2.len/2]], ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
+g.add(quadMesh(rb2.w/2,hL,-rb2.len/2, rb2.w/2,hL+rb2.h,-rb2.len/2, rb2.w/2,hL+rb2.h,rb2.len/2, rb2.w/2,hL,rb2.len/2));
+g.add(quadMesh(-rb2.w/2,hL,rb2.len/2, -rb2.w/2,hL+rb2.h,rb2.len/2, -rb2.w/2,hL+rb2.h,-rb2.len/2, -rb2.w/2,hL,-rb2.len/2));
+g.add(quadMesh(-rb2.w/2,hL,rb2.len/2, rb2.w/2,hL,rb2.len/2, rb2.w/2,hL+rb2.h,rb2.len/2, -rb2.w/2,hL+rb2.h,rb2.len/2));
+g.add(quadMesh(rb2.w/2,hL,-rb2.len/2, -rb2.w/2,hL,-rb2.len/2, -rb2.w/2,hL+rb2.h,-rb2.len/2, rb2.w/2,hL+rb2.h,-rb2.len/2));
+}
 g.add(quadMesh(-hT,hL-B,-hH, -hT,-hL,-hH, -hT,-hL,hH, -hT,hL-B,hH));
 g.add(quadMesh(hT,-hL,-hH, hT,hL-B,-hH, hT,hL-B,hH, hT,-hL,hH));
 g.add(quadMesh(-hT+W,hL,-hH, -hT+W,hL-B,-hH, -hT+W,hL-B,hH, -hT+W,hL,hH));
@@ -1056,14 +1122,14 @@ g.add(quadMesh(hT,hL-B,-hH, hT-W,hL-B,-hH, hT-W,hL-B,hH, hT,hL-B,hH));
 c.data.holeZs.forEach(function(z){
 if(c.data.sara){
 var sd2 = c.data.saraD, sr2 = c.data.saraDia/2;
-var cylG2 = coneWallMesh(0, z, r, r, hL, -hL+sd2, false).geometry;
+var cylG2 = coneWallMesh(0, z, r, r, hL+((c.data.rib && Math.abs(z) + r <= c.data.rib.len/2 + 1e-9)? c.data.rib.h : 0), -hL+sd2, false).geometry;
 xformGeo(cylG2, [-1,0,0],[0,0,1],[0,1,0], 0,0,0);
 g.add(new THREE.Mesh(cylG2, mat));
 var coneG2 = coneWallMesh(0, z, r, sr2, -hL+sd2, -hL, false).geometry;
 xformGeo(coneG2, [-1,0,0],[0,0,1],[0,1,0], 0,0,0);
 g.add(new THREE.Mesh(coneG2, mat));
 } else {
-var cg2 = coneWallMesh(0, z, r, r, hL, -hL, false).geometry;
+var cg2 = coneWallMesh(0, z, r, r, hL+((c.data.rib && Math.abs(z) + r <= c.data.rib.len/2 + 1e-9)? c.data.rib.h : 0), -hL, false).geometry;
 xformGeo(cg2, [-1,0,0],[0,0,1],[0,1,0], 0,0,0);
 g.add(new THREE.Mesh(cg2, mat));
 }
