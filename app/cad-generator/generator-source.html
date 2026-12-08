@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v14 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v15 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -267,8 +267,8 @@ note:'板＋穴の基本形。下のSTEP 2で寸法と穴を決めて、STEP 3�
 fields:[
 F('width','幅 W','mm',40,300,1,120,'プレート外形'),
 F('depth','奥行 D','mm',30,300,1,80,'プレート外形'),
-F('thickness','厚さ t','mm',2,20,0.5,6,'プレート外形'),
-F('holeDia','穴径 φ（下穴）','mm',3,20,0.1,6.6,'穴仕様','M6ボルトのバカ穴なら φ6.6 が標準クリアランス（中）。皿穴では下穴径になる（M6皿ボルトなら φ6.5）。'),
+F('thickness','板厚 t','mm',2,20,0.5,6,'プレート外形'),
+F('holeDia','穴径 φ','mm',3,20,0.1,6.6,'穴仕様','M6ボルトのバカ穴なら φ6.6 が標準クリアランス（中）。皿穴では下穴径になる（M6皿ボルトなら φ6.5）。'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
 F('cols','穴の列数（横）','個',1,10,1,4,'穴仕様'),
 F('rows','穴の行数（縦）','個',1,8,1,2,'穴仕様'),
@@ -291,7 +291,7 @@ F('width','幅 W','mm',30,200,1,80,'外形'),
 F('legV','縦面の長さ','mm',30,150,1,60,'外形','角から縦面の先端まで'),
 F('legH','下面の長さ','mm',30,150,1,60,'外形','角から下面の先端まで'),
 F('thickness','板厚 t','mm',2,12,0.5,4,'外形'),
-F('holeDia','穴径 φ（下穴）','mm',3,14,0.1,6.6,'穴仕様'),
+F('holeDia','穴径 φ','mm',3,14,0.1,6.6,'穴仕様'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
 SEL('holeSide','穴の配置',['両面','縦面のみ','下面のみ','穴なし'],'両面','穴仕様','穴を開ける面の選び方。壁側は穴なし・下側だけ穴、のような形が作れる'),
 F('holesPerLeg','1面あたりの穴数','個',1,4,1,2,'穴仕様','幅方向に並ぶ穴の数'),
@@ -309,7 +309,7 @@ presets:[
 box:{ name:'箱・ケース', slug:'case_box',
 note:'底板＋4枚の壁＋任意の被せ蓋。内寸は「外形 − 壁厚×2」で決まる。底の穴は配線逃げや固定用。蓋は一体ではなく別パーツとして生成される。',
 fields:[
-F('width','幅 W（外形）','mm',40,300,1,120,'外形'),
+F('width','幅 W','mm',40,300,1,120,'外形'),
 F('depth','奥行 D（外形）','mm',40,200,1,90,'外形'),
 F('height','高さ H（外形）','mm',20,150,1,50,'外形'),
 F('wall','壁・底の厚さ t','mm',1.5,8,0.5,3,'外形'),
@@ -345,9 +345,9 @@ F('depth','奥行 D','mm',200,600,5,300,'板'),
 F('thickness','板厚 t','mm',6,25,0.5,12,'板'),
 F('ribHeight','リブ高さ','mm',0,60,1,25,'補強リブ','0でリブなし'),
 F('ribCount','リブ本数','本',0,4,1,2,'補強リブ','奥行方向に等間隔で入る'),
-F('holeDia','取付穴径 φ（下穴）','mm',0,12,0.1,6.6,'取付穴','0で穴なし。四隅に1個ずつ'),
-SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','取付穴'),
-F('holeMargin','穴マージン','mm',15,80,1,30,'取付穴','端から穴中心まで')
+F('holeDia','穴径 φ','mm',0,12,0.1,6.6,'穴仕様','0で穴なし。四隅に1個ずつ'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
+F('holeMargin','穴マージン','mm',15,80,1,30,'穴仕様','端から穴中心まで')
 ],
 presets:[
 {id:'shelf450',label:'棚板 450×300',params:{width:450,depth:300,thickness:12,ribHeight:25,ribCount:2,holeDia:6.6,holeMargin:30}},
@@ -360,11 +360,11 @@ note:'円板＋中心穴＋円周上のボルト穴。ボルトサークル径�
 fields:[
 F('outerDia','外径 φ','mm',30,200,1,80,'外形'),
 F('centerDia','中心穴 φ','mm',0,80,0.5,25,'外形','0で中心穴なし'),
-F('thickness','厚さ t','mm',3,20,0.5,8,'外形'),
-F('boltCount','ボルト穴数','個',3,12,1,4,'ボルト穴'),
-F('boltCircle','ボルトサークル径 PCD','mm',20,180,1,60,'ボルト穴'),
-F('boltDia','ボルト穴径 φ（下穴）','mm',3,14,0.1,6.6,'ボルト穴'),
-SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','ボルト穴')
+F('thickness','板厚 t','mm',3,20,0.5,8,'外形'),
+F('boltCount','ボルト穴数','個',3,12,1,4,'穴仕様'),
+F('boltCircle','ボルトサークル径 PCD','mm',20,180,1,60,'穴仕様'),
+F('boltDia','ボルト穴径 φ','mm',3,14,0.1,6.6,'穴仕様'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様')
 ],
 presets:[
 {id:'m6x4',label:'M6×4 標準',params:{outerDia:80,centerDia:25,thickness:8,boltCount:4,boltCircle:60,boltDia:6.6}},
@@ -381,10 +381,10 @@ F('thick','全厚 T','mm',12.5,60,0.5,30,'外形','段差タイプは「ボー�
 F('height','幅 W（ボードの縁に沿う）','mm',15,300,0.5,70,'外形','旧「高さ」。ボードの縁に沿う方向の長さで、長くするほど縁を多く受けられる。ボルト穴もこの方向に並ぶ。'),
 F('boardW','ボード受け幅','mm',9,25,0.5,12.5,'ボードまわり','石膏ボード12.5mmが入る・接する部分。標準は12.5mmでピッタリにし、押さえを効かせる。公差で厚い個体（最大13.0mm程度）に合わせたい時だけ13.0〜13.5に広げる。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
 F('lip','リップ（押さえの出っ張り）','mm',2,20,0.5,7,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。'),
-F('holeDia','ボルト穴径 φ','mm',3,12,0.02,6.1,'ボルト穴','3Dプリント版の量産値は φ6.10（実測ベース。フィラメントを変えたら要再確認）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
-SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','ボルト穴'),
-F('holeCount','ボルト穴の数','個',1,6,1,2,'ボルト穴','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
-F('holeMargin','穴の端マージン','mm',5,80,1,15,'ボルト穴','幅の端から最初の穴中心まで'),
+F('holeDia','穴径 φ','mm',3,12,0.02,6.1,'穴仕様','3Dプリント版の量産値は φ6.10（実測ベース。フィラメントを変えたら要再確認）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
+SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
+F('holeCount','ボルト穴の数','個',1,6,1,2,'穴仕様','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
+F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端から最初の穴中心まで'),
 F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
 F('ribW','出っ張り幅','mm',3,20,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
 F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ')
@@ -1150,14 +1150,14 @@ function renderControls(){
 var base = BASES[currentBase], p = store[currentBase];
 var presetsEl = $('presets');
 presetsEl.innerHTML = '';
-base.presets.forEach(function(pr){
+base.presets.forEach(function(pr, pidx){
 var b = document.createElement('button');
 b.className = 'preset'; b.textContent = pr.label;
 b.addEventListener('click', function(){
+base.fields.forEach(function(f){ store[currentBase][f.key] = f.def; });
 Object.keys(pr.params).forEach(function(k){ store[currentBase][k] = pr.params[k];});
 renderControls(); rebuild(); fitCamera();
-Array.prototype.forEach.call(presetsEl.children, function(x){ x.classList.remove('active');});
-b.classList.add('active');
+if(presetsEl.children[pidx]) presetsEl.children[pidx].classList.add('active');
 });
 presetsEl.appendChild(b);
 });
@@ -1223,7 +1223,17 @@ function clearPresetActive(){
 Array.prototype.forEach.call($('presets').children, function(x){ x.classList.remove('active');});
 }
 
+var SHARED_KEYS = ['holeDia','holeType','holeSide'];
 function selectBase(key, skipControls){
+if(key !== currentBase && store[currentBase]){
+var carry = {};
+SHARED_KEYS.forEach(function(k){ if(store[currentBase][k] !== undefined) carry[k] = store[currentBase][k]; });
+BASES[key].fields.forEach(function(f){
+if(carry[f.key] === undefined) return;
+if(f.type === 'select'){ if(f.options.indexOf(carry[f.key]) >= 0) store[key][f.key] = carry[f.key]; }
+else store[key][f.key] = Math.min(f.max, Math.max(f.min, carry[f.key]));
+});
+}
 currentBase = key;
 document.querySelectorAll('.base').forEach(function(b){
 b.classList.toggle('sel', b.getAttribute('data-base') === key);
