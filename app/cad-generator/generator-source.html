@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v12 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v13 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -293,6 +293,7 @@ F('legH','下面の長さ','mm',30,150,1,60,'外形','角から下面の先端�
 F('thickness','板厚 t','mm',2,12,0.5,4,'外形'),
 F('holeDia','穴径 φ（下穴）','mm',3,14,0.1,6.6,'穴仕様'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
+SEL('holeSide','穴の配置',['両面','縦面のみ','下面のみ','穴なし'],'両面','穴仕様','穴を開ける面の選び方。壁側は穴なし・下側だけ穴、のような形が作れる'),
 F('holesPerLeg','1面あたりの穴数','個',1,4,1,2,'穴仕様','幅方向に並ぶ穴の数'),
 F('marginW','幅方向マージン','mm',8,60,1,16,'穴仕様','端から最初の穴中心まで'),
 F('pitchW','幅方向ピッチ','mm',15,60,1,30,'穴仕様'),
@@ -300,6 +301,7 @@ F('holePos','穴位置（先端から）','mm',10,60,1,20,'穴仕様','各面の
 ],
 presets:[
 {id:'frame',label:'フレーム連結 M6',params:{width:80,legV:60,legH:60,thickness:4,holeDia:6.6,holesPerLeg:2,marginW:16,pitchW:30,holePos:20}},
+{id:'support',label:'支持用（下面のみ・壁穴なし）',params:{width:80,legV:60,legH:60,thickness:4,holeDia:6.6,holeType:'皿穴（90°）',holeSide:'下面のみ',holesPerLeg:1,marginW:16,pitchW:30,holePos:20}},
 {id:'wall',label:'壁付け小型',params:{width:50,legV:40,legH:40,thickness:3,holeDia:5.5,holesPerLeg:1,marginW:25,pitchW:30,holePos:15}},
 {id:'top',label:'天板受け',params:{width:120,legV:50,legH:70,thickness:5,holeDia:8.5,holesPerLeg:3,marginW:20,pitchW:35,holePos:22}}
 ]},
@@ -465,10 +467,13 @@ lbracket:function(p){
   if(skipped>0) warnings.push(skipped+'個の穴が幅からはみ出すため除外した（両面共通）。');
   var okV = (p.holePos - rEff >= 2) && (p.holePos + rEff <= p.legV);
   var okH = (p.holePos - rEff >= 2) && (p.holePos + rEff <= p.legH);
-  if(!okV) warnings.push('縦面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か縦面の長さを見直して。');
-  if(!okH) warnings.push('下面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か下面の長さを見直して。');
-  if(p.holePos - rEff < p.thickness + 2) warnings.push('穴が角部に近すぎる。曲げ・締結の余裕として板厚＋2mm以上あけたい。');
+  if(!okV && p.holeSide!=='下面のみ' && p.holeSide!=='穴なし') warnings.push('縦面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か縦面の長さを見直して。');
+  if(!okH && p.holeSide!=='縦面のみ' && p.holeSide!=='穴なし') warnings.push('下面の穴位置が範囲外（先端から'+fmt(p.holePos)+'mm）。穴位置か下面の長さを見直して。');
+  if(p.holeSide!=='穴なし' && (okV||okH) && p.holePos - rEff < p.thickness + 2) warnings.push('穴が角部に近すぎる。曲げ・締結の余裕として板厚＋2mm以上あけたい。');
   var holesV = okV ? xs : [], holesH = okH ? xs : [];
+  if(p.holeSide==='縦面のみ') holesH = [];
+  if(p.holeSide==='下面のみ') holesV = [];
+  if(p.holeSide==='穴なし'){ holesV = []; holesH = []; }
   var n = holesV.length + holesH.length;
   var holeVol = sara? frustumVol(rEff, r, p.thickness) : Math.PI*r*r*p.thickness;
   var vol = p.width*p.legV*p.thickness + p.width*p.legH*p.thickness - p.width*p.thickness*p.thickness - n*holeVol;
@@ -478,7 +483,7 @@ lbracket:function(p){
   return { dims:'W'+fmt(p.width)+' × 縦'+fmt(p.legV)+' × 下'+fmt(p.legH)+' × t'+fmt(p.thickness), fileDims:fmt(p.width)+'x'+fmt(p.legV)+'x'+fmt(p.legH)+'x'+fmt(p.thickness)+(sara?'_sara':''),
     tag:'幅'+fmt(p.width)+' / 縦'+fmt(p.legV)+' / 下'+fmt(p.legH)+' / t'+fmt(p.thickness)+' mm'+(sara?' / 皿穴 φ'+fmt(saraDia):''),
     holes:n, volume:vol, warnings:warnings, holeInfo:info,
-    spec:['幅: '+fmt(p.width)+' mm / 縦面: '+fmt(p.legV)+' mm / 下面: '+fmt(p.legH)+' mm / 板厚: '+fmt(p.thickness)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（各面の外側）':'ストレート穴'),'穴: φ'+fmt(p.holeDia)+' × '+n+'個（縦面'+holesV.length+' / 下面'+holesH.length+'）','穴位置: 各面の先端から '+fmt(p.holePos)+' mm / 幅方向ピッチ '+fmt(p.pitchW)+' mm'],
+    spec:['幅: '+fmt(p.width)+' mm / 縦面: '+fmt(p.legV)+' mm / 下面: '+fmt(p.legH)+' mm / 板厚: '+fmt(p.thickness)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（各面の外側）':'ストレート穴'),'穴: φ'+fmt(p.holeDia)+' × '+n+'個（縦面'+holesV.length+' / 下面'+holesH.length+'） / 配置: '+(p.holeSide||'両面'),'穴位置: 各面の先端から '+fmt(p.holePos)+' mm / 幅方向ピッチ '+fmt(p.pitchW)+' mm'],
     data:{holesV:holesV, holesH:holesH, sara:sara, saraDia:saraDia} };
 },
 
