@@ -1,106 +1,106 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BoothConfigurator from "../components/BoothConfigurator";
+import SupportButton from "../components/SupportButton";
+import BuyButton from "../components/BuyButton";
 
 export const metadata: Metadata = {
-  title: "製品：防音ブース",
-  description:
-    "重低音の映画・音楽を家で思い切り楽しむために作る、組み立て式のTERASKA防音ブース（試作中）。",
+  title: "製品：TERASKA BASE / MUTE",
+  description: "TERASKAアルミフレームシステム。おすすめはBASE 2（2畳）299,000円。BASE 1（1畳）199,000円、BASE 0.5、防音ボックスMUTE、カスタムも選べます。",
 };
-
+const IMG_NOTE = "※画像は完成イメージです";
+const MUTE = ["S Low","S ST","S High","M Low","M ST","M High","L Low","L ST","L High"];
 export default function BoothPage() {
   return (
-    <div className="container">
-      <h1 className="page-title">製品：防音ブース</h1>
-      <p className="page-lead">
-        重低音のために作る、組み立て式の防音ブースです。アルミフレームとパネルで組み立てる1〜2畳規模の空間で、現在試作中です。
-      </p>
+    <div className="container container-wide">
+      <div className="booth-hero">
+        <p className="booth-hero-eyebrow">TERASKAアルミフレームシステム <span className="pop-badge light">試作中</span></p>
+        <h1>重低音特化の防音ブース</h1>
+        <p className="booth-hero-lead">サブウーファーを切らなくていい、組み立て式の防音ブース。石膏ボードはTERASKAでカットして発送するので、届いたら組むだけ。サイズ展開は主に広さとラッチの違いで、基本はBASE 2がおすすめです。</p>
+        <p className="booth-hero-price">TERASKA BASE 2 <strong>299,000円</strong><small>（税込）</small></p>
+        <p className="booth-hero-actions"><BuyButton>購入・相談する</BuyButton>{" "}<a href="#lineup" className="cta cta-ghost">製品ラインアップを見る</a></p>
+      </div>
+      <figure className="hero-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-2jo.webp" alt="TERASKA BASE 2の製品イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
 
-      <figure className="figure-img">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/booth-room.webp"
-          alt="部屋の片隅に置かれた防音ブースのイメージ"
-        />
-        <figcaption>
-          部屋に置いたブースのイメージ（AI生成イメージです。実物の写真ではありません）
-        </figcaption>
-      </figure>
+      <section className="block" id="lineup">
+        <h2>製品ラインアップ</h2>
+        <p>TERASKAアルミフレームシステムの製品です。迷ったらBASE 2。BASE 1・BASE 0.5は広さとラッチが変わるサイズ展開で、防音ボックスMUTEとカスタムも用意しています。</p>
+        <div className="card product-card featured">
+          <figure className="product-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-2jo.webp" alt="TERASKA BASE 2の製品イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
+          <div className="product-body">
+            <h3>TERASKA BASE 2 <span className="pop-badge">おすすめ</span> <span className="badge">試作中</span></h3>
+            <p className="opt-sub">2畳モデル／1800 × 1800mm・標準ラッチ</p>
+            <p>定番の本命モデル。<strong>これを買うだけで、最初から完璧に使える</strong>防音室です。ソファと画面を置いて、重低音の映画や音楽を体で感じるための広さです。</p>
+            <p className="product-price">299,000円<small>（税込）</small></p>
+            <p><BuyButton>購入・相談する</BuyButton></p>
+          </div>
+        </div>
+        <div className="card-grid product-grid">
+          <div className="card product-card">
+            <figure className="product-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-1jo.webp" alt="TERASKA BASE 1の製品イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
+            <h3>TERASKA BASE 1 <span className="badge">作成中</span></h3>
+            <p className="opt-sub">1畳モデル／900 × 1800mm・標準ラッチ</p>
+            <p>一人で集中するスペースに。BASE 2との違いは主に広さです。</p>
+            <p className="product-price">199,000円<small>（税込）</small></p>
+            <p><SupportButton product="base-1" /></p>
+          </div>
+          <div className="card product-card">
+            <figure className="product-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-1jo.webp" alt="TERASKA BASE 0.5の製品イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
+            <h3>TERASKA BASE 0.5 <span className="badge">作成中</span></h3>
+            <p className="opt-sub">0.5畳モデル・簡易ラッチ</p>
+            <p>一番小さいサイズ展開。簡易ラッチ仕様です。</p>
+            <p className="product-price">価格未定</p>
+            <p><SupportButton product="base-0.5" /></p>
+          </div>
+          <div className="card product-card">
+            <figure className="product-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-custom.webp" alt="カスタムの室内イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
+            <h3>カスタム</h3>
+            <p className="opt-sub">90cm × X／90cm × Y（X・Yは1以上）</p>
+            <p>防音ボックスから部屋まで、大きさと設備を選んで作れます。下のコンフィギュレーターで構成と仮価格を確認できます。</p>
+            <p><a href="#configurator" className="more">［コンフィギュレーターで試す →］</a></p>
+          </div>
+        </div>
+      </section>
 
-      <section className="block">
-        <h2>重低音を、諦めない</h2>
-        <p>
-          映画の爆発音も、音楽のベースも、作品の迫力は重低音が担っています。でも家では、周囲への遠慮から音量を絞り、サブウーファーを切ってしまうことが少なくありません。重低音は壁を抜けて伝わりやすく、床や壁を震わせる振動にもなるため、「うるさい」と感じさせやすい音でもあります。
-        </p>
-        <p>
-          TERASKAの防音ブースは、この重低音と正面から向き合うために作っています。狙いは、数値の大きさを競うことではなく、「家で、周囲を気にせず、作品をそのままの迫力で楽しめる」こと。そのために、軽い素材で囲うだけの作りではなく、質量のあるパネルとしっかりしたフレームで空間を作る道を選びました。
-        </p>
-        <figure className="figure-img">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/booth-cinema.webp"
-            alt="防音ブースの中で大画面の映画を観るイメージ"
-          />
-          <figcaption>
-            ブース内での映画体験のイメージ（AI生成イメージです。実物の写真ではありません）
-          </figcaption>
-        </figure>
+      <section className="block" id="mute">
+        <h2>防音ボックス MUTE</h2>
+        <p>うるさいものにポンっと被せる小型の防音ボックス。S／M／Lのサイズに、Low／ST／Highの仕様展開とカスタムを用意しています（作成中）。</p>
+        <div className="card-grid product-grid">
+          {MUTE.map((name) => (
+            <div className="card product-card" key={name}>
+              <h3>MUTE {name} <span className="badge">作成中</span></h3>
+              <p className="product-price">価格未定</p>
+              <p><SupportButton product={`mute-${name.toLowerCase().replace(" ", "-")}`} /></p>
+            </div>
+          ))}
+          <div className="card product-card">
+            <h3>MUTE カスタム <span className="badge">作成中</span></h3>
+            <p>大きさを選んで作るカスタム仕様です。</p>
+            <p><SupportButton product="mute-custom" /></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="block" id="configurator">
+        <h2>カスタム：コンフィギュレーター（試作）</h2>
+        <p>90cm × X、90cm × Yで部屋の大きさを決めると、フレームとパネル数が自動で決まります。吸気・排気、電源タップ、コンセント式ライト、ドア、ラッチ、フレーム色、取手、吸音材、工具を選べます。価格は仮計算で、決済には繋がっていません。</p>
+        <BoothConfigurator />
       </section>
 
       <section className="block">
         <h2>特徴</h2>
         <ul>
-          <li>
-            <strong>質量パネルをしっかり置く</strong>
-            ：重低音に向き合うには、壁そのものの質量が欠かせません。低音対策のパネルだけでなく、質量のあるパネルをフレームに固定して置く空間にしていきます
-          </li>
-          <li>
-            <strong>組み立て・搬入がしやすい</strong>
-            ：フレームとパネルに分かれるので、部屋への搬入や組み立てがしやすい設計です
-          </li>
-          <li>
-            <strong>1〜2畳の広さ</strong>
-            ：夜のゲームや通話、映画・音楽鑑賞など、家で周囲への音を気にして控えている楽しみを取り戻すための空間です
-          </li>
-          <li>
-            <strong>壁を替えて育てられる</strong>
-            ：壁を一枚ずつ交換し、机や機器を追加しながら、使い手が育てられる空間を目指しています
-          </li>
+          <li><strong>ボードはカット済みで届く</strong>：石膏ボードはTERASKAでカットして発送します</li>
+          <li><strong>欲しい大きさに組める</strong>：部屋と使い方に合わせて空間を作る考え方です</li>
+          <li><strong>床から振動を伝えない</strong>：防振シートの上にブース全体を浮かせる構造です</li>
+          <li><strong>分解して、引っ越し先でも使える</strong>：フレームとパネルに分解して組み直せます</li>
         </ul>
-        <p>
-          映画・音楽が中心の設計ですが、用途はそれだけに限りません。ゲームや通話、歌、楽器の練習など、音を出す楽しみ全般に使える空間を目指しています。
-        </p>
+        <p>詳しい話は研究ノートにまとめています。<Link href="/research" className="more">［研究ノートを読む →］</Link></p>
       </section>
-
       <section className="block">
-        <h2>仕組み</h2>
-        <p>
-          アルミフレームにパネルを固定する方式です。フレームの外側からパネルを押さえる自作のジョイント材で、パネルを面で挟み込んで固定します。
-        </p>
-        <p>
-          パネルをフレームとジョイントの面で挟むことで、パネル自体も構造の一部として働く設計です。布やパネルを吊る・貼るだけの簡易ブースとは、空間の作り方が根本から異なります。
-        </p>
-        <div className="photo-placeholder">
-          写真は後で入ります（フレームとジョイントの仕組みの写真を予定）
-        </div>
-      </section>
-
-      <section className="block">
-        <h2>仕様</h2>
-        <div className="note">
-          サイズ・重量・価格などの数値スペックは現在準備中です。決まり次第、ここに掲載します。
-        </div>
-      </section>
-
-      <section className="block">
-        <h2>体験のご案内</h2>
-        <p>
-          2026年12月、福井駅前ハピリンで試作展示を予定しています。ドアの開閉で聞こえ方がどう変わるかなど、実際に体験できる展示にする予定です。
-        </p>
-        <p>
-          ご相談は
-          <Link href="/contact">問い合わせページ</Link>
-          からどうぞ。
-        </p>
+        <h2>Q&A・お問い合わせ</h2>
+        <p>購入・見積もりの相談はメール（teraska.fukui@gmail.com）でお気軽にどうぞ。</p>
+        <p><Link href="/contact" className="cta">Q&Aページへ</Link></p>
       </section>
     </div>
   );

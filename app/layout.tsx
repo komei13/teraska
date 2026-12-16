@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import EstimateBadge from "./components/EstimateBadge";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,23 +9,39 @@ export const metadata: Metadata = {
     template: "%s | TERASKA",
   },
   description:
-    "重低音の映画・音楽を家で思い切り楽しむための組み立て式防音ブースと、使う人が育てられるフレームシステムをつくるTERASKAの公式サイト。",
+    "AIと協力して未来を切り開くものづくりの会社、TERASKAの公式サイト。最初のプロダクトは、重低音の映画・音楽を家で思い切り楽しむための組み立て式防音ブースです。",
 };
 
 const NAV_ITEMS = [
   { href: "/", label: "トップ" },
   { href: "/booth", label: "防音ブース" },
-  { href: "/system", label: "システム" },
-  { href: "/philosophy", label: "理念・設計" },
-  { href: "/about", label: "創業者について" },
+  { href: "/about", label: "TERASKAについて" },
   { href: "/news", label: "お知らせ" },
-  { href: "/contact", label: "問い合わせ" },
+  { href: "/contact", label: "Q&A" },
 ];
 
-const FOOTER_ITEMS = [
-  ...NAV_ITEMS,
-  { href: "/cad-generator", label: "CADジェネレーター" },
-  { href: "/research", label: "研究ノート" },
+// フッターは「製品」「サービス」「TERASKA」の3グループに分けて、
+// 防音ブース（製品）とCADジェネレーター（別サービス）の区別がつく並びにする
+const FOOTER_GROUPS = [
+  {
+    title: "製品",
+    items: [{ href: "/booth", label: "防音ブース" }],
+  },
+  {
+    title: "サービス",
+    items: [{ href: "/cad-generator", label: "CADジェネレーター" }],
+  },
+  {
+    title: "TERASKA",
+    items: [
+      { href: "/about", label: "TERASKAについて" },
+      { href: "/news", label: "お知らせ" },
+      { href: "/research", label: "研究ノート" },
+      { href: "/estimate", label: "見積もりリスト" },
+      { href: "/order", label: "注文照会" },
+      { href: "/contact", label: "Q&A" },
+    ],
+  },
 ];
 
 export default function RootLayout({
@@ -48,6 +65,12 @@ export default function RootLayout({
                     <Link href={item.href}>{item.label}</Link>
                   </li>
                 ))}
+                <EstimateBadge />
+                <li className="nav-service">
+                  <Link href="/cad-generator">
+                    <small>サービス</small>CADジェネレーター
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
@@ -56,15 +79,24 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="site-footer-inner">
             <span className="brand">TERASKA</span>
-            <nav aria-label="フッターナビゲーション">
-              <ul>
-                {FOOTER_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div className="footer-groups">
+              {FOOTER_GROUPS.map((group) => (
+                <nav
+                  key={group.title}
+                  className="footer-group"
+                  aria-label={`フッター：${group.title}`}
+                >
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item.href}>
+                        <Link href={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+            </div>
             <p className="copyright">© 2026 TERASKA</p>
           </div>
         </footer>
