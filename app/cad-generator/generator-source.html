@@ -116,7 +116,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <header class="top">
 <h1>作りたい形から選ぶと、<span>部品が出てくる。</span><br>CADジェネレーター試作</h1>
 <p>いきなり数値は入れない。まず「何を作りたいか」を用途と形で選ぶ（STEP 1）→ 寸法を決める（STEP 2）→ 3Dで見ながら詰めて、STLとSTEP用スクリプトで書き出す（STEP 3）。気に入った案は履歴に残して、何度でも戻って直せる。考えるのは人間、形にするのはジェネレーター、という分担の原型。穴はストレート／皿穴（90°）から選べて、皿径は板厚と90°の円錐から自動で決まる。プレートの寸法・穴ピッチは150mmまで指定できる。ジョイント材は本人の実データ（joint1／joint2）の断面そのままで、長さ・厚み・穴数を振って試せる。</p>
-<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 7種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v17 PROTOTYPE</span></div>
+<div class="badges"><span class="badge">FLOW: 選ぶ → 決める → 出す → 戻って直す</span><span class="badge">BASES: 8種すべて生成OK</span><span class="badge">EXPORT: STL / STEP（FreeCAD経由）</span><span class="badge">皿穴（90°）対応</span><span class="badge">ピッチ最大 150mm</span><span class="badge">UNIT: mm</span><span class="badge">v18 PROTOTYPE</span></div>
 </header>
 
 <!-- STEP 1: base picker -->
@@ -130,6 +130,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <button class="use" data-base="shelf">棚板・壁パネルを作りたい</button>
 <button class="use" data-base="flange">円盤で固定したい</button>
 <button class="use" data-base="joint">ボードを押さえるジョイント材が欲しい</button>
+<button class="use" data-base="lbox">四角い箱の角を切り取ったL型ジョイントが欲しい</button>
 </div>
 <div class="bases" id="bases">
 <button class="base sel" data-base="plate">
@@ -159,6 +160,10 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 <button class="base" data-base="joint">
 <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 8 H50 V40 H32 V26 H14 Z"/><circle cx="41" cy="24" r="3.2"/></svg>
 <b>ジョイント材</b><span class="desc">石膏ボードをフレームへ押さえるTERASKAの部材。段差／溝の2形、長さと厚みを変えて試せる</span><span class="st live">生成できる</span>
+</button>
+<button class="base" data-base="lbox">
+<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6 H34 V22 H50 V42 H14 Z"/><circle cx="24" cy="32" r="3.2"/><circle cx="42" cy="32" r="3.2"/></svg>
+<b>箱切り取りジョイント（L型断面）</b><span class="desc">真四角の箱から、角を四角く切り取った形。外形・切り取り寸法・切り取る角・ボルト穴φ6.1の有無と位置を決めるだけ</span><span class="st live">生成できる</span>
 </button>
 </div>
 <div class="base-note" id="baseNote"></div>
@@ -254,6 +259,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
 "use strict";
 function fmt(n){ var v=Math.round(n*10)/10; return (v%1===0)? String(Math.round(v)) : String(v); }
 function clamp(v,a,b){ return Math.min(b, Math.max(a,v)); }
+function fmtN(n){ var v=Math.round(n*1000)/1000; return String(v); }
 function $(id){ return document.getElementById(id); }
 
 /* ================= schemas ================= */
@@ -386,7 +392,7 @@ SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレ�
 F('holeCount','ボルト穴の数','個',1,6,1,2,'穴仕様','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
 F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端から最初の穴中心まで'),
 F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
-F('ribW','出っ張り幅','mm',3,20,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
+F('ribW','出っ張り幅','mm',3,60,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
 F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ')
 ],
 presets:[
@@ -396,6 +402,30 @@ presets:[
 {id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
 {id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:30,thick:30,height:120,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
+]}
+,
+lbox:{ name:'箱切り取りジョイント（L型断面）', slug:'lbox_joint',
+note:'真四角の箱（外形 幅×奥行×高さ）から、角を四角く切り取ったL型断面のジョイント材。切り取り幅・奥行と切り取る角（右上／左上／右下／左下）を選ぶと、残った2本の脚の厚みは「外形−切り取り」で決まる。ボルト穴は高さ方向に貫通し、標準はφ6.10（3Dプリント版の量産値）。穴の位置は左下の角を原点にX・Yで指定する。穴が切り取った部分や外形の外に出る組み合わせは自動で除外して知らせる（切り取る角を変えたら、穴位置も脚に合わせて直す）。',
+fields:[
+F('width','外形 幅 W','mm',2,500,0.5,30,'外形（箱）'),
+F('depth','外形 奥行 D','mm',2,500,0.5,30,'外形（箱）'),
+F('height','外形 高さ H','mm',2,500,0.5,30,'外形（箱）','穴はこの高さ方向に貫通する'),
+F('cutW','切り取り幅','mm',0,498,0.5,15,'切り取り（角の四角）','0で切り取りなし（ただの箱）。脚の厚みは 幅−切り取り幅'),
+F('cutD','切り取り奥行','mm',0,498,0.5,15,'切り取り（角の四角）','0で切り取りなし（ただの箱）。脚の厚みは 奥行−切り取り奥行'),
+SEL('corner','切り取る角',['右上','左上','右下','左下'],'右上','切り取り（角の四角）'),
+F('holeCount','ボルト穴の数','個',0,2,1,2,'ボルト穴','0で穴なし。2個なら両方の脚に1個ずつ、が基本'),
+F('holeDia','穴径 φ','mm',1,30,0.02,6.1,'ボルト穴','標準は φ6.10（3Dプリント版の量産値）'),
+F('holeAX','穴1 位置 X（左下原点）','mm',0,500,0.5,22.5,'ボルト穴'),
+F('holeAY','穴1 位置 Y（左下原点）','mm',0,500,0.5,7.5,'ボルト穴'),
+F('holeBX','穴2 位置 X（左下原点）','mm',0,500,0.5,7.5,'ボルト穴'),
+F('holeBY','穴2 位置 Y（左下原点）','mm',0,500,0.5,22.5,'ボルト穴')
+],
+presets:[
+{id:'lbox30',label:'標準 30×30×30・切り取り15×15・2穴',params:{width:30,depth:30,height:30,cutW:15,cutD:15,corner:'右上',holeCount:2,holeDia:6.1,holeAX:22.5,holeAY:7.5,holeBX:7.5,holeBY:22.5}},
+{id:'lbox45',label:'コーナー 45×45×30・脚15',params:{width:45,depth:45,height:30,cutW:30,cutD:30,corner:'右上',holeCount:2,holeDia:6.1,holeAX:37.5,holeAY:7.5,holeBX:7.5,holeBY:37.5}},
+{id:'lbox125',label:'脚12.5（ボード厚）45×45×30',params:{width:45,depth:45,height:30,cutW:32.5,cutD:32.5,corner:'右上',holeCount:2,holeDia:6.1,holeAX:38.75,holeAY:6.25,holeBX:6.25,holeBY:38.75}},
+{id:'lboxNoHole',label:'穴なし 30×30×30',params:{width:30,depth:30,height:30,cutW:15,cutD:15,corner:'右上',holeCount:0,holeDia:6.1,holeAX:22.5,holeAY:7.5,holeBX:7.5,holeBY:22.5}},
+{id:'lboxBox',label:'ただの箱（切り取り0）',params:{width:30,depth:30,height:30,cutW:0,cutD:0,corner:'右上',holeCount:1,holeDia:6.1,holeAX:15,holeAY:15,holeBX:7.5,holeBY:22.5}}
 ]}
 };
 
@@ -428,6 +458,26 @@ function ribYs(p){
   var spread=Math.max(0, p.depth-60);
   for(var i=0;i<p.ribCount;i++){ ys.push(p.ribCount===1 ? 0 : -spread/2 + spread*i/(p.ribCount-1)); }
   return ys;
+}
+
+
+/* L型断面（箱切り取り）: 左下原点の断面ポリゴンと切り取り矩形 */
+function lboxShape(p){
+  var W=p.width, D=p.depth;
+  var cutW=clamp(p.cutW,0,Math.max(0,W-1)), cutD=clamp(p.cutD,0,Math.max(0,D-1));
+  if(cutW<=0||cutD<=0){ cutW=0; cutD=0; }
+  var c=p.corner, pts, cut=null;
+  if(cutW===0){ pts=[[0,0],[W,0],[W,D],[0,D]]; }
+  else if(c==='左上'){ pts=[[0,0],[W,0],[W,D],[cutW,D],[cutW,D-cutD],[0,D-cutD]]; cut={x:0,y:D-cutD,w:cutW,d:cutD}; }
+  else if(c==='右下'){ pts=[[0,0],[W-cutW,0],[W-cutW,cutD],[W,cutD],[W,D],[0,D]]; cut={x:W-cutW,y:0,w:cutW,d:cutD}; }
+  else if(c==='左下'){ pts=[[cutW,0],[W,0],[W,D],[0,D],[0,cutD],[cutW,cutD]]; cut={x:0,y:0,w:cutW,d:cutD}; }
+  else { pts=[[0,0],[W,0],[W,D-cutD],[W-cutW,D-cutD],[W-cutW,D],[0,D]]; cut={x:W-cutW,y:D-cutD,w:cutW,d:cutD}; }
+  return {pts:pts, cut:cut, cutW:cutW, cutD:cutD};
+}
+function lboxHoleOK(p, sh, x, y, r){
+  if(x-r<0.5||y-r<0.5||x+r>p.width-0.5||y+r>p.depth-0.5) return false;
+  var c=sh.cut; if(!c) return true;
+  return !(x+r>c.x && x-r<c.x+c.w && y+r>c.y && y-r<c.y+c.d);
 }
 
 var CALC = {
@@ -659,6 +709,28 @@ joint:function(p){
     holeInfo:holesZ2.map(function(z,i){ return 'ボルト穴'+(i+1)+': 縁に沿う方向 端から '+fmt(z + p.height/2)+' mm / 全幅の中央（フレーム方向に貫通）'+(sara?' / 皿径 φ'+fmt(saraDia)+'（脚側の端面）':''); }),
     spec:['タイプ: 溝タイプ（joint2系）','外形: 長さ '+fmt(p.length)+' × 全幅 '+fmt(p.thick)+' × 幅 '+fmt(p.height)+' mm','内訳: ボード側ゾーン '+fmt(p.boardW)+' mm / 両側リップ '+fmt(lipEff)+' mm','穴形状: '+(sara?'皿穴（90°）/ 皿径 φ'+fmt(saraDia)+' mm（ボルト頭側＝脚側の端面、深さ '+fmt(saraD)+' mm）':'ストレート穴'),'ボルト穴: φ'+fmt(p.holeDia)+' × '+holesZ2.length+'個（縁に沿う方向に並び、フレーム方向に貫通）'].concat(ribM? ['リブ（回転止め）: フレーム側の面に出っ張り '+fmt(ribM.h)+'mm（幅 '+fmt(ribM.w)+'mm × 長さ '+fmt(ribM.len)+'mm、帯の中心）'] : []),
     data:{mizo:true, holeZs:holesZ2, lipEff:lipEff, sara:sara, saraDia:saraDia, saraD:saraD, rib:ribM} };
+},
+lbox:function(p){
+  var sh=lboxShape(p), r=p.holeDia/2, warnings=[];
+  if(sh.cutW<p.cutW||sh.cutD<p.cutD) warnings.push('切り取りが外形に達するため、脚が1mm残る所まで丸めた（切り取り '+fmt(sh.cutW)+'×'+fmt(sh.cutD)+'mm）。');
+  if((p.cutW>0)!==(p.cutD>0)) warnings.push('切り取りは幅・奥行の両方に数値を入れると効く（片方0だとただの箱）。');
+  var legW=p.width-sh.cutW, legD=p.depth-sh.cutD;
+  if(sh.cut && Math.min(legW,legD)<p.holeDia+3) warnings.push('脚の厚み（細い方 '+fmt(Math.min(legW,legD))+'mm）に対して穴 φ'+fmt(p.holeDia)+' が大きい。穴まわりの肉が薄い。');
+  var cand=[];
+  if(p.holeCount>=1) cand.push({x:p.holeAX,y:p.holeAY});
+  if(p.holeCount>=2) cand.push({x:p.holeBX,y:p.holeBY});
+  var pts=[], skipped=0;
+  cand.forEach(function(pt){ if(lboxHoleOK(p,sh,pt.x,pt.y,r)) pts.push(pt); else skipped++; });
+  if(skipped>0) warnings.push(skipped+'個の穴が切り取った部分・外形の外・端に近すぎるため除外した。穴位置（左下原点）を見直して。');
+  if(pts.length===2 && Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)<p.holeDia+3) warnings.push('2個の穴が近すぎる。');
+  var area=p.width*p.depth-sh.cutW*sh.cutD;
+  var vol=area*p.height-pts.length*Math.PI*r*r*p.height;
+  return { dims:fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.height), fileDims:fmt(p.width)+'x'+fmt(p.depth)+'x'+fmt(p.height)+'_cut'+fmt(sh.cutW)+'x'+fmt(sh.cutD),
+    tag:'箱 '+fmt(p.width)+'×'+fmt(p.depth)+'×'+fmt(p.height)+' / '+p.corner+'を '+fmt(sh.cutW)+'×'+fmt(sh.cutD)+' 切り取り / φ'+fmt(p.holeDia)+' × '+pts.length,
+    holes:pts.length, volume:vol, warnings:warnings,
+    holeInfo:pts.map(function(pt,i){ return 'ボルト穴'+(i+1)+': X '+fmt(pt.x)+' / Y '+fmt(pt.y)+'（左下原点、高さ方向に貫通）'; }),
+    spec:['外形（箱）: 幅 '+fmt(p.width)+' × 奥行 '+fmt(p.depth)+' × 高さ '+fmt(p.height)+' mm','切り取り: '+p.corner+'の角を 幅 '+fmt(sh.cutW)+' × 奥行 '+fmt(sh.cutD)+' mm（脚の厚み 幅方向 '+fmt(legW)+' mm / 奥行方向 '+fmt(legD)+' mm）','ボルト穴: φ'+fmt(p.holeDia)+' × '+pts.length+'個（高さ方向に貫通、位置は左下原点）'],
+    data:{pts:pts, shape:sh} };
 }
 };
 
@@ -773,6 +845,16 @@ joint:function(p,c,fname){
       if(c.data.sara) s += 'shape = shape.cut(Part.makeCone('+fmt(p.holeDia/2)+', '+fmt(c.data.saraDia/2 + 1)+', '+fmt(c.data.saraD + 1)+', App.Vector('+fmt(T/2)+', '+fmt(c.data.saraD)+', '+fmt(z + H/2)+'), App.Vector(0, -1, 0)))\n';
     });
   }
+  return s + fcFoot(fname);
+},
+lbox:function(p,c,fname){
+  var s = fcHead('box with corner cut (L profile)', fname);
+  var sh=c.data.shape;
+  s += 'shape = Part.makeBox('+fmtN(p.width)+', '+fmtN(p.depth)+', '+fmtN(p.height)+', App.Vector(0, 0, 0))\n';
+  if(sh.cut) s += 'shape = shape.cut(Part.makeBox('+fmtN(sh.cut.w)+', '+fmtN(sh.cut.d)+', '+fmtN(p.height+2)+', App.Vector('+fmtN(sh.cut.x)+', '+fmtN(sh.cut.y)+', -1)))  # corner cut\n';
+  c.data.pts.forEach(function(pt){
+    s += 'shape = shape.cut('+cylZ(fmtN(p.holeDia/2), fmtN(p.height+2), fmtN(pt.x), fmtN(pt.y), '-1')+')\n';
+  });
   return s + fcFoot(fname);
 }
 };
@@ -1141,6 +1223,24 @@ g.add(new THREE.Mesh(cg2, mat));
 }
 });
 rotLenToX(g);
+return g;
+},
+lbox:function(p, c){
+var g = new THREE.Group();
+var sh = c.data.shape;
+var s = new THREE.Shape();
+sh.pts.forEach(function(pt,i){
+var x=pt[0]-p.width/2, y=pt[1]-p.depth/2;
+if(i===0) s.moveTo(x,y); else s.lineTo(x,y);
+});
+s.closePath();
+c.data.pts.forEach(function(pt){
+var path = new THREE.Path();
+path.absarc(pt.x-p.width/2, pt.y-p.depth/2, p.holeDia/2, 0, Math.PI*2, true);
+s.holes.push(path);
+});
+var part = partFromGeo(extrude(s, p.height));
+part.position.z = -p.height/2; g.add(part);
 return g;
 }
 };
