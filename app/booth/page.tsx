@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   description: "TERASKAアルミフレームシステム。おすすめはBASE 2（2畳）299,000円。BASE 1（1畳）199,000円、BASE 0.5、防音ボックスMUTE、カスタムも選べます。",
 };
 const IMG_NOTE = "※画像は完成イメージです";
-const MUTE = ["S Low","S ST","S High","M Low","M ST","M High","L Low","L ST","L High"];
+const MUTE = [
+  { name: "標準", id: "standard", size: "450 × 450 × 450mm", note: "A1 mini級の小型機に被せる基本形です。フィラメントは外置き前提で、対応機種は実機確認後に掲載します。", price: "費用目安：作成中" },
+  { name: "ハイタイプ", id: "high", size: "450 × 450 × 900mm", note: "AMSを上置きする人向け。P1S・X2D＋AMS上置きにも対応する高さです。", price: "費用目安：作成中" },
+];
 export default function BoothPage() {
   return (
     <div className="container container-wide">
@@ -64,13 +67,15 @@ export default function BoothPage() {
 
       <section className="block" id="mute">
         <h2>防音ボックス MUTE</h2>
-        <p>うるさいものにポンっと被せる小型の防音ボックス。S／M／Lのサイズに、Low／ST／Highの仕様展開とカスタムを用意しています（作成中）。</p>
+        <p>うるさいものにポンっと被せる小型の防音ボックス。標準は450×450×450mm、ハイタイプは高さ900mmです。ドアと換気（吸気・排気）は選べる形にします（作成中）。</p>
         <div className="card-grid product-grid">
-          {MUTE.map((name) => (
-            <div className="card product-card" key={name}>
-              <h3>MUTE {name} <span className="badge">作成中</span></h3>
-              <p className="product-price">価格未定</p>
-              <p><SupportButton product={`mute-${name.toLowerCase().replace(" ", "-")}`} /></p>
+          {MUTE.map((item) => (
+            <div className="card product-card" key={item.name}>
+              <h3>MUTE {item.name} <span className="badge">作成中</span></h3>
+              <p className="opt-sub">{item.size}</p>
+              <p>{item.note}</p>
+              <p className="product-price">{item.price}</p>
+              <p><SupportButton product={`mute-${item.id}`} /></p>
             </div>
           ))}
           <div className="card product-card">
@@ -79,6 +84,7 @@ export default function BoothPage() {
             <p><SupportButton product="mute-custom" /></p>
           </div>
         </div>
+        <p>必要部材（予定）：アルミフレーム、石膏ボード、ドア、床、取手、吸音材、換気（吸気・排気）、ラッチ、ジョイント材。ドアと換気は用途に合わせて選べる形にし、費用目安は部材確定後に掲載します。</p>
       </section>
 
       <section className="block" id="configurator">
