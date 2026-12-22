@@ -104,6 +104,17 @@ export default function ResearchPage() {
               </Link>
             </p>
           </div>
+          <div className="card">
+            <h3>戸当たりは、シンプルな板でいい</h3>
+            <p>
+              ドアを受け止める戸当たりの形を、案を並べて検討しました。スナップ固定のトレードオフ、逃げの隙間を潰す構造の問題、爪のある部品の弱点と、リブ＋ボルト固定に落ち着いた理由です。
+            </p>
+            <p>
+              <Link href="/research/door-stop" className="more">
+                ［読む →］
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
     </div>
