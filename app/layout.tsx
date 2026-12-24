@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 };
 
 const NAV_ITEMS = [
-  { href: "/", label: "トップ" },
-  { href: "/booth", label: "防音ブース" },
+  { href: "/", label: "ホーム" },
+  { href: "/booth", label: "商品" },
+  { href: "/research", label: "研究" },
   { href: "/about", label: "TERASKAについて" },
-  { href: "/news", label: "お知らせ" },
   { href: "/contact", label: "Q&A" },
 ];
 

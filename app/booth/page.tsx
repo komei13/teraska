@@ -59,8 +59,8 @@ export default function BoothPage() {
             <figure className="product-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-custom.webp" alt="カスタムの室内イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
             <h3>カスタム</h3>
             <p className="opt-sub">90cm × X／90cm × Y（X・Yは1以上）</p>
-            <p>防音ボックスから部屋まで、大きさと設備を選んで作れます。下のコンフィギュレーターで構成と仮価格を確認できます。</p>
-            <p><a href="#configurator" className="more">［コンフィギュレーターで試す →］</a></p>
+            <p>防音ボックスから部屋まで、大きさと設備を選んで作れます。下のサイズを決めると構成と仮価格が分かります。</p>
+            <p><a href="#configurator" className="more">［自分でサイズを決めてみる →］</a></p>
           </div>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function BoothPage() {
       </section>
 
       <section className="block" id="configurator">
-        <h2>カスタム：コンフィギュレーター（試作）</h2>
+        <h2>自分でサイズを決めてみる（試作）</h2>
         <p>90cm × X、90cm × Yで部屋の大きさを決めると、フレームとパネル数が自動で決まります。吸気・排気、電源タップ、コンセント式ライト、ドア、ラッチ、フレーム色、取手、吸音材、工具を選べます。価格は仮計算で、決済には繋がっていません。</p>
         <BoothConfigurator />
       </section>

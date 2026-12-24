@@ -73,7 +73,7 @@ export default function Home() {
               299,000円<small>（税込）</small>
             </p>
             <p>
-              <BuyButton>購入する</BuyButton>{" "}
+              <BuyButton>カートに追加して購入する</BuyButton>{" "}
               <AddToEstimateButton item={EST_2JO} />{" "}
               <Link href="/booth" className="more">
                 ［詳しく見る →］
@@ -155,11 +155,11 @@ export default function Home() {
               <span className="pop-badge">900mm単位で選べる</span>
             </h3>
             <p>
-              標準モデルのままでは置く場所に合わない、という方のためのカスタムです。幅・奥行を大判パネル1枚（900mm）単位で選び、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。製品ページのコンフィギュレーターで、図と構成をその場で確認できます。
+              標準モデルのままでは置く場所に合わない、という方のためのカスタムです。幅・奥行を大判パネル1枚（900mm）単位で選び、換気扇・照明・長板・机などのオプションを足せます。被せるカバー型の防音ボックスも、大きさを選んで作れます。商品ページで、図と構成をその場で確認できます。
             </p>
             <p>
               <Link href="/booth#configurator" className="cta">
-                コンフィギュレーターで試す
+                自分でサイズを決めてみる
               </Link>
             </p>
           </div>
@@ -244,6 +244,14 @@ export default function Home() {
             ［Q&A・メールで相談する →］
           </Link>
         </p>
+      </section>
+
+      <section className="block">
+        <h2>工場と、日々の様子</h2>
+        <p>福井の工場で試作しています。作っている様子はInstagramで出しています。</p>
+        <p><a href="https://www.instagram.com/teraska.fukui" className="cta">Instagramを見る</a>{" "}
+        <Link href="/research" className="cta">研究を見る</Link>{" "}
+        <Link href="/booth" className="cta">商品を見る</Link></p>
       </section>
 
       <section className="block sec sec-blue">
