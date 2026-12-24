@@ -124,7 +124,7 @@ export default function Home() {
               防音ボックス <span className="badge">開発中</span>
             </h3>
             <p>
-              うるさいものにポンっと被せる、小型の防音カバー。標準サイズは60×60×60cm（仮）。音の出る機器や装置だけを覆って、まわりへの音漏れを抑えます。
+              うるさいものにポンっと被せる、小型の防音カバー。標準は450×450×450mm、ハイタイプは450×450×900mm。音の出る機器や装置だけを覆って、まわりへの音漏れを抑えます。
             </p>
             <p className="product-price">
               見積もり<small>（詳細はお問い合わせ）</small>
@@ -249,11 +249,8 @@ export default function Home() {
       <section className="block sec sec-blue">
         <h2>お知らせ</h2>
         <div className="news-item">
-          <time dateTime="2026-12-24">2026年12月24日（木）・25日（金）</time>
-          <h3>福井駅前ハピリンで試作展示を予定しています</h3>
-          <p>
-            防音ブースの試作に入って、重低音の映画を実際に体験できる展示を予定しています。会場は現在申込手続き中です。詳細は決まり次第お知らせします。
-          </p>
+          <h3>試作を進めています</h3>
+          <p>BASE 2の試作と、ジョイント材の検討を進めています。展示の予定が決まりましたら、ここでお知らせします。</p>
         </div>
         <p>
           <Link href="/news" className="more">
