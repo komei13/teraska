@@ -50,39 +50,6 @@ export default function ResearchPage() {
             </p>
           </div>
           <div className="card">
-            <h3>押さえる力は、計算で確かめる</h3>
-            <p>
-              石膏ボードをフレームに押し付けるジョイント材。その押さえは何ミリ厚ければ足りるのか。ボルトの締付力と曲げ応力から計算し、押さえ幅11mm・厚み5mm・長さ60mmを決めるまでの記録です。
-            </p>
-            <p>
-              <Link href="/research/joint-press" className="more">
-                ［読む →］
-              </Link>
-            </p>
-          </div>
-          <div className="card">
-            <h3>ジョイント材は、締めて壊れないか</h3>
-            <p>
-              実際に使うジョイント材の実寸を測り、締め付けで破断しないか、使い続けているうちに緩んだりしないかを計算で確かめた記録です。押さえる部分の厚み17.5mmが要るのか、PETGとアルミでどう結論が分かれるのかを検討しました。
-            </p>
-            <p>
-              <Link href="/research/joint-strength" className="more">
-                ［読む →］
-              </Link>
-            </p>
-          </div>
-          <div className="card">
-            <h3>ボードを「押さえる」設計 ― 荷重と公差の考え方</h3>
-            <p>
-              石膏ボードをジョイント材で押さえる構造では、何が荷重を支配し、公差をどう読むのか。面圧ではなく転倒モーメントと口開きで見る荷重の考え方と、寸法配分の原則を整理しました。
-            </p>
-            <p>
-              <Link href="/research/joint-design" className="more">
-                ［読む →］
-              </Link>
-            </p>
-          </div>
-          <div className="card">
             <h3>石膏ボードの粉を止める ― 木工用ボンド水割りの試験</h3>
             <p>
               ボードの切り口からは、白い粉が落ち続けます。正攻法のシーラーは目的に対して過剰で高くつく。木工用ボンドを水で割って塗る方法を、塗る量と回数で区切った試験片で比べています。
