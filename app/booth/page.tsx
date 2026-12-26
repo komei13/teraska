@@ -19,9 +19,9 @@ export default function BoothPage() {
       <div className="booth-hero">
         <p className="booth-hero-eyebrow">TERASKAアルミフレームシステム <span className="pop-badge light">試作中</span></p>
         <h1>重低音特化の防音ブース</h1>
-        <p className="booth-hero-lead">サブウーファーを切らなくていい、組み立て式の防音ブース。石膏ボードはTERASKAでカットして発送するので、届いたら組むだけ。サイズ展開は主に広さとラッチの違いで、基本はBASE 2がおすすめです。</p>
+        <p className="booth-hero-lead">穴をあけずに、隙間なく止められます。引っ越しでも分解して何回も使えて、粉も出ません。組立は六角ボルトのみ。</p>
         <p className="booth-hero-price">TERASKA BASE 2 <strong>299,000円</strong><small>（税込）</small></p>
-        <p className="booth-hero-actions"><BuyButton>購入・相談する</BuyButton>{" "}<a href="#lineup" className="cta cta-ghost">製品ラインアップを見る</a></p>
+        <p className="booth-hero-actions"><BuyButton>カートに追加して購入する</BuyButton>{" "}<a href="#configurator" className="cta cta-ghost">自分でサイズを決めてみる</a></p>
       </div>
       <figure className="hero-photo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/booth-2jo.webp" alt="TERASKA BASE 2の製品イメージ" /><figcaption>{IMG_NOTE}</figcaption></figure>
 
@@ -94,7 +94,7 @@ export default function BoothPage() {
       </section>
 
       <section className="block">
-        <h2>特徴</h2>
+        <h2>特徴（外寸180×180×180cm／組立は六角ボルトのみ）</h2>
         <ul>
           <li><strong>ボードはカット済みで届く</strong>：石膏ボードはTERASKAでカットして発送します</li>
           <li><strong>欲しい大きさに組める</strong>：部屋と使い方に合わせて空間を作る考え方です</li>
