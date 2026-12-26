@@ -17,7 +17,7 @@ export default function BoothPage() {
   return (
     <div className="container container-wide">
       <div className="booth-hero">
-        <p className="booth-hero-eyebrow">TERASKAアルミフレームシステム <span className="pop-badge light">試作中</span></p>
+        <p className="booth-hero-eyebrow">TERASKAアルミフレームシステム <span className="pop-badge light">試作中・特許出願中</span></p>
         <h1>重低音特化の防音ブース</h1>
         <p className="booth-hero-lead">穴をあけずに、隙間なく止められます。引っ越しでも分解して何回も使えて、粉も出ません。組立は六角ボルトのみ。</p>
         <p className="booth-hero-price">TERASKA BASE 2 <strong>299,000円</strong><small>（税込）</small></p>

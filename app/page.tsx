@@ -48,7 +48,7 @@ export default function Home() {
       <section className="block sec sec-green">
         <h2>製品ラインアップ</h2>
         <p>
-          TERASKAアルミフレームシステムの製品です。標準モデルをそのまま買うのが基本で、迷ったらTERASKA BASE 2。置く場所や使い方に合わせて変えたい方は、カスタムも選べます。
+          迷ったらBASE 2。
         </p>
         <div className="card product-card featured">
           <figure className="product-photo">
@@ -67,7 +67,7 @@ export default function Home() {
               <span className="badge">試作中</span>
             </h3>
             <p>
-              定番の本命モデル（2畳）。<strong>これを買うだけで、最初から完璧に使える</strong>重低音特化の防音室です。フレーム・パネル・ジョイントなど必要なものが揃ったセットで、石膏ボードはカット済みで届くので、届いたら組むだけ。迷ったら、まずこれです。
+              2畳。穴なし・粉なし。特許出願中。
             </p>
             <p className="product-price">
               299,000円<small>（税込）</small>
