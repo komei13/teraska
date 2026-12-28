@@ -67,7 +67,7 @@ export default function Home() {
               <span className="badge">試作中</span>
             </h3>
             <p>
-              2畳。穴なし・粉なし。特許出願中。
+              2畳。穴なし・粉なし。
             </p>
             <p className="product-price">
               299,000円<small>（税込）</small>
