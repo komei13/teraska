@@ -381,25 +381,25 @@ presets:[
 joint:{ name:'ジョイント材', slug:'joint',
 note:'TERASKAのジョイント材そのもの。石膏ボードをアルミフレームへ押さえる部材で、段差タイプ（joint1）と溝タイプ（joint2）の実断面がベース。標準形は長さ30×全厚30×幅70、ボルトは幅方向（ボードの縁に沿う方向）に2点止め＝1点だとボルトを軸に回ってしまうため。ボード受け幅の標準は12.5mm（ピッタリで押さえを効かせる）。穴径は2026-12-16に本人の感触で標準φ6.20に確定（φ6.1でも通るが、ボルトがスルスル入る組み立て感は6.2が上。実測記録：設計6.08でボルトが自重で進み、6.12で完全フリー）。皿穴（90°）も選べる（皿の深さは穴径×0.55。段差タイプは外側面、溝タイプは脚側の端面に付く）。フレーム側の面には回転止めの出っ張り（リブ）も付けられる（出っ張り量・幅・長さは「リブ（回転止め）」の欄で調整、量0でなし）。',
 fields:[
-SEL('jtype','タイプ',['段差タイプ','溝タイプ'],'段差タイプ','基本形','段差タイプ＝joint1（片側が段差）。溝タイプ＝joint2（中央をボルト穴が貫き、両側にリップ）。'),
-F('length','長さ L（フレーム方向）','mm',20,300,1,30,'外形'),
+SEL('jtype','タイプ',['段差タイプ','溝タイプ'],'溝タイプ','基本形','段差タイプ＝joint1（片側が段差）。溝タイプ＝joint2（中央をボルト穴が貫き、両側にリップ）。'),
+F('length','長さ L（フレーム方向）','mm',20,300,1,22,'外形'),
 F('thick','全厚 T','mm',12.5,200,0.5,30,'外形','段差タイプは「ボード受け幅＋押さえ部」＝全厚。溝タイプは全幅。アルミ製など薄い版を想定して12.5mmから指定できる。'),
-F('height','幅 W（ボードの縁に沿う）','mm',15,300,0.5,70,'外形','旧「高さ」。ボードの縁に沿う方向の長さで、長くするほど縁を多く受けられる。ボルト穴もこの方向に並ぶ。'),
-F('boardW','ボード受け幅','mm',9,25,0.5,12.5,'ボードまわり','石膏ボード12.5mmが入る・接する部分。標準は12.5mmでピッタリにし、押さえを効かせる。公差で厚い個体（最大13.0mm程度）に合わせたい時だけ13.0〜13.5に広げる。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
-F('lip','リップ（押さえの出っ張り）','mm',2,100,0.5,7,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。現行仕様（溝ベストは7.5）では広げる必要はない＝今は要らない。公差の最悪ケースでボードへの掛かりが浅くなる時に広げられるよう、上限だけ広めに取ってある。'),
+F('height','幅 W（ボードの縁に沿う）','mm',15,300,0.5,30,'外形','旧「高さ」。ボードの縁に沿う方向の長さで、長くするほど縁を多く受けられる。ボルト穴もこの方向に並ぶ。'),
+F('boardW','ボード受け幅','mm',9,25,0.5,15,'ボードまわり','石膏ボード12.5mmが入る・接する部分。標準は12.5mmでピッタリにし、押さえを効かせる。公差で厚い個体（最大13.0mm程度）に合わせたい時だけ13.0〜13.5に広げる。段差タイプは厚み方向、溝タイプは奥行方向の寸法。'),
+F('lip','リップ（押さえの出っ張り）','mm',2,100,0.5,7.5,'ボードまわり','段差タイプは段差の奥行、溝タイプは両側リップの幅。ボード端を押さえる量。現行仕様（溝ベストは7.5）では広げる必要はない＝今は要らない。公差の最悪ケースでボードへの掛かりが浅くなる時に広げられるよう、上限だけ広めに取ってある。'),
 F('holeDia','穴径 φ','mm',3,12,0.02,6.2,'穴仕様','標準は φ6.20（2026-12-16確定。φ6.1でも通るが組み立て感は6.2が上。フィラメントを変えたら要再確認）。金属版は joint1 が φ6.0、joint2 が φ6.6。'),
 SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレート穴','穴仕様'),
-F('holeCount','ボルト穴の数','個',1,6,1,2,'穴仕様','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
+F('holeCount','ボルト穴の数','個',1,6,1,1,'穴仕様','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
 F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端から最初の穴中心まで'),
-F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
-F('ribW','出っ張り幅','mm',3,60,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
-F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ'),
-F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.5,'リブ（回転止め）','リブの角の丸み半径。フレーム側の面取りに合わせてエッジを落とす。0で角張ったまま')
+F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0.8,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
+F('ribW','出っ張り幅','mm',3,60,0.5,10,'リブ（回転止め）','溝の口幅に合わせる幅'),
+F('ribLen','出っ張り長さ','mm',6,120,1,28,'リブ（回転止め）','溝に沿う方向の長さ'),
+F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.3,'リブ（回転止め）','リブの高さ方向の面取り量。先端のエッジを落として溝へ入りやすくする。0で角張ったまま')
 ],
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1proto',label:'段差 原型30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
-{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15.5,lip:7.5,holeDia:6.2,holeCount:1,holeMargin:15,ribH:0}},
+{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15,lip:7.5,holeDia:6.2,holeType:'ストレート穴',holeCount:1,holeMargin:15,ribH:0.8,ribW:10,ribLen:28,ribRound:0.3}},
 {id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
 {id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:30,thick:30,height:120,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
@@ -1177,9 +1177,11 @@ g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hL+R,-hH],[hL,-hH],[hL,hH
 if(c.data.rib){
 var rb=c.data.rib, hyw=c.data.holeY+hL;
 var ribHolesD = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb.w/2 + 1e-9; }).map(function(z){ return {x:hyw, y:z, r:r}; });
-var ribPtsD=roundedRectPts(hyw,0,rb.len,rb.w,rb.round||0);
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribPtsD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
-for(var ri=0;ri<ribPtsD.length;ri++){ var ra=ribPtsD[ri], rbb=ribPtsD[(ri+1)%ribPtsD.length]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-rb.h,rbb[0],rbb[1], -hT-rb.h,ra[0],ra[1])); }
+var chamD=Math.min(rb.round||0, rb.h, rb.len/2-0.1, rb.w/2-0.1);
+var ribBaseD=[[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2],[hyw-rb.len/2,rb.w/2]];
+var ribTopD=[[hyw-rb.len/2+chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,rb.w/2-chamD],[hyw-rb.len/2+chamD,rb.w/2-chamD]];
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
+for(var ri=0;ri<4;ri++){ var ra=ribBaseD[ri], rbb=ribBaseD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-rb.h,tb[0],tb[1], -hT-rb.h,ta[0],ta[1])); }
 }
 c.data.holeZs.forEach(function(z){
 if(c.data.sara){
@@ -1210,9 +1212,11 @@ g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hT+W,-hH],[hT-W,-hH],[hT-
 if(c.data.rib){
 var rb2=c.data.rib;
 var ribHolesM = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb2.len/2 + 1e-9; }).map(function(z){ return {x:0, y:z, r:r}; });
-var ribPtsM=roundedRectPts(0,0,rb2.w,rb2.len,rb2.round||0);
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribPtsM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
-for(var rj=0;rj<ribPtsM.length;rj++){ var rc=ribPtsM[rj], rd=ribPtsM[(rj+1)%ribPtsM.length]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], rd[0],hL+rb2.h,rd[1], rc[0],hL+rb2.h,rc[1])); }
+var chamM=Math.min(rb2.round||0, rb2.h, rb2.w/2-0.1, rb2.len/2-0.1);
+var ribBaseM=[[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb2.w/2,rb2.len/2]];
+var ribTopM=[[-rb2.w/2+chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,rb2.len/2-chamM],[-rb2.w/2+chamM,rb2.len/2-chamM]];
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
+for(var rj=0;rj<4;rj++){ var rc=ribBaseM[rj], rd=ribBaseM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], td[0],hL+rb2.h,td[1], tc[0],hL+rb2.h,tc[1])); }
 }
 g.add(quadMesh(-hT,hL-B,-hH, -hT,-hL,-hH, -hT,-hL,hH, -hT,hL-B,hH));
 g.add(quadMesh(hT,-hL,-hH, hT,hL-B,-hH, hT,hL-B,hH, hT,-hL,hH));
