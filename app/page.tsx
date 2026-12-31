@@ -39,7 +39,7 @@ export default function Home() {
 
       <p className="brand-strip">
         <strong>AIと一緒に、未来を照らす。</strong>
-        TERASKAは、AIと協力してものづくりをする会社です。
+        TERASKAは、AIと協力してものづくりをする会社です。ばらばらな汎用部品を、最小の柔軟な部材で結合して製品にする。画期的な製品を、安く小さく実現します。
         <Link href="/about" className="more">
           ［TERASKAについて →］
         </Link>
