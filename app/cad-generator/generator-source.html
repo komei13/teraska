@@ -392,7 +392,7 @@ SEL('holeType','穴形状',['ストレート穴','皿穴（90°）'],'ストレ�
 F('holeCount','ボルト穴の数','個',1,6,1,1,'穴仕様','標準は2個。穴はボードの縁に沿う方向（幅方向）に並び、2点でフレームに止めると回転しない。'),
 F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端から最初の穴中心まで'),
 F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0.8,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
-F('ribW','出っ張り幅','mm',3,60,0.5,10,'リブ（回転止め）','溝の口幅に合わせる幅'),
+F('ribW','出っ張り幅','mm',3,60,0.1,10.2,'リブ（回転止め）','溝の口幅に合わせる幅'),
 F('ribLen','出っ張り長さ','mm',6,120,1,28,'リブ（回転止め）','溝に沿う方向の長さ'),
 F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.3,'リブ（回転止め）','リブ先端のR面取り半径。高さ方向に丸みを付けて溝へ入りやすくする。0で角張ったまま'),
 F('ribBulge','リブの膨らみ','mm',0,2,0.1,0.5,'リブ（回転止め）','リブの幅方向に膨らませる量（片側）。溝の肩の下へ入り込んで回転止めを効かせる。0で膨らみなし')
@@ -400,7 +400,7 @@ F('ribBulge','リブの膨らみ','mm',0,2,0.1,0.5,'リブ（回転止め）','�
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1proto',label:'段差 原型30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
-{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15,lip:7.5,holeDia:6.2,holeType:'ストレート穴',holeCount:1,holeMargin:15,ribH:0.8,ribW:10,ribLen:28,ribRound:0.3,ribBulge:0.5}},
+{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15,lip:7.5,holeDia:6.2,holeType:'ストレート穴',holeCount:1,holeMargin:15,ribH:0.8,ribW:10.2,ribLen:28,ribRound:0.3,ribBulge:0.5}},
 {id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
 {id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:30,thick:30,height:120,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
