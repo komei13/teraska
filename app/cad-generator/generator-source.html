@@ -394,12 +394,13 @@ F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端か�
 F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0.8,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
 F('ribW','出っ張り幅','mm',3,60,0.5,10,'リブ（回転止め）','溝の口幅に合わせる幅'),
 F('ribLen','出っ張り長さ','mm',6,120,1,28,'リブ（回転止め）','溝に沿う方向の長さ'),
-F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.3,'リブ（回転止め）','リブ先端のR面取り半径。高さ方向に丸みを付けて溝へ入りやすくする。0で角張ったまま')
+F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.3,'リブ（回転止め）','リブ先端のR面取り半径。高さ方向に丸みを付けて溝へ入りやすくする。0で角張ったまま'),
+F('ribBulge','リブの膨らみ','mm',0,2,0.1,0.5,'リブ（回転止め）','リブの幅方向に膨らませる量（片側）。溝の肩の下へ入り込んで回転止めを効かせる。0で膨らみなし')
 ],
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1proto',label:'段差 原型30（joint1）',params:{jtype:'段差タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.5,holeCount:1,holeMargin:15}},
-{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15,lip:7.5,holeDia:6.2,holeType:'ストレート穴',holeCount:1,holeMargin:15,ribH:0.8,ribW:10,ribLen:28,ribRound:0.3}},
+{id:'j2best',label:'溝 ベスト（全長22・帯15・穴6.2）',params:{jtype:'溝タイプ',length:22,thick:30,height:30,boardW:15,lip:7.5,holeDia:6.2,holeType:'ストレート穴',holeCount:1,holeMargin:15,ribH:0.8,ribW:10,ribLen:28,ribRound:0.3,ribBulge:0.5}},
 {id:'j2std',label:'溝 標準30（joint2）',params:{jtype:'溝タイプ',length:30,thick:30,height:30,boardW:12.5,lip:7,holeDia:6.6,holeCount:1,holeMargin:15}},
 {id:'j1wide',label:'段差 幅広120・2穴',params:{jtype:'段差タイプ',length:30,thick:30,height:120,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
 {id:'j1thin',label:'段差 薄型（押さえ10mm）',params:{jtype:'段差タイプ',length:30,thick:22.5,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}}
@@ -659,7 +660,7 @@ joint:function(p){
         rwD = 2*snapHalfSpan(rwD/2, holesZ, r, p.height/2 - 1);
         if(Math.abs(rwD - p.ribW) > 0.01 || Math.abs(rlD - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを面とボルト穴に合わせて、幅 '+fmt(rwD)+'mm／長さ '+fmt(rlD)+'mm に丸めた。');
         var inD = 0; holesZ.forEach(function(z){ if(Math.abs(z) + r <= rwD/2 + 1e-9) inD++; });
-        ribD = {h:p.ribH, w:rwD, len:rlD, inside:inD, round:Math.min(p.ribRound||0, rwD/2, rlD/2)};
+        ribD = {h:p.ribH, w:rwD, len:rlD, inside:inD, round:Math.min(p.ribRound||0, rwD/2, rlD/2), bulge:p.ribBulge||0};
       }
     }
     var ribVolD = ribD? ribD.w*ribD.len*ribD.h - ribD.inside*Math.PI*r*r*ribD.h : 0;
@@ -701,7 +702,7 @@ joint:function(p){
       rlM = 2*snapHalfSpan(rlM/2, holesZ2, r, p.height/2 - 1);
       if(Math.abs(rwM - p.ribW) > 0.01 || Math.abs(rlM - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを帯とボルト穴に合わせて、幅 '+fmt(rwM)+'mm／長さ '+fmt(rlM)+'mm に丸めた。');
       var inM = 0; holesZ2.forEach(function(z){ if(Math.abs(z) + r <= rlM/2 + 1e-9) inM++; });
-      ribM = {h:p.ribH, w:rwM, len:rlM, inside:inM, round:Math.min(p.ribRound||0, rwM/2, rlM/2)};
+      ribM = {h:p.ribH, w:rwM, len:rlM, inside:inM, round:Math.min(p.ribRound||0, rwM/2, rlM/2), bulge:p.ribBulge||0};
     }
   }
   var ribVolM = ribM? ribM.w*ribM.len*ribM.h - ribM.inside*Math.PI*r*r*ribM.h : 0;
@@ -1179,9 +1180,11 @@ var rb=c.data.rib, hyw=c.data.holeY+hL;
 var ribHolesD = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb.w/2 + 1e-9; }).map(function(z){ return {x:hyw, y:z, r:r}; });
 var chamD=Math.min(rb.round||0, rb.h, rb.len/2-0.1, rb.w/2-0.1);
 var ribBaseD=[[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2],[hyw-rb.len/2,rb.w/2]];
-var ribTopD=[[hyw-rb.len/2+chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,rb.w/2-chamD],[hyw-rb.len/2+chamD,rb.w/2-chamD]];
+var bulD=rb.bulge||0;
+var ribMidD=[[hyw-rb.len/2,-rb.w/2-bulD],[hyw+rb.len/2,-rb.w/2-bulD],[hyw+rb.len/2,rb.w/2+bulD],[hyw-rb.len/2,rb.w/2+bulD]];
+var ribTopD=[[hyw-rb.len/2+chamD,-rb.w/2-bulD+chamD],[hyw+rb.len/2-chamD,-rb.w/2-bulD+chamD],[hyw+rb.len/2-chamD,rb.w/2+bulD-chamD],[hyw-rb.len/2+chamD,rb.w/2+bulD-chamD]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
-for(var ri=0;ri<4;ri++){ var ra=ribBaseD[ri], rbb=ribBaseD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-(rb.h-chamD),ra[0],ra[1])); for(var rs=0;rs<4;rs++){ var a1=rs*Math.PI/8, a2=(rs+1)*Math.PI/8;
+for(var ri=0;ri<4;ri++){ var ra=ribMidD[ri], rbb=ribMidD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4], ba=ribBaseD[ri], bb=ribBaseD[(ri+1)%4]; g.add(quadMesh(-hT,ba[0],ba[1], -hT,bb[0],bb[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-(rb.h-chamD),ra[0],ra[1])); for(var rs=0;rs<4;rs++){ var a1=rs*Math.PI/8, a2=(rs+1)*Math.PI/8;
 var i1=chamD*(1-Math.cos(a1)), i2=chamD*(1-Math.cos(a2)), y1=rb.h-chamD+chamD*Math.sin(a1), y2=rb.h-chamD+chamD*Math.sin(a2);
 function insetPt(pt,ins){ return [pt[0]+(pt[0]<hyw?ins:-ins), pt[1]+(pt[1]<0?ins:-ins)]; }
 var pa=insetPt(ra,i1), pb=insetPt(rbb,i1), pc=insetPt(rbb,i2), pd=insetPt(ra,i2);
@@ -1218,9 +1221,11 @@ var rb2=c.data.rib;
 var ribHolesM = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb2.len/2 + 1e-9; }).map(function(z){ return {x:0, y:z, r:r}; });
 var chamM=Math.min(rb2.round||0, rb2.h, rb2.w/2-0.1, rb2.len/2-0.1);
 var ribBaseM=[[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb2.w/2,rb2.len/2]];
-var ribTopM=[[-rb2.w/2+chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,rb2.len/2-chamM],[-rb2.w/2+chamM,rb2.len/2-chamM]];
+var bulM=rb2.bulge||0;
+var ribMidM=[[-rb2.w/2-bulM,-rb2.len/2],[rb2.w/2+bulM,-rb2.len/2],[rb2.w/2+bulM,rb2.len/2],[-rb2.w/2-bulM,rb2.len/2]];
+var ribTopM=[[-rb2.w/2-bulM+chamM,-rb2.len/2+chamM],[rb2.w/2+bulM-chamM,-rb2.len/2+chamM],[rb2.w/2+bulM-chamM,rb2.len/2-chamM],[-rb2.w/2-bulM+chamM,rb2.len/2-chamM]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
-for(var rj=0;rj<4;rj++){ var rc=ribBaseM[rj], rd=ribBaseM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], rd[0],hL+rb2.h-chamM,rd[1], rc[0],hL+rb2.h-chamM,rc[1])); for(var rs2=0;rs2<4;rs2++){ var b1=rs2*Math.PI/8, b2=(rs2+1)*Math.PI/8;
+for(var rj=0;rj<4;rj++){ var rc=ribMidM[rj], rd=ribMidM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4], bc=ribBaseM[rj], bd=ribBaseM[(rj+1)%4]; g.add(quadMesh(bc[0],hL,bc[1], bd[0],hL,bd[1], rd[0],hL+rb2.h-chamM,rd[1], rc[0],hL+rb2.h-chamM,rc[1])); for(var rs2=0;rs2<4;rs2++){ var b1=rs2*Math.PI/8, b2=(rs2+1)*Math.PI/8;
 var j1=chamM*(1-Math.cos(b1)), j2=chamM*(1-Math.cos(b2)), z1=rb2.h-chamM+chamM*Math.sin(b1), z2=rb2.h-chamM+chamM*Math.sin(b2);
 function insetPtM(pt,ins){ return [pt[0]+(pt[0]<0?ins:-ins), pt[1]+(pt[1]<0?ins:-ins)]; }
 var qa=insetPtM(rc,j1), qb=insetPtM(rd,j1), qc=insetPtM(rd,j2), qd=insetPtM(rc,j2);
