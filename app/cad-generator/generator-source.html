@@ -1181,7 +1181,7 @@ var chamD=Math.min(rb.round||0, rb.h, rb.len/2-0.1, rb.w/2-0.1);
 var ribBaseD=[[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2],[hyw-rb.len/2,rb.w/2]];
 var ribTopD=[[hyw-rb.len/2+chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,rb.w/2-chamD],[hyw-rb.len/2+chamD,rb.w/2-chamD]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
-for(var ri=0;ri<4;ri++){ var ra=ribBaseD[ri], rbb=ribBaseD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-rb.h,tb[0],tb[1], -hT-rb.h,ta[0],ta[1])); }
+for(var ri=0;ri<4;ri++){ var ra=ribBaseD[ri], rbb=ribBaseD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-(rb.h-chamD),ra[0],ra[1])); g.add(quadMesh(-hT-(rb.h-chamD),ra[0],ra[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-rb.h,tb[0],tb[1], -hT-rb.h,ta[0],ta[1])); }
 }
 c.data.holeZs.forEach(function(z){
 if(c.data.sara){
@@ -1216,7 +1216,7 @@ var chamM=Math.min(rb2.round||0, rb2.h, rb2.w/2-0.1, rb2.len/2-0.1);
 var ribBaseM=[[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb2.w/2,rb2.len/2]];
 var ribTopM=[[-rb2.w/2+chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,rb2.len/2-chamM],[-rb2.w/2+chamM,rb2.len/2-chamM]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
-for(var rj=0;rj<4;rj++){ var rc=ribBaseM[rj], rd=ribBaseM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], td[0],hL+rb2.h,td[1], tc[0],hL+rb2.h,tc[1])); }
+for(var rj=0;rj<4;rj++){ var rc=ribBaseM[rj], rd=ribBaseM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], rd[0],hL+rb2.h-chamM,rd[1], rc[0],hL+rb2.h-chamM,rc[1])); g.add(quadMesh(rc[0],hL+rb2.h-chamM,rc[1], rd[0],hL+rb2.h-chamM,rd[1], td[0],hL+rb2.h,td[1], tc[0],hL+rb2.h,tc[1])); }
 }
 g.add(quadMesh(-hT,hL-B,-hH, -hT,-hL,-hH, -hT,-hL,hH, -hT,hL-B,hH));
 g.add(quadMesh(hT,-hL,-hH, hT,hL-B,-hH, hT,hL-B,hH, hT,-hL,hH));
