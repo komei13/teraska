@@ -1185,7 +1185,13 @@ var ribMidD=[[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2]
 var ribTopD=[[hyw-rb.len/2+chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,-rb.w/2+chamD],[hyw+rb.len/2-chamD,rb.w/2-chamD],[hyw-rb.len/2+chamD,rb.w/2-chamD]];
 var ribRootD=[[hyw-rb.len/2-bulD,-rb.w/2-bulD],[hyw+rb.len/2+bulD,-rb.w/2-bulD],[hyw+rb.len/2+bulD,rb.w/2+bulD],[hyw-rb.len/2-bulD,rb.w/2+bulD]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
-for(var ri=0;ri<4;ri++){ var ra=ribMidD[ri], rbb=ribMidD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4], ba=ribRootD[ri], bb=ribRootD[(ri+1)%4]; var rootHD=Math.min(bulD,rb.h-chamD); g.add(quadMesh(-hT,ba[0],ba[1], -hT,bb[0],bb[1], -hT-rootHD,rbb[0],rbb[1], -hT-rootHD,ra[0],ra[1])); g.add(quadMesh(-hT-rootHD,ra[0],ra[1], -hT-rootHD,rbb[0],rbb[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-(rb.h-chamD),ra[0],ra[1])); for(var rs=0;rs<4;rs++){ var a1=rs*Math.PI/8, a2=(rs+1)*Math.PI/8;
+for(var ri=0;ri<4;ri++){ var ra=ribMidD[ri], rbb=ribMidD[(ri+1)%4], ta=ribTopD[ri], tb=ribTopD[(ri+1)%4], ba=ribRootD[ri], bb=ribRootD[(ri+1)%4]; var rootHD=Math.min(bulD,rb.h-chamD);
+function rootPtD(pt,exp){ return [pt[0]+(pt[0]<hyw?-exp:exp), pt[1]+(pt[1]<0?-exp:exp)]; }
+for(var ds=0;ds<4;ds++){ var t1=ds*Math.PI/8, t2=(ds+1)*Math.PI/8;
+var e1=rootHD*(1-Math.sin(t1)), e2=rootHD*(1-Math.sin(t2)), hh1=rootHD*(1-Math.cos(t1)), hh2=rootHD*(1-Math.cos(t2));
+var p1=rootPtD(ra,e1), p2=rootPtD(rbb,e1), p3=rootPtD(rbb,e2), p4=rootPtD(ra,e2);
+g.add(quadMesh(-hT-hh1,p1[0],p1[1], -hT-hh1,p2[0],p2[1], -hT-hh2,p3[0],p3[1], -hT-hh2,p4[0],p4[1])); }
+g.add(quadMesh(-hT-rootHD,ra[0],ra[1], -hT-rootHD,rbb[0],rbb[1], -hT-(rb.h-chamD),rbb[0],rbb[1], -hT-(rb.h-chamD),ra[0],ra[1])); for(var rs=0;rs<4;rs++){ var a1=rs*Math.PI/8, a2=(rs+1)*Math.PI/8;
 var i1=chamD*(1-Math.cos(a1)), i2=chamD*(1-Math.cos(a2)), y1=rb.h-chamD+chamD*Math.sin(a1), y2=rb.h-chamD+chamD*Math.sin(a2);
 function insetPt(pt,ins){ return [pt[0]+(pt[0]<hyw?ins:-ins), pt[1]+(pt[1]<0?ins:-ins)]; }
 var pa=insetPt(ra,i1), pb=insetPt(rbb,i1), pc=insetPt(rbb,i2), pd=insetPt(ra,i2);
@@ -1227,7 +1233,13 @@ var ribMidM=[[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb
 var ribTopM=[[-rb2.w/2+chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,-rb2.len/2+chamM],[rb2.w/2-chamM,rb2.len/2-chamM],[-rb2.w/2+chamM,rb2.len/2-chamM]];
 var ribRootM=[[-rb2.w/2-bulM,-rb2.len/2-bulM],[rb2.w/2+bulM,-rb2.len/2-bulM],[rb2.w/2+bulM,rb2.len/2+bulM],[-rb2.w/2-bulM,rb2.len/2+bulM]];
 g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribTopM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
-for(var rj=0;rj<4;rj++){ var rc=ribMidM[rj], rd=ribMidM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4], bc=ribRootM[rj], bd=ribRootM[(rj+1)%4]; var rootHM=Math.min(bulM,rb2.h-chamM); g.add(quadMesh(bc[0],hL,bc[1], bd[0],hL,bd[1], rd[0],hL+rootHM,rd[1], rc[0],hL+rootHM,rc[1])); g.add(quadMesh(rc[0],hL+rootHM,rc[1], rd[0],hL+rootHM,rd[1], rd[0],hL+rb2.h-chamM,rd[1], rc[0],hL+rb2.h-chamM,rc[1])); for(var rs2=0;rs2<4;rs2++){ var b1=rs2*Math.PI/8, b2=(rs2+1)*Math.PI/8;
+for(var rj=0;rj<4;rj++){ var rc=ribMidM[rj], rd=ribMidM[(rj+1)%4], tc=ribTopM[rj], td=ribTopM[(rj+1)%4], bc=ribRootM[rj], bd=ribRootM[(rj+1)%4]; var rootHM=Math.min(bulM,rb2.h-chamM);
+function rootPtM(pt,exp){ return [pt[0]+(pt[0]<0?-exp:exp), pt[1]+(pt[1]<0?-exp:exp)]; }
+for(var ms=0;ms<4;ms++){ var u1=ms*Math.PI/8, u2=(ms+1)*Math.PI/8;
+var f1=rootHM*(1-Math.sin(u1)), f2=rootHM*(1-Math.sin(u2)), k1=rootHM*(1-Math.cos(u1)), k2=rootHM*(1-Math.cos(u2));
+var q1=rootPtM(rc,f1), q2=rootPtM(rd,f1), q3=rootPtM(rd,f2), q4=rootPtM(rc,f2);
+g.add(quadMesh(q1[0],hL+k1,q1[1], q2[0],hL+k1,q2[1], q3[0],hL+k2,q3[1], q4[0],hL+k2,q4[1])); }
+g.add(quadMesh(rc[0],hL+rootHM,rc[1], rd[0],hL+rootHM,rd[1], rd[0],hL+rb2.h-chamM,rd[1], rc[0],hL+rb2.h-chamM,rc[1])); for(var rs2=0;rs2<4;rs2++){ var b1=rs2*Math.PI/8, b2=(rs2+1)*Math.PI/8;
 var j1=chamM*(1-Math.cos(b1)), j2=chamM*(1-Math.cos(b2)), z1=rb2.h-chamM+chamM*Math.sin(b1), z2=rb2.h-chamM+chamM*Math.sin(b2);
 function insetPtM(pt,ins){ return [pt[0]+(pt[0]<0?ins:-ins), pt[1]+(pt[1]<0?ins:-ins)]; }
 var qa=insetPtM(rc,j1), qb=insetPtM(rd,j1), qc=insetPtM(rd,j2), qd=insetPtM(rc,j2);
