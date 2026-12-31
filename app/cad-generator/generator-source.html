@@ -393,7 +393,8 @@ F('holeCount','ボルト穴の数','個',1,6,1,2,'穴仕様','標準は2個。�
 F('holeMargin','穴の端マージン','mm',5,80,1,15,'穴仕様','幅の端から最初の穴中心まで'),
 F('ribH','出っ張り量（リブ）','mm',0,2,0.1,0,'リブ（回転止め）','フレーム側の面から溝へ入る出っ張りの高さ。0でなし。回転止め用で、実物は1.0mm程度が上限の目安'),
 F('ribW','出っ張り幅','mm',3,60,0.5,8,'リブ（回転止め）','溝の口幅に合わせる幅'),
-F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ')
+F('ribLen','出っ張り長さ','mm',6,120,1,16,'リブ（回転止め）','溝に沿う方向の長さ'),
+F('ribRound','エッジの丸み（面取り）','mm',0,3,0.1,0.5,'リブ（回転止め）','リブの角の丸み半径。フレーム側の面取りに合わせてエッジを落とす。0で角張ったまま')
 ],
 presets:[
 {id:'j1std',label:'段差 標準（30×70・2穴）',params:{jtype:'段差タイプ',length:30,thick:30,height:70,boardW:12.5,lip:7,holeDia:6.5,holeCount:2,holeMargin:15}},
@@ -658,7 +659,7 @@ joint:function(p){
         rwD = 2*snapHalfSpan(rwD/2, holesZ, r, p.height/2 - 1);
         if(Math.abs(rwD - p.ribW) > 0.01 || Math.abs(rlD - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを面とボルト穴に合わせて、幅 '+fmt(rwD)+'mm／長さ '+fmt(rlD)+'mm に丸めた。');
         var inD = 0; holesZ.forEach(function(z){ if(Math.abs(z) + r <= rwD/2 + 1e-9) inD++; });
-        ribD = {h:p.ribH, w:rwD, len:rlD, inside:inD};
+        ribD = {h:p.ribH, w:rwD, len:rlD, inside:inD, round:Math.min(p.ribRound||0, rwD/2, rlD/2)};
       }
     }
     var ribVolD = ribD? ribD.w*ribD.len*ribD.h - ribD.inside*Math.PI*r*r*ribD.h : 0;
@@ -700,7 +701,7 @@ joint:function(p){
       rlM = 2*snapHalfSpan(rlM/2, holesZ2, r, p.height/2 - 1);
       if(Math.abs(rwM - p.ribW) > 0.01 || Math.abs(rlM - p.ribLen) > 0.01) warnings.push('出っ張りの幅・長さを帯とボルト穴に合わせて、幅 '+fmt(rwM)+'mm／長さ '+fmt(rlM)+'mm に丸めた。');
       var inM = 0; holesZ2.forEach(function(z){ if(Math.abs(z) + r <= rlM/2 + 1e-9) inM++; });
-      ribM = {h:p.ribH, w:rwM, len:rlM, inside:inM};
+      ribM = {h:p.ribH, w:rwM, len:rlM, inside:inM, round:Math.min(p.ribRound||0, rwM/2, rlM/2)};
     }
   }
   var ribVolM = ribM? ribM.w*ribM.len*ribM.h - ribM.inside*Math.PI*r*r*ribM.h : 0;
@@ -1093,6 +1094,13 @@ var g = new THREE.Group();
 var t = p.wall, H = p.height;
 var bottom = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), t));
 g.add(bottom);
+function roundedRectPts(cx,cy,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  if(r<0.01) return [[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx+w/2,cy+h/2],[cx-w/2,cy+h/2]];
+  var pts=[], corners=[[cx+w/2-r,cy-h/2+r,-90],[cx+w/2-r,cy+h/2-r,0],[cx-w/2+r,cy+h/2-r,90],[cx-w/2+r,cy-h/2+r,180]];
+  corners.forEach(function(c){ for(var i=0;i<=4;i++){ var a=(c[2]+i*22.5)*Math.PI/180; pts.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); } });
+  return pts;
+}
 function wall(w, d, x, y){
 var wp = partFromGeo(new THREE.BoxGeometry(w, d, H - t));
 wp.position.set(x, y, t + (H - t)/2); g.add(wp);
@@ -1169,11 +1177,9 @@ g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hL+R,-hH],[hL,-hH],[hL,hH
 if(c.data.rib){
 var rb=c.data.rib, hyw=c.data.holeY+hL;
 var ribHolesD = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb.w/2 + 1e-9; }).map(function(z){ return {x:hyw, y:z, r:r}; });
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[hyw-rb.len/2,-rb.w/2],[hyw+rb.len/2,-rb.w/2],[hyw+rb.len/2,rb.w/2],[hyw-rb.len/2,rb.w/2]], ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
-g.add(quadMesh(-hT,hyw+rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,rb.w/2, -hT,hyw+rb.len/2,rb.w/2));
-g.add(quadMesh(-hT-rb.h,hyw-rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,rb.w/2, -hT-rb.h,hyw-rb.len/2,rb.w/2));
-g.add(quadMesh(-hT,hyw-rb.len/2,rb.w/2, -hT,hyw+rb.len/2,rb.w/2, -hT-rb.h,hyw+rb.len/2,rb.w/2, -hT-rb.h,hyw-rb.len/2,rb.w/2));
-g.add(quadMesh(-hT-rb.h,hyw-rb.len/2,-rb.w/2, -hT-rb.h,hyw+rb.len/2,-rb.w/2, -hT,hyw+rb.len/2,-rb.w/2, -hT,hyw-rb.len/2,-rb.w/2));
+var ribPtsD=roundedRectPts(hyw,0,rb.len,rb.w,rb.round||0);
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribPtsD, ribHolesD)), [0,1,0],[0,0,1],[1,0,0], -hT-rb.h,0,0), mat));
+for(var ri=0;ri<ribPtsD.length;ri++){ var ra=ribPtsD[ri], rbb=ribPtsD[(ri+1)%ribPtsD.length]; g.add(quadMesh(-hT,ra[0],ra[1], -hT,rbb[0],rbb[1], -hT-rb.h,rbb[0],rbb[1], -hT-rb.h,ra[0],ra[1])); }
 }
 c.data.holeZs.forEach(function(z){
 if(c.data.sara){
@@ -1204,11 +1210,9 @@ g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-hT+W,-hH],[hT-W,-hH],[hT-
 if(c.data.rib){
 var rb2=c.data.rib;
 var ribHolesM = c.data.holeZs.filter(function(z){ return Math.abs(z) + r <= rb2.len/2 + 1e-9; }).map(function(z){ return {x:0, y:z, r:r}; });
-g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo([[-rb2.w/2,-rb2.len/2],[rb2.w/2,-rb2.len/2],[rb2.w/2,rb2.len/2],[-rb2.w/2,rb2.len/2]], ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
-g.add(quadMesh(rb2.w/2,hL,-rb2.len/2, rb2.w/2,hL+rb2.h,-rb2.len/2, rb2.w/2,hL+rb2.h,rb2.len/2, rb2.w/2,hL,rb2.len/2));
-g.add(quadMesh(-rb2.w/2,hL,rb2.len/2, -rb2.w/2,hL+rb2.h,rb2.len/2, -rb2.w/2,hL+rb2.h,-rb2.len/2, -rb2.w/2,hL,-rb2.len/2));
-g.add(quadMesh(-rb2.w/2,hL,rb2.len/2, rb2.w/2,hL,rb2.len/2, rb2.w/2,hL+rb2.h,rb2.len/2, -rb2.w/2,hL+rb2.h,rb2.len/2));
-g.add(quadMesh(rb2.w/2,hL,-rb2.len/2, -rb2.w/2,hL,-rb2.len/2, -rb2.w/2,hL+rb2.h,-rb2.len/2, rb2.w/2,hL+rb2.h,-rb2.len/2));
+var ribPtsM=roundedRectPts(0,0,rb2.w,rb2.len,rb2.round||0);
+g.add(new THREE.Mesh(xformGeo(flipGeo(jointShapeGeo(ribPtsM, ribHolesM)), [1,0,0],[0,0,1],[0,-1,0], 0,hL+rb2.h,0), mat));
+for(var rj=0;rj<ribPtsM.length;rj++){ var rc=ribPtsM[rj], rd=ribPtsM[(rj+1)%ribPtsM.length]; g.add(quadMesh(rc[0],hL,rc[1], rd[0],hL,rd[1], rd[0],hL+rb2.h,rd[1], rc[0],hL+rb2.h,rc[1])); }
 }
 g.add(quadMesh(-hT,hL-B,-hH, -hT,-hL,-hH, -hT,-hL,hH, -hT,hL-B,hH));
 g.add(quadMesh(hT,-hL,-hH, hT,hL-B,-hH, hT,hL-B,hH, hT,-hL,hH));
