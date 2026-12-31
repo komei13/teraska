@@ -1977,3 +1977,24 @@ button.cta {
 .order-result {
   margin: 16px 0;
 }
+
+/* カスタムUI：牛丼注文式（おすすめ完成形→大きさ→トッピング→詳細→合計） */
+.cfg-lead { line-height: 1.7; margin-bottom: 8px; }
+.cfg-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.cfg-size-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #fff; cursor: pointer; text-align: left; font: inherit; }
+.cfg-size-card strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+.cfg-size-card small { color: var(--muted); font-size: 0.8rem; }
+.cfg-opt-on { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+.cfg-opt-main { flex: 1; }
+.cfg-opt-price { font-weight: 700; white-space: nowrap; padding-top: 2px; }
+.cfg-stepper { display: flex; align-items: center; gap: 10px; }
+.cfg-stepper button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 1.1rem; cursor: pointer; }
+.cfg-stepper strong { min-width: 64px; text-align: center; }
+.cfg-details { margin-top: 20px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #fff; }
+.cfg-details summary { font-weight: 700; cursor: pointer; }
+.cfg-details h4 { margin: 16px 0 8px; font-size: 0.95rem; }
+.cfg-total { position: sticky; bottom: 12px; background: var(--pop-soft); border: 2px solid var(--pop); border-radius: 12px; padding: 16px 20px; margin-top: 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.12); }
+.cfg-total-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cfg-total .cfg-price { margin-bottom: 0; }
+.cfg-summary { font-size: 0.88rem; margin: 6px 0; }
+@media (max-width: 640px) { .cfg-sizes { grid-template-columns: 1fr; } }
