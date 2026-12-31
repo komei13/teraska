@@ -1020,6 +1020,13 @@ return g;
 
 /* ---- joint builders: polygon faces whose hole rims use polyHole (FACE_SEG-gons),
    exactly like coneWallMesh's rim vertices, so the exported STL stays watertight ---- */
+function roundedRectPts(cx,cy,w,h,r){
+  r=Math.max(0,Math.min(r,w/2,h/2));
+  if(r<0.01) return [[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx+w/2,cy+h/2],[cx-w/2,cy+h/2]];
+  var pts=[], corners=[[cx+w/2-r,cy-h/2+r,-90],[cx+w/2-r,cy+h/2-r,0],[cx-w/2+r,cy+h/2-r,90],[cx-w/2+r,cy-h/2+r,180]];
+  corners.forEach(function(c){ for(var i=0;i<=4;i++){ var a=(c[2]+i*22.5)*Math.PI/180; pts.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); } });
+  return pts;
+}
 function jointShapeGeo(pts, holes, rects){
 var s = new THREE.Shape();
 pts.forEach(function(pt,i){ if(i===0) s.moveTo(pt[0], pt[1]); else s.lineTo(pt[0], pt[1]); });
@@ -1094,13 +1101,6 @@ var g = new THREE.Group();
 var t = p.wall, H = p.height;
 var bottom = partFromGeo(extrude(rectShape(p.width, p.depth, holeList(c.data.pts, p.holeDia/2)), t));
 g.add(bottom);
-function roundedRectPts(cx,cy,w,h,r){
-  r=Math.max(0,Math.min(r,w/2,h/2));
-  if(r<0.01) return [[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx+w/2,cy+h/2],[cx-w/2,cy+h/2]];
-  var pts=[], corners=[[cx+w/2-r,cy-h/2+r,-90],[cx+w/2-r,cy+h/2-r,0],[cx-w/2+r,cy+h/2-r,90],[cx-w/2+r,cy-h/2+r,180]];
-  corners.forEach(function(c){ for(var i=0;i<=4;i++){ var a=(c[2]+i*22.5)*Math.PI/180; pts.push([c[0]+r*Math.cos(a), c[1]+r*Math.sin(a)]); } });
-  return pts;
-}
 function wall(w, d, x, y){
 var wp = partFromGeo(new THREE.BoxGeometry(w, d, H - t));
 wp.position.set(x, y, t + (H - t)/2); g.add(wp);
