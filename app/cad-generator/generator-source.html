@@ -1369,7 +1369,7 @@ function clearPresetActive(){
 Array.prototype.forEach.call($('presets').children, function(x){ x.classList.remove('active');});
 }
 
-var SHARED_KEYS = ['holeDia','holeType','holeSide'];
+var SHARED_KEYS = ['holeType','holeSide'];
 function selectBase(key, skipControls){
 if(key !== currentBase && store[currentBase]){
 var carry = {};
